@@ -1,0 +1,15 @@
+# Fig 5e (v5 numbering; formerly 5e, now also carrying the toolset A/B and the G29 self-reported inflation) - delivery audit.
+# SOURCE: Agent/output/real_v2/paper_table.md (provenance / unbacked / abstention / length over three modes × 4 real batches × 3 seeds)
+# SOURCE: Agent/output/real_v1/results.json (pre-fix evidence; a copy is also in data/v4_extra/ inside the package)
+# SOURCE: Agent/output/toolset_ab_real4/toolset_ab.json (the eight-tool vs eleven-tool arms)
+# SOURCE: agent/l5_metric/v3_RESULT.json (the preregistered evaluation of the auditor itself: recall 1.00, precision 0.5185, Wilson lower bound 0.3399 < 0.50 => NOT CLAIMED)
+# SOURCE: agent/prospective_leg/g29_frequency_forecast/lag_stats.json (submission-date availability: median lag 3 weeks / p90 27)
+# NOTE  99.8% belongs to the eight-tool experiment (1/416); the eleven-tool A/B gives 99.22% (3/397) - both protocols must be stated.
+# NOTE  audit finding: the escape_z >= 1.5 of the template briefs exists in no artifact, yet it drives flag_escape in 4/4 briefs.
+kind,key,value_a,value_b,value_c,value_d,value_e
+brief_mode,Template report (no LLM),4,440,5 (1.1%; 0.5–2.6),not available,0/4
+brief_mode,"LLM, artifacts in context",12,313,0 (0.0%; 0.0–1.2),not available,12/12
+brief_mode,LLM + tool guardrails (ours),12,416,1 (0.2%; 0.0–1.3),**99.8%**,12/12
+toolset_ab,8-tool vs 11-tool,"{""provider"": ""deepseek"", ""seeds"": 3, ""batches"": [""w2021H2a"", ""w2022H1a"", ""w2022H2a"", ""w2023H1a""], ""legacy"": {""n_briefs"": 12, ""mean_trace_coverage"": 0.9977, ""min_trace_coverage"": 0.973, ""n_unbacked_total"": 1, ""n_claims_total"": 428, ""unbacked",,,
+self_audit,l5_v3,"{""n_labels"": 11, ""n_findings"": 30, ""n_tp_labels"": 11, ""n_tp_findings"": 14, ""recall"": 1.0, ""recall_ci"": [1.0, 1.0], ""baseline_recall"": 0.0, ""precision"": 0.5185, ""precision_denominator"": 27, ""precision_wilson_lb"": 0.3399, ""buckets"": {""true_po",,,NOT CLAIMED
+availability,g29_lag_stats,"{""rows_total"": 18495667, ""rows_unparseable_collection"": 1, ""rows_unparseable_submission"": 1, ""rows_used"": 18495666, ""n_lineages"": 4443, ""n_keys"": 872956, ""lag_weeks_quantiles"": {""p5"": 1.0, ""p25"": 2.0, ""p50"": 3.0, ""p75"": 8.0, ""p90"": 27.0, ""p",,,submission-date availability; the collection-date-only protocol inflates rho by +0.175

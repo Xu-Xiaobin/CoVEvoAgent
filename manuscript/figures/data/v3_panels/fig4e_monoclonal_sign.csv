@@ -1,0 +1,71 @@
+# Fig 4e (v5 numbering) - a **monoclonal-only** sign boundary (rebuilt 2026-09-19: the serum arm has left this panel → Supplementary Fig. S18).
+# SOURCE A: data/v4_panels/fig4d_sign_boundary.csv (H3N2 HK19 31 rows / rabies 8 rows / Lassa 6 rows, per-selection rho).
+# SOURCE B: esm_ft/esm_rbd_dapt/output/g46_r1_h5n1/per_selection.json (H5N1: 9 monoclonals + 13 sera; this table takes the mAb| entries).
+# SOURCE C: esm_ft/esm_rbd_dapt/output/g46_r4_rsv/analysis.json (RSV F: 7 monoclonals + 5 human sera; this table takes the mAb| entries).
+# SOURCE D: benchmark/results/g20_threestage/g20_threestage_report.json → results.LY_CoV1404_escape.pooled.raw_esm_pllr (the row for our own virus).
+# NOTE  the whole table uses raw-ESM2 site PLLR (zero-shot, no adaptation, no fine-tuning); the row for our own virus takes the **raw** pooled value (+0.0113, n=778, p=0.752) and its DAPT counterpart -0.0558 (p=0.120) is recorded in row_stats - an earlier version mixed the raw row with a DAPT summary value in the same panel (trap T15).
+# NOTE  Lassa (-0.014, 2/6) and rabies (+0.054, 6/8, sign test p = 0.29) **must stay in the table**: keeping only the positive antigens means cherry-picking everywhere except our own virus.
+# NOTE  the serum arm (H3N2 Perth09 0/20, H5N1 11/13, RSV F 5/5) is in figS18_serum_arm.csv.
+antigen,label,spearman,row_kind
+H3N2_HK19,H3N2_HK19_01,0.110200,per_antibody
+H3N2_HK19,H3N2_HK19_02,0.071200,per_antibody
+H3N2_HK19,H3N2_HK19_03,0.148500,per_antibody
+H3N2_HK19,H3N2_HK19_04,0.152400,per_antibody
+H3N2_HK19,H3N2_HK19_05,0.119300,per_antibody
+H3N2_HK19,H3N2_HK19_06,0.144700,per_antibody
+H3N2_HK19,H3N2_HK19_07,0.118200,per_antibody
+H3N2_HK19,H3N2_HK19_08,0.120600,per_antibody
+H3N2_HK19,H3N2_HK19_09,0.191700,per_antibody
+H3N2_HK19,H3N2_HK19_10,0.131400,per_antibody
+H3N2_HK19,H3N2_HK19_11,0.057300,per_antibody
+H3N2_HK19,H3N2_HK19_12,0.008900,per_antibody
+H3N2_HK19,H3N2_HK19_13,0.158900,per_antibody
+H3N2_HK19,H3N2_HK19_14,0.054400,per_antibody
+H3N2_HK19,H3N2_HK19_15,0.135000,per_antibody
+H3N2_HK19,H3N2_HK19_16,0.147900,per_antibody
+H3N2_HK19,H3N2_HK19_17,0.071100,per_antibody
+H3N2_HK19,H3N2_HK19_18,0.142100,per_antibody
+H3N2_HK19,H3N2_HK19_19,0.141200,per_antibody
+H3N2_HK19,H3N2_HK19_20,0.164100,per_antibody
+H3N2_HK19,H3N2_HK19_21,0.120500,per_antibody
+H3N2_HK19,H3N2_HK19_22,0.144700,per_antibody
+H3N2_HK19,H3N2_HK19_23,0.099900,per_antibody
+H3N2_HK19,H3N2_HK19_24,0.110600,per_antibody
+H3N2_HK19,H3N2_HK19_25,0.110800,per_antibody
+H3N2_HK19,H3N2_HK19_26,0.108200,per_antibody
+H3N2_HK19,H3N2_HK19_27,0.140200,per_antibody
+H3N2_HK19,H3N2_HK19_28,0.118300,per_antibody
+H3N2_HK19,H3N2_HK19_29,0.121200,per_antibody
+H3N2_HK19,H3N2_HK19_30,0.128500,per_antibody
+H3N2_HK19,H3N2_HK19_31,0.067800,per_antibody
+H5N1_HA,H5N1_HA_01,-0.056700,per_antibody
+H5N1_HA,H5N1_HA_02,0.046000,per_antibody
+H5N1_HA,H5N1_HA_03,0.004300,per_antibody
+H5N1_HA,H5N1_HA_04,0.056900,per_antibody
+H5N1_HA,H5N1_HA_05,0.037400,per_antibody
+H5N1_HA,H5N1_HA_06,0.046100,per_antibody
+H5N1_HA,H5N1_HA_07,0.047300,per_antibody
+H5N1_HA,H5N1_HA_08,0.008200,per_antibody
+H5N1_HA,H5N1_HA_09,-0.004100,per_antibody
+RSV_F,RSV_F_01,0.060700,per_antibody
+RSV_F,RSV_F_02,0.098400,per_antibody
+RSV_F,RSV_F_03,0.060400,per_antibody
+RSV_F,RSV_F_04,0.117900,per_antibody
+RSV_F,RSV_F_05,0.033100,per_antibody
+RSV_F,RSV_F_06,-0.037100,per_antibody
+RSV_F,RSV_F_07,0.021100,per_antibody
+rabies_G,rabies_G_01,0.052600,per_antibody
+rabies_G,rabies_G_02,0.092200,per_antibody
+rabies_G,rabies_G_03,-0.003300,per_antibody
+rabies_G,rabies_G_04,-0.027600,per_antibody
+rabies_G,rabies_G_05,0.078500,per_antibody
+rabies_G,rabies_G_06,0.065700,per_antibody
+rabies_G,rabies_G_07,0.066100,per_antibody
+rabies_G,rabies_G_08,0.111700,per_antibody
+Lassa_GPC,Lassa_GPC_01,-0.005500,per_antibody
+Lassa_GPC,Lassa_GPC_02,-0.030400,per_antibody
+Lassa_GPC,Lassa_GPC_03,0.005700,per_antibody
+Lassa_GPC,Lassa_GPC_04,0.000300,per_antibody
+Lassa_GPC,Lassa_GPC_05,-0.023800,per_antibody
+Lassa_GPC,Lassa_GPC_06,-0.031500,per_antibody
+SARS_CoV_2,pooled_raw_esm_pllr,0.011339,summary

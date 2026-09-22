@@ -1,0 +1,311 @@
+{
+ "wilks": {
+  "n_antigens_total": 31,
+  "n_antigens_with_sequence": 29,
+  "control_hamming_vs_titer": {
+   "spearman": 0.0565,
+   "n": 370
+  },
+  "control_blosum62_norm_vs_titer": {
+   "spearman": 0.0141,
+   "n": 370
+  },
+  "control_grantham_norm_vs_titer": {
+   "spearman": 0.1295,
+   "n": 370
+  },
+  "embedding_vs_titer": {
+   "spearman": 0.349,
+   "n": 184,
+   "antigens": [
+    "B.1.1.7",
+    "B.1.1.7+E484K",
+    "B.1.351",
+    "B.1.351+N417K",
+    "B.1.429",
+    "B.1.429+K417N",
+    "B.1.526+E484K",
+    "B.1.617.2",
+    "B.1.617.2 (AY.1)+K417N",
+    "B.1.617.2 (AY.2)+K417N",
+    "B.1.617.2 (AY.3)+E484Q",
+    "B.1.617.2+K417N",
+    "B.1.621",
+    "BA.1",
+    "BA.1+A484K",
+    "BA.1.1",
+    "BA.2",
+    "BA.2.12.1",
+    "C.37",
+    "D614G"
+   ]
+  },
+  "partial_embedding_vs_titer_ctrl_hamming": {
+   "spearman": 0.284,
+   "n": 184
+  },
+  "double_bootstrap": {
+   "ci95": [
+    0.0733,
+    0.685
+   ],
+   "n_boot": 1000
+  },
+  "leave_one_antigen_out": {
+   "spearman_range": [
+    0.3078,
+    0.4609
+   ],
+   "spearman_mean": 0.3494
+  },
+  "mantel_permutation": {
+   "observed": 0.349,
+   "null_mean": 0.0029,
+   "p": 0.0
+  }
+ },
+ "grewar": {
+  "rows": [
+   {
+    "variant": "B.1.1.7",
+    "n_haplotypes": 204,
+    "antigenic_human": 0.6,
+    "antigenic_merged": 0.7,
+    "hamming_to_B1": 0.9596412556053812,
+    "blosum_to_B1": 0.09661638809620872,
+    "grantham_to_B1": 0.06838184012007303,
+    "embedding_to_B1": 0.0012842416763305664
+   },
+   {
+    "variant": "B.1.351",
+    "n_haplotypes": 33,
+    "antigenic_human": 3.8,
+    "antigenic_merged": 3.6,
+    "hamming_to_B1": 0.9596412556053812,
+    "blosum_to_B1": 0.09498573175703219,
+    "grantham_to_B1": 0.06861167342271077,
+    "embedding_to_B1": 0.007861018180847168
+   },
+   {
+    "variant": "P.1",
+    "n_haplotypes": 120,
+    "antigenic_human": 3.3,
+    "antigenic_merged": 3.1,
+    "hamming_to_B1": 0.013452914798206279,
+    "blosum_to_B1": 0.02079086832450061,
+    "grantham_to_B1": 0.0010883284743340024,
+    "embedding_to_B1": 0.006961941719055176
+   },
+   {
+    "variant": "B.1.526",
+    "n_haplotypes": 24,
+    "antigenic_human": 2.3,
+    "antigenic_merged": 2.1,
+    "hamming_to_B1": 0.004484304932735426,
+    "blosum_to_B1": 0.019567876070118225,
+    "grantham_to_B1": 0.00016703676434408931,
+    "embedding_to_B1": 0.00034421682357788086
+   },
+   {
+    "variant": "B.1.427",
+    "n_haplotypes": 30,
+    "antigenic_human": 0.6,
+    "antigenic_merged": 0.3,
+    "hamming_to_B1": 0.004484304932735426,
+    "blosum_to_B1": 0.020383204239706482,
+    "grantham_to_B1": 5.282818106298423e-05,
+    "embedding_to_B1": 0.002272665500640869
+   },
+   {
+    "variant": "B.1.617.2",
+    "n_haplotypes": 154,
+    "antigenic_human": 1.5,
+    "antigenic_merged": 1.4,
+    "hamming_to_B1": 0.9372197309417041,
+    "blosum_to_B1": 0.08316347329800244,
+    "grantham_to_B1": 0.06780579198687219,
+    "embedding_to_B1": 0.0030766725540161133
+   },
+   {
+    "variant": "C.37",
+    "n_haplotypes": 5,
+    "antigenic_human": 1.3,
+    "antigenic_merged": 1.1,
+    "hamming_to_B1": 0.008968609865470852,
+    "blosum_to_B1": 0.01997554015491235,
+    "grantham_to_B1": 0.0008238757400196237,
+    "embedding_to_B1": 0.0069176554679870605
+   },
+   {
+    "variant": "B.1.621",
+    "n_haplotypes": 21,
+    "antigenic_human": 3.6,
+    "antigenic_merged": 3.4,
+    "hamming_to_B1": 0.968609865470852,
+    "blosum_to_B1": 0.10436200570729719,
+    "grantham_to_B1": 0.06969170895252283,
+    "embedding_to_B1": 0.05606663227081299
+   },
+   {
+    "variant": "BA.1",
+    "n_haplotypes": 392,
+    "antigenic_human": 7.0,
+    "antigenic_merged": 6.3,
+    "hamming_to_B1": 0.9551569506726457,
+    "blosum_to_B1": 0.09417040358744395,
+    "grantham_to_B1": 0.06763146414029306,
+    "embedding_to_B1": 0.026067078113555908
+   },
+   {
+    "variant": "BA.1.1",
+    "n_haplotypes": 169,
+    "antigenic_human": 7.3,
+    "antigenic_merged": 7.0,
+    "hamming_to_B1": 0.9551569506726457,
+    "blosum_to_B1": 0.09294741133306156,
+    "grantham_to_B1": 0.06759960979471481,
+    "embedding_to_B1": 0.027441978454589844
+   },
+   {
+    "variant": "BA.2",
+    "n_haplotypes": 561,
+    "antigenic_human": 6.4,
+    "antigenic_merged": 6.0,
+    "hamming_to_B1": 0.9641255605381166,
+    "blosum_to_B1": 0.09620872401141459,
+    "grantham_to_B1": 0.06770315509126629,
+    "embedding_to_B1": 0.013424813747406006
+   },
+   {
+    "variant": "BA.2.12.1",
+    "n_haplotypes": 50,
+    "antigenic_human": 6.4,
+    "antigenic_merged": 6.1,
+    "hamming_to_B1": 0.9641255605381166,
+    "blosum_to_B1": 0.09743171626579698,
+    "grantham_to_B1": 0.06785555247532898,
+    "embedding_to_B1": 0.009304285049438477
+   },
+   {
+    "variant": "BA.4/BA.5",
+    "n_haplotypes": 760,
+    "antigenic_human": 5.9,
+    "antigenic_merged": 6.3,
+    "hamming_to_B1": 0.9730941704035875,
+    "blosum_to_B1": 0.1002853648593559,
+    "grantham_to_B1": 0.07038597310595479,
+    "embedding_to_B1": 0.012405037879943848
+   },
+   {
+    "variant": "XBB",
+    "n_haplotypes": 657,
+    "antigenic_human": null,
+    "antigenic_merged": 7.4,
+    "hamming_to_B1": 0.9461883408071748,
+    "blosum_to_B1": 0.10640032613126783,
+    "grantham_to_B1": 0.06434060257866141,
+    "embedding_to_B1": 0.14021790027618408
+   },
+   {
+    "variant": "XBB.1.16",
+    "n_haplotypes": 140,
+    "antigenic_human": null,
+    "antigenic_merged": 7.9,
+    "hamming_to_B1": 0.9461883408071748,
+    "blosum_to_B1": 0.10640032613126783,
+    "grantham_to_B1": 0.06437216034010124,
+    "embedding_to_B1": 0.14000892639160156
+   },
+   {
+    "variant": "XBB.1.5",
+    "n_haplotypes": 305,
+    "antigenic_human": null,
+    "antigenic_merged": 7.0,
+    "hamming_to_B1": 0.9461883408071748,
+    "blosum_to_B1": 0.10640032613126783,
+    "grantham_to_B1": 0.06434060257866141,
+    "embedding_to_B1": 0.13565516471862793
+   },
+   {
+    "variant": "XBB.2.3",
+    "n_haplotypes": 46,
+    "antigenic_human": null,
+    "antigenic_merged": 7.6,
+    "hamming_to_B1": 0.9461883408071748,
+    "blosum_to_B1": 0.10599266204647372,
+    "grantham_to_B1": 0.06449832050807575,
+    "embedding_to_B1": 0.14136391878128052
+   },
+   {
+    "variant": "EG.5",
+    "n_haplotypes": 127,
+    "antigenic_human": null,
+    "antigenic_merged": 7.5,
+    "hamming_to_B1": 0.9417040358744395,
+    "blosum_to_B1": 0.10558499796167958,
+    "grantham_to_B1": 0.06418621274715472,
+    "embedding_to_B1": 0.1347057819366455
+   },
+   {
+    "variant": "EG.5.1",
+    "n_haplotypes": 119,
+    "antigenic_human": null,
+    "antigenic_merged": 7.3,
+    "hamming_to_B1": 0.9417040358744395,
+    "blosum_to_B1": 0.10558499796167958,
+    "grantham_to_B1": 0.06418621274715472,
+    "embedding_to_B1": 0.13459885120391846
+   },
+   {
+    "variant": "JN.1",
+    "n_haplotypes": 352,
+    "antigenic_human": null,
+    "antigenic_merged": 6.6,
+    "hamming_to_B1": 0.9506726457399103,
+    "blosum_to_B1": 0.09131675499388504,
+    "grantham_to_B1": 0.06856503874243401,
+    "embedding_to_B1": 0.19429683685302734
+   }
+  ],
+  "hamming_to_B1_vs_antigenic_human": {
+   "spearman": 0.4505,
+   "n": 13
+  },
+  "hamming_to_B1_vs_antigenic_merged": {
+   "spearman": 0.1594,
+   "n": 20
+  },
+  "blosum_to_B1_vs_antigenic_human": {
+   "spearman": 0.3736,
+   "n": 13
+  },
+  "blosum_to_B1_vs_antigenic_merged": {
+   "spearman": 0.7774,
+   "n": 20
+  },
+  "grantham_to_B1_vs_antigenic_human": {
+   "spearman": 0.2363,
+   "n": 13
+  },
+  "grantham_to_B1_vs_antigenic_merged": {
+   "spearman": 0.0226,
+   "n": 20
+  },
+  "embedding_to_B1_vs_antigenic_human": {
+   "spearman": 0.8187,
+   "n": 13
+  },
+  "embedding_to_B1_vs_antigenic_merged": {
+   "spearman": 0.8857,
+   "n": 20
+  },
+  "partial_embedding_ctrl_hamming": {
+   "spearman": 0.8481,
+   "n": 20
+  },
+  "partial_embedding_ctrl_blosum": {
+   "spearman": 0.6842,
+   "n": 20
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "full": {
+  "n_window": 131381,
+  "n_hits": 59,
+  "v3_composite": {
+   "spearman": 0.10349262123920631,
+   "kendall_tau_b": 0.07341644061928519,
+   "auc_hit": 0.6012651700072197,
+   "top10_hits": 3
+  },
+  "v3_fitness": {
+   "spearman": 0.05982119979325518,
+   "kendall_tau_b": 0.041671534245830325,
+   "auc_hit": 0.5719049747309795,
+   "top10_hits": 3
+  },
+  "dapt_pllr": {
+   "spearman": 0.26992100031854016,
+   "kendall_tau_b": 0.1969894181421068,
+   "auc_hit": 0.6339086189706742,
+   "top10_hits": 6
+  },
+  "prevalence_last": {
+   "spearman": 0.12187560450448925,
+   "kendall_tau_b": 0.08459302364266241,
+   "auc_hit": 0.7810533915494895,
+   "top10_hits": 9
+  },
+  "prevalence_max": {
+   "spearman": 0.2184677293120005,
+   "kendall_tau_b": 0.156007872961683,
+   "auc_hit": 0.6933853611579056,
+   "top10_hits": 5
+  },
+  "untied_within_prevalence_last": {
+   "n": 113,
+   "v3_composite": 0.1536003200621767,
+   "v3_fitness": 0.051742641085508995,
+   "dapt_pllr": 0.3469394216503027,
+   "prevalence_last": 0.6800311196488016,
+   "prevalence_max": 0.4805082102211612
+  }
+ },
+ "thin": {
+  "n_window": 3145,
+  "n_hits": 58,
+  "v3_composite": {
+   "spearman": 0.12100068303615545,
+   "kendall_tau_b": 0.09539987157107668,
+   "auc_hit": 0.5960491414211923,
+   "top10_hits": 3
+  },
+  "v3_fitness": {
+   "spearman": 0.08405807839361222,
+   "kendall_tau_b": 0.06629751931548589,
+   "auc_hit": 0.5657894736842105,
+   "top10_hits": 3
+  },
+  "dapt_pllr": {
+   "spearman": 0.20857366216358442,
+   "kendall_tau_b": 0.16587276864516934,
+   "auc_hit": 0.6391700404858299,
+   "top10_hits": 6
+  },
+  "prevalence_last": {
+   "spearman": 0.20164960270963522,
+   "kendall_tau_b": 0.15870348337004803,
+   "auc_hit": 0.7837323747033366,
+   "top10_hits": 9
+  },
+  "prevalence_max": {
+   "spearman": 0.21000896961471935,
+   "kendall_tau_b": 0.16436425601117743,
+   "auc_hit": 0.7042963841965657,
+   "top10_hits": 5
+  },
+  "untied_within_prevalence_last": {
+   "n": 113,
+   "v3_composite": 0.12454635606213196,
+   "v3_fitness": 0.08156385961480603,
+   "dapt_pllr": 0.24681492753423856,
+   "prevalence_last": 0.6426750108763684,
+   "prevalence_max": 0.41299283738141246
+  }
+ }
+}

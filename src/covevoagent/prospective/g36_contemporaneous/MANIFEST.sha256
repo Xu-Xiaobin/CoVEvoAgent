@@ -1,0 +1,14 @@
+# Regenerated for the public release.
+#   original manifest sha256: 0eb6bd0c4ecfd3b3de573a8a5c5140f6a3064229cbe05aeca523e66d3fa4c6e7
+#   entries re-pointed at their location in this release and re-hashed.
+#   Files that are not distributed here are kept as explicit NOT_SHIPPED
+#   lines with the reason, so no entry is silently dropped.
+#   Scientific payloads (frozen prediction JSONs, result JSONs) are
+#   byte-identical to the originals; only file locators changed.
+# G36 frozen inputs (sha256)
+NOT_SHIPPED  agent/prospective_leg/full_export/g16/batch_manifest.tsv  (GISAID-derived per-sequence table not redistributable)
+553735513532023580a2cf364647b2d8309decec9d0024f7aed85b6c55e4e350  ../../../../src/covevoagent/prospective/full_export/g16/scores.tsv
+NOT_SHIPPED  agent/prospective_leg/g29_frequency_forecast/availability_counts.pkl  (large intermediate (pickle) not shipped; regenerable from the pipeline)
+07cb0b8f91cd55d0c0500d6f9eb3ba200513d42c1536bd2c6d541780d12f1149  ../../../../src/covevoagent/prospective/prereg_v2/frozen_predictions_v2.json  (re-hashed: project renamed, workspace paths rewritten)
+5880580784c89c188ae82cd206fa7660ae0f179d86a1a9749b0e785d10f2c992  PROTOCOL.md
+ec9cb03ddeb9bd646c0fdb16fae513bd621b4907c97e9a76ceb8be349e7f5215  freeze_g36.py  (re-hashed: path refactor)

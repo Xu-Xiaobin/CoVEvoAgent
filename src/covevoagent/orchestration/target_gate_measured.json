@@ -1,0 +1,138 @@
+{
+ "assay": "LY_CoV1404_escape",
+ "trained_targets": [
+  "Omicron_BA1",
+  "Omicron_BA2",
+  "Wuhan_Hu_1"
+ ],
+ "identity_to_trained_backgrounds": {
+  "2021-06": {
+   "Omicron_BA1": 0.9327,
+   "Omicron_BA2": 0.9283,
+   "Wuhan_Hu_1": 0.9821
+  },
+  "2021-12": {
+   "Omicron_BA1": 0.9283,
+   "Omicron_BA2": 0.9238,
+   "Wuhan_Hu_1": 0.9865
+  },
+  "2022-06": {
+   "Omicron_BA1": 0.9686,
+   "Omicron_BA2": 0.9955,
+   "Wuhan_Hu_1": 0.9238
+  },
+  "2022-12": {
+   "Omicron_BA1": 0.9417,
+   "Omicron_BA2": 0.9686,
+   "Wuhan_Hu_1": 0.9058
+  }
+ },
+ "rule": "an origin's background maps to a trained target when identity >= 0.95 to that target's own DMS background sequence; the matched target is the argmax identity",
+ "origins": {
+  "2021-06": {
+   "n_candidates": 1325,
+   "identity_to_trained": {
+    "Omicron_BA1": 0.9327,
+    "Omicron_BA2": 0.9283,
+    "Wuhan_Hu_1": 0.9821
+   },
+   "matched_target": "Wuhan_Hu_1",
+   "matched_identity": 0.9821,
+   "testable": true,
+   "scored_under_ancestral": 922,
+   "scored_under_matched": 922,
+   "gains_escape_coverage": 0,
+   "n_paired": 922,
+   "mean_abs_score_delta_on_paired": 0.0,
+   "max_abs_score_delta": 0.0,
+   "verdict": "no switching possible: the origin's background IS the ancestral one, so the gate is a no-op here"
+  },
+  "2021-12": {
+   "n_candidates": 1317,
+   "identity_to_trained": {
+    "Omicron_BA1": 0.9283,
+    "Omicron_BA2": 0.9238,
+    "Wuhan_Hu_1": 0.9865
+   },
+   "matched_target": "Wuhan_Hu_1",
+   "matched_identity": 0.9865,
+   "testable": true,
+   "scored_under_ancestral": 914,
+   "scored_under_matched": 914,
+   "gains_escape_coverage": 0,
+   "n_paired": 914,
+   "mean_abs_score_delta_on_paired": 0.0,
+   "max_abs_score_delta": 0.0,
+   "verdict": "no switching possible: the origin's background IS the ancestral one, so the gate is a no-op here"
+  },
+  "2022-06": {
+   "n_candidates": 1318,
+   "identity_to_trained": {
+    "Omicron_BA1": 0.9686,
+    "Omicron_BA2": 0.9955,
+    "Wuhan_Hu_1": 0.9238
+   },
+   "matched_target": "Omicron_BA2",
+   "matched_identity": 0.9955,
+   "testable": true,
+   "scored_under_ancestral": 915,
+   "scored_under_matched": 715,
+   "gains_escape_coverage": -200,
+   "n_paired": 655,
+   "mean_abs_score_delta_on_paired": 0.009712,
+   "max_abs_score_delta": 0.128919,
+   "verdict": "switching to Omicron_BA2 changes escape coverage by -200 mutations and moves paired scores by mean |delta| 0.009712"
+  },
+  "2022-12": {
+   "n_candidates": 1313,
+   "identity_to_trained": {
+    "Omicron_BA1": 0.9417,
+    "Omicron_BA2": 0.9686,
+    "Wuhan_Hu_1": 0.9058
+   },
+   "matched_target": "Omicron_BA2",
+   "matched_identity": 0.9686,
+   "testable": true,
+   "scored_under_ancestral": 910,
+   "scored_under_matched": 709,
+   "gains_escape_coverage": -201,
+   "n_paired": 649,
+   "mean_abs_score_delta_on_paired": 0.009689,
+   "max_abs_score_delta": 0.128919,
+   "verdict": "switching to Omicron_BA2 changes escape coverage by -201 mutations and moves paired scores by mean |delta| 0.009689"
+  }
+ },
+ "summary": {
+  "origins_total": 4,
+  "origins_testable": [
+   "2021-06",
+   "2021-12",
+   "2022-06",
+   "2022-12"
+  ],
+  "origins_where_switching_is_possible": [
+   "2022-06",
+   "2022-12"
+  ],
+  "origins_not_testable": [],
+  "measured_pairs": {
+   "2021-06": {
+    "gains_escape_coverage": 0,
+    "mean_abs_score_delta_on_paired": 0.0
+   },
+   "2021-12": {
+    "gains_escape_coverage": 0,
+    "mean_abs_score_delta_on_paired": 0.0
+   },
+   "2022-06": {
+    "gains_escape_coverage": -200,
+    "mean_abs_score_delta_on_paired": 0.009712
+   },
+   "2022-12": {
+    "gains_escape_coverage": -201,
+    "mean_abs_score_delta_on_paired": 0.009689
+   }
+  },
+  "verdict": "gate measurable at 4 of 4 origins, and switching is possible at 2 of them (the other testable origins already use the ancestral background, so the gate is a no-op there); the trained target set remains the bound"
+ }
+}

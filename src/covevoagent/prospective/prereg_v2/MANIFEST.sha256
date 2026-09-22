@@ -1,0 +1,25 @@
+# Regenerated for the public release.
+#   original manifest sha256: 48e2f6b9b851ed61bc8b71fe7a591d66812aaa3bebc0366497f7dcf8cc6fe44d
+#   entries re-pointed at their location in this release and re-hashed.
+#   Files that are not distributed here are kept as explicit NOT_SHIPPED
+#   lines with the reason, so no entry is silently dropped.
+#   Scientific payloads (frozen prediction JSONs, result JSONs) are
+#   byte-identical to the originals; only file locators changed.
+# NOTE 2026-09-14: evaluate_prereg_v2.py is deliberately NOT hash-pinned here. The manifest pins the prediction payload and the inference assets, which is what pre-registration must freeze; the evaluator is code and must stay fixable. It was repaired on 2026-09-14 after the G31 audit found that window_stats took per-month counts from the whole manifest and divided empty months by one, which emitted 28 dominance hits beside an outcome window containing 0 sequences. See PREREGISTRATION.md §13.
+NOT_SHIPPED  frozen_predictions_v2.json  (not present in the public release)
+NOT_SHIPPED  frozen_predictions_v2.json  (not present in the public release)
+NOT_SHIPPED  build_prereg_v2.py  (not present in the public release)
+NOT_SHIPPED  PREREGISTRATION.md  (not present in the public release)
+a08adabb949fa67ad3c14b509d04fd60368b35007b0095e3358f81200c4f4db0  /mnt/afs/250010120/Software/hf/esm2_t33_650M_UR50D/model.safetensors
+539095c22efc52a09d6147074ba4ca119f76a890df5901213b2b55f7d2f96b2b  /mnt/afs/250010120/Software/hf/esm2_t33_650M_UR50D/config.json
+4f9f67e6c3211efcb154847903c7d4602cac3f497545c02eabbc783e6db479f0  /mnt/aoss/AgEvoAgent/esm_ft/esm_rbd_dapt/output/dapt/full_seqid_aligned_drop56_bs32_gc1_eff128_20260601_0924/best_adapter/adapter_model.safetensors
+28641c50c93c1978c4c262b284dc9dff08f83f2e9f881419528577d8a4c96bd8  /mnt/aoss/AgEvoAgent/esm_ft/esm_rbd_dapt/output/dapt/full_seqid_aligned_drop56_bs32_gc1_eff128_20260601_0924/best_adapter/adapter_config.json
+56efcebd1ae33989df759d87e2e98f4f0b498789657185af86740ba6c6a32eda  /mnt/aoss/AgEvoAgent/esm_ft/esm_rbd_dapt/output/dms_sft/dms_sft_v3_muteffect_20260624_1529/dms_sft_v3_head.pt
+21ca4be2ca94945f76925882b96630ce2b04fbc7cb2c93db62dc59a575f1fef5  /mnt/aoss/AgEvoAgent/esm_ft/esm_rbd_dapt/configs/train_dms_sft_v3_muteffect.yaml
+3724d6a730580af50c4c1bba42edcb545bbcb0d49e8860b3528b08adb3731867  /mnt/aoss/AgEvoAgent/esm_ft/data/dms/Starr_LYCoV1404_escape_long_format_data_v2.csv
+3e24b148fe99b490df965b6d69d22c0d46b9e5e1ee2e44768c3f30745694c980  /mnt/aoss/AgEvoAgent/esm_ft/esm_rbd_dapt/prepared/dms_v3/dms_v3_train.tsv
+60d9e3227d08848aacd7bac7a0c0a44bd1987a81e6123d5c87d2cf6201276adb  /mnt/aoss/AgEvoAgent/esm_ft/esm_rbd_dapt/prepared/full_seqid_aligned/rbd_train.drop56.tsv
+NOT_SHIPPED  agent/prospective_leg/g16/batch_manifest.tsv  (GISAID-derived per-sequence table not redistributable; sha256 58cd5aae…c36b7aa94c6)
+cdae59a5a7ae4fcdd37fcd741a200459c35af319d7aad01d35b796dd6fa6fee7  /mnt/aoss/AgEvoAgent/agent/prospective_leg/g16/scores.tsv
+8574f5e791c5424a3879fdad5428648cbc425cd995a4810dd83d4b0881e5ae34  /mnt/aoss/AgEvoAgent/esm_ft/esm_rbd_dapt/output/fitness_forecast/fitness_forecast_merged.tsv
+22b637849b34114edf80f6aa4cf179b06a1f83ffa9cc44766f8d7692f813e7e6  /mnt/aoss/AgEvoAgent/agent/prospective_leg/planning_power_probe.json

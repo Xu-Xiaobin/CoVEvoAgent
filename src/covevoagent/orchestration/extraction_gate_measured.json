@@ -1,0 +1,69 @@
+{
+ "extractor": "prepare_rbd_aligned.extract_rbd (extraction_mode='hybrid')",
+ "validity_bound": {
+  "spike_length_range": [
+   1250,
+   1290
+  ],
+  "max_resolved_mismatches": 40,
+  "note": "X counted as coverage, not as a mismatch"
+ },
+ "batches": {
+  "w2021H2a": {
+   "n_extraction_failures": 30,
+   "failure_reasons": {
+    "mapping_incomplete": 30
+   },
+   "recoverable": 0,
+   "recoverable_and_valid": 0,
+   "recovery_methods": {},
+   "novel_mutations_from_recovery": [],
+   "n_novel_mutations": 0,
+   "examples": []
+  },
+  "w2022H1a": {
+   "n_extraction_failures": 42,
+   "failure_reasons": {
+    "mapping_incomplete": 42
+   },
+   "recoverable": 0,
+   "recoverable_and_valid": 0,
+   "recovery_methods": {},
+   "novel_mutations_from_recovery": [],
+   "n_novel_mutations": 0,
+   "examples": []
+  },
+  "w2022H2a": {
+   "n_extraction_failures": 77,
+   "failure_reasons": {
+    "mapping_incomplete": 77
+   },
+   "recoverable": 0,
+   "recoverable_and_valid": 0,
+   "recovery_methods": {},
+   "novel_mutations_from_recovery": [],
+   "n_novel_mutations": 0,
+   "examples": []
+  },
+  "w2023H1a": {
+   "n_extraction_failures": 37,
+   "failure_reasons": {
+    "mapping_incomplete": 37
+   },
+   "recoverable": 0,
+   "recoverable_and_valid": 0,
+   "recovery_methods": {},
+   "novel_mutations_from_recovery": [],
+   "n_novel_mutations": 0,
+   "examples": []
+  }
+ },
+ "summary": {
+  "n_extraction_failures": 186,
+  "recoverable": 0,
+  "recoverable_and_valid": 0,
+  "n_novel_mutations_union": 0,
+  "novel_mutations_union": [],
+  "verdict": "deviation on this gate has NO measured effect: the deployed extractor's failures are not recoverable into new information"
+ }
+}

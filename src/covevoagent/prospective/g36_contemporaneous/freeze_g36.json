@@ -1,0 +1,115 @@
+{
+ "protocol_sha256": "5880580784c89c188ae82cd206fa7660ae0f179d86a1a9749b0e785d10f2c992",
+ "inputs": {
+  "agent/prospective_leg/full_export/g16/batch_manifest.tsv": {
+   "sha256": "3b72f5a8a472a5c31ce16d5e2e22e4b0a4001fb01dafeaf4eeab208caa0dd753",
+   "bytes": 97931277
+  },
+  "agent/prospective_leg/full_export/g16/scores.tsv": {
+   "sha256": "553735513532023580a2cf364647b2d8309decec9d0024f7aed85b6c55e4e350",
+   "bytes": 66102
+  },
+  "agent/prospective_leg/g29_frequency_forecast/availability_counts.pkl": {
+   "sha256": "824ef9db97442d91fde412735f9f475f8ba49c2243b81ac801a881d77cee2a54",
+   "bytes": 10468040
+  },
+  "agent/prospective_leg/prereg_v2/frozen_predictions_v2.json": {
+   "sha256": "07cb0b8f91cd55d0c0500d6f9eb3ba200513d42c1536bd2c6d541780d12f1149",
+   "bytes": 232430
+  }
+ },
+ "frozen_at_utc": "2026-09-15T12:09:49Z",
+ "windows": {
+  "W1": {
+   "range": [
+    "2025-07-10",
+    "2025-12-31"
+   ],
+   "n_sequences": 94898,
+   "n_mutations": 952
+  },
+  "W2_primary": {
+   "range": [
+    "2026-01-01",
+    "2026-07-31"
+   ],
+   "n_sequences": 34765,
+   "n_mutations": 577
+  },
+  "W2_full": {
+   "range": [
+    "2026-01-01",
+    "2026-09-01"
+   ],
+   "n_sequences": 36483,
+   "n_mutations": 579
+  },
+  "W1_secondary": {
+   "range": [
+    "2025-07-10",
+    "2025-09-30"
+   ],
+   "n_sequences": 60403,
+   "n_mutations": 832
+  },
+  "W2_secondary": {
+   "range": [
+    "2025-10-01",
+    "2026-07-31"
+   ],
+   "n_sequences": 69260,
+   "n_mutations": 901
+  }
+ },
+ "checks": {
+  "W1_W2_disjoint": true,
+  "scores_cover_W1_universe": true,
+  "scores_cover_W2_universe": true,
+  "n_scored_mutations": 1057,
+  "lag_table_keys": 872956,
+  "origin_week_index": 2921,
+  "W2_primary_end_week_index": 2952
+ },
+ "availability_weights_by_collection_week": {
+  "2897": 0.916305,
+  "2898": 0.904621,
+  "2899": 0.909935,
+  "2900": 0.895121,
+  "2901": 0.876431,
+  "2902": 0.890443,
+  "2903": 0.892916,
+  "2904": 0.909583,
+  "2905": 0.911674,
+  "2906": 0.89825,
+  "2907": 0.895262,
+  "2908": 0.871046,
+  "2909": 0.894948,
+  "2910": 0.888212,
+  "2911": 0.862987,
+  "2912": 0.826114,
+  "2913": 0.798028,
+  "2914": 0.747054,
+  "2915": 0.710023,
+  "2916": 0.637832,
+  "2917": 0.465944,
+  "2918": 0.228594,
+  "2919": 0.075811,
+  "2920": 0.013385,
+  "2921": 0.0
+ },
+ "effective_W1_sample_size": 75347.6,
+ "z_references_frozen": {
+  "ACE2_binding": {
+   "mean": 0.480965,
+   "std": 0.069046
+  },
+  "RBD_expression": {
+   "mean": 0.728965,
+   "std": 0.058424
+  },
+  "LY_CoV1404_escape": {
+   "mean": 0.040362,
+   "std": 0.041357
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "source": "agent/prospective_leg/full_export/data/nextclade_out/nextclade.cds_translation.S.fasta",
+ "s_source_sha256": "ceedbeacdc580fa87b8eb94914151be0f21b08a276d8fb14ca96688a0ed4a93b",
+ "n_records_read": 149747,
+ "n_haplotypes": 6367,
+ "months": {
+  "first": "2025-07",
+  "last": "2026-09",
+  "n": 15
+ },
+ "dropped": {
+  "high_ambiguity": 18527
+ },
+ "elapsed_s": 3.2,
+ "recipe": {
+  "rbd_window_1based": [
+   319,
+   541
+  ],
+  "length_window": [
+   1250,
+   1290
+  ],
+  "max_rbd_differences": 40,
+  "x_max": 0.1,
+  "ambiguity": "X is ambiguous, not a substitution (deployed enumerate_mutations)",
+  "divergence_denominator": "223 RBD positions (the deployed window)",
+  "identity": "RBD amino-acid string (as in G26)",
+  "note": "input table only; no outcome computed here"
+ }
+}

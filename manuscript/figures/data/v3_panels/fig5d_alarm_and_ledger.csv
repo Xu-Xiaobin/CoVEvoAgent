@@ -1,0 +1,16 @@
+# Fig 5d (new panel in v5) - scheduling and alarm calibration (+ one row for the L1 decision ledger).
+# SOURCE: agent/scheduler/alarm_calibration.json (checks.calibration / control / small_injection / injected / verdict)
+# SOURCE: agent/scheduler/state.json (series_as_of,ticks,last_run), agent/scheduler/queue.jsonl (last line = the batch job queued at the first deployment)
+# SOURCE: agent/orchestration/decision_ledger.json (7 ingest gates × 4 batches ledger)
+# NOTE  jobs carry kind=measurement + no_forecast=true => the loop never scores, and the GPU jobs are still submitted by the operator.
+# NOTE  registry.json: weekly_brief 7d / alarm_calibration 90d / trigger_batch 1d; throttle: the alarm is the only entry point + hysteresis.
+kind,key,value_a,value_b,value_c,note
+calibration,n_weekly_cutoffs,315,,,"rising-count distribution={""min"": 0, ""median"": 4, ""p75"": 7, ""p90"": 18, ""p95"": 20, ""max"": 26}"
+calibration,first_draft_threshold,3,0.657,,false-alarm rate of the first draft threshold
+scenario,control,3,False,NA,"the real series truncated at 2024-06-30, no injection"
+scenario,small_injection,7,False,4,below the calibrated operating point; should NOT fire
+scenario,injected,25,True,22,
+verdict,alarm_calibration,alarm fires on large injected drift and stays silent on both the control and the small injection,,,fires_on_large_injected_drift=True silent_on_control=True silent_on_small=True
+deployment_tick,state,2026-04-26,4,,"last_run={""trigger_batch"": ""2026-09-16T13:15:47.263436+00:00"", ""weekly_brief"": ""2026-09-16T13:20:59.554587+00:00"", ""alarm_calibration"": ""2026-09-16T13:20:59.554587+00:00""}"
+deployment_tick,queued_batch,2026-04-26,21,measurement,job=trigger_batch status=prepared
+ledger,decision_ledger,"{""registry"": [{""gate"": ""empty_sequence"", ""default_action"": ""drop"", ""threshold"": ""len(normalized_sequence) == 0"", ""alternatives"": [""drop""], ""evidence"": ""-"", ""note"": ""no information to score; no alterna",,,see report §26: the ledger exactly reproduces the qc_report.json counts of the four batches

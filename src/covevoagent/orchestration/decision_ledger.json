@@ -1,0 +1,796 @@
+{
+ "registry": [
+  {
+   "gate": "empty_sequence",
+   "default_action": "drop",
+   "threshold": "len(normalized_sequence) == 0",
+   "alternatives": [
+    "drop"
+   ],
+   "evidence": "-",
+   "note": "no information to score; no alternative is defensible"
+  },
+  {
+   "gate": "high_ambiguity",
+   "default_action": "drop",
+   "threshold": "X-fraction > 0.10 (X_MAX)",
+   "alternatives": [
+    "drop",
+    "recover_if_valid"
+   ],
+   "evidence": "ambiguity_fraction, canonical_length, n_differences_vs_reference",
+   "note": "the gate is a single global constant; a planner could recover a record whose RBD window is nonetheless canonical and <= 40 differences from the reference (G26's validity bound). Any recovery MUST pass that bound or it is not counted."
+  },
+  {
+   "gate": "too_short",
+   "default_action": "drop",
+   "threshold": "len(sequence) < 541 (RBD_END)",
+   "alternatives": [
+    "drop"
+   ],
+   "evidence": "sequence_length",
+   "note": "cannot contain the RBD window; unrecoverable by construction"
+  },
+  {
+   "gate": "non_human_host",
+   "default_action": "drop",
+   "threshold": "host not in {human, homo sapiens, human host}",
+   "alternatives": [
+    "drop"
+   ],
+   "evidence": "host",
+   "note": "scope decision for a human-surveillance tool, not a data-quality call"
+  },
+  {
+   "gate": "missing_date",
+   "default_action": "drop",
+   "threshold": "sample_collection_date empty",
+   "alternatives": [
+    "drop"
+   ],
+   "evidence": "sample_collection_date",
+   "note": "needed for the time split; without it the record cannot be placed"
+  },
+  {
+   "gate": "rbd_extraction",
+   "default_action": "drop",
+   "threshold": "extraction_status != ok or mapping_complete == False (hybrid: simple_slice -> pairwise_aligned)",
+   "alternatives": [
+    "drop",
+    "fallback_pairwise_aligned",
+    "accept_partial_with_flag"
+   ],
+   "evidence": "extraction_method, failure_reason, mapping_complete, n_differences_vs_reference",
+   "note": "the loop already falls back from simple_slice to pairwise_aligned inside extract_rbd; the remaining decision is what to do when BOTH fail (mapping_incomplete). The deployed loop drops silently; a planner could fall back further or accept a flagged partial."
+  },
+  {
+   "gate": "v4_target_choice",
+   "default_action": "v3_heads",
+   "threshold": "the batch declares no trained v4 target (--escape-channel v3, the default); v4 requires an explicit v4:<target> with target in Wuhan_Hu_1/Omicron_BA1/Omicron_BA2",
+   "alternatives": [
+    "v3_heads",
+    "v4_stageC_escape_head"
+   ],
+   "evidence": "escape_channel.json (channel, target, source), scores.tsv columns, risk_rank.json",
+   "note": "CLOSED 2026-09-16 (G37 item 4): the channel is now a DECLARED property of the batch rather than a side effect of a flag. `score` records it to escape_channel.json, refuses to append a second channel into one scores.tsv, and `rank` must declare the same channel or it errors instead of substituting the other one. Batches declaring different targets are not comparable on this channel, and the report says so. Probes: agent/g37_policies/verify_policies.py."
+  }
+ ],
+ "context": {
+  "measured_drop_spread": {
+   "high_ambiguity_per_1500": {
+    "w2021H2a": 438,
+    "w2022H1a": 526,
+    "w2022H2a": 43,
+    "w2023H1a": 87
+   },
+   "rbd_extraction_failures_per_1500": {
+    "w2021H2a": 30,
+    "w2022H1a": 42,
+    "w2022H2a": 77,
+    "w2023H1a": 37
+   },
+   "reading": "the same gate discards 10x more sequences in one 3-month window than in another, and nothing upstream can act on the difference"
+  },
+  "reporting_layer_blind_spot": "BatchStore.batch_summary reads only risk_rank.json's batch block, so no briefing could mention the QC loss; fixed in this phase by a qc_report source plus an ingest_qc tool."
+ },
+ "extraction_gate": "NOT re-executed: the deployed hybrid extractor (simple_slice -> pairwise_aligned) is the reference implementation. The ledger reproduces every other gate exactly, and the residual difference in kept counts equals the qc_report's rbd_extraction failures by construction.",
+ "semantics": "default_action reproduces the deployed loop; a planner deviation must name an alternative and carries its own reason, so the deterministic path stays the reference",
+ "batches": {
+  "w2021H2a": {
+   "batch": "w2021H2a",
+   "rows": [
+    {
+     "batch": "w2021H2a",
+     "gate": "empty_sequence",
+     "observed": 0,
+     "threshold": "len(normalized_sequence) == 0",
+     "action": "drop",
+     "reason": "default-gate",
+     "alternatives": [
+      "drop"
+     ],
+     "evidence_fields": "-",
+     "consequence": "nothing to score",
+     "recoverable_under_planner": 0,
+     "recoverable_and_valid": 0,
+     "evidence_stats": null,
+     "examples": []
+    },
+    {
+     "batch": "w2021H2a",
+     "gate": "high_ambiguity",
+     "observed": 438,
+     "threshold": "X-fraction > 0.10 (X_MAX)",
+     "action": "drop",
+     "reason": "default-gate",
+     "alternatives": [
+      "drop",
+      "recover_if_valid"
+     ],
+     "evidence_fields": "ambiguity_fraction, canonical_length, n_differences_vs_reference",
+     "consequence": "sequence contributes no mutations to the ranking",
+     "recoverable_under_planner": 438,
+     "recoverable_and_valid": 193,
+     "evidence_stats": {
+      "n_evaluated": 438,
+      "median_resolved_mismatches": 833,
+      "max_resolved_mismatches": 1021,
+      "median_n_ambiguous": 141,
+      "share_within_validity_bound": 0.4406,
+      "recoverable_and_valid": 193
+     },
+     "examples": [
+      {
+       "accession": "REDACTED_GISAID_ACCESSION",
+       "resolved_mismatches": 4,
+       "n_ambiguous": 164,
+       "x_frac": 0.1287,
+       "passes_validity_bound": true
+      },
+      {
+       "accession": "REDACTED_GISAID_ACCESSION",
+       "resolved_mismatches": 995,
+       "n_ambiguous": 141,
+       "x_frac": 0.1109,
+       "passes_validity_bound": false
+      },
+      {
+       "accession": "REDACTED_GISAID_ACCESSION",
+       "resolved_mismatches": 997,
+       "n_ambiguous": 139,
+       "x_frac": 0.1094,
+       "passes_validity_bound": false
+      }
+     ]
+    },
+    {
+     "batch": "w2021H2a",
+     "gate": "too_short",
+     "observed": 10,
+     "threshold": "len(sequence) < 541 (RBD_END)",
+     "action": "drop",
+     "reason": "default-gate",
+     "alternatives": [
+      "drop"
+     ],
+     "evidence_fields": "sequence_length",
+     "consequence": "sequence contributes no mutations to the ranking",
+     "recoverable_under_planner": 0,
+     "recoverable_and_valid": 0,
+     "evidence_stats": null,
+     "examples": []
+    },
+    {
+     "batch": "w2021H2a",
+     "gate": "non_human_host",
+     "observed": 0,
+     "threshold": "host not in {human, homo sapiens, human host}",
+     "action": "drop",
+     "reason": "default-gate",
+     "alternatives": [
+      "drop"
+     ],
+     "evidence_fields": "host",
+     "consequence": "out of scope",
+     "recoverable_under_planner": 0,
+     "recoverable_and_valid": 0,
+     "evidence_stats": null,
+     "examples": []
+    },
+    {
+     "batch": "w2021H2a",
+     "gate": "missing_date",
+     "observed": 0,
+     "threshold": "sample_collection_date empty",
+     "action": "drop",
+     "reason": "default-gate",
+     "alternatives": [
+      "drop"
+     ],
+     "evidence_fields": "sample_collection_date",
+     "consequence": "cannot be placed in the time split",
+     "recoverable_under_planner": 0,
+     "recoverable_and_valid": 0,
+     "evidence_stats": null,
+     "examples": []
+    },
+    {
+     "batch": "w2021H2a",
+     "gate": "rbd_extraction",
+     "observed": 0,
+     "threshold": "extraction_status != ok or mapping_complete == False (hybrid: simple_slice -> pairwise_aligned)",
+     "action": "drop",
+     "reason": "default-gate",
+     "alternatives": [
+      "drop",
+      "fallback_pairwise_aligned",
+      "accept_partial_with_flag"
+     ],
+     "evidence_fields": "extraction_method, failure_reason, mapping_complete, n_differences_vs_reference",
+     "consequence": "sequence contributes no mutations to the ranking",
+     "recoverable_under_planner": 0,
+     "recoverable_and_valid": 0,
+     "evidence_stats": null,
+     "examples": []
+    },
+    {
+     "batch": "w2021H2a",
+     "gate": "v4_target_choice",
+     "observed": 0,
+     "threshold": "the batch declares no trained v4 target (--escape-channel v3, the default); v4 requires an explicit v4:<target> with target in Wuhan_Hu_1/Omicron_BA1/Omicron_BA2",
+     "action": "v3_heads",
+     "reason": "default-gate",
+     "alternatives": [
+      "v3_heads",
+      "v4_stageC_escape_head"
+     ],
+     "evidence_fields": "escape_channel.json (channel, target, source), scores.tsv columns, risk_rank.json",
+     "consequence": "escape channel not evaluated for this batch",
+     "recoverable_under_planner": 0,
+     "recoverable_and_valid": 0,
+     "evidence_stats": null,
+     "examples": []
+    }
+   ],
+   "cross_check": {
+    "qc_report_present": true,
+    "qc_n_input": 1500,
+    "qc_n_kept": 1022,
+    "ledger_n_seen": 1500,
+    "ledger_n_kept": 1052,
+    "qc_high_ambiguity": 438,
+    "ledger_high_ambiguity": 438,
+    "qc_too_short": 10,
+    "ledger_too_short": 10,
+    "qc_rbd_extraction": 30,
+    "ledger_rbd_extraction": 0,
+    "kept_difference_explained_by_extraction": true,
+    "kept_matches": false,
+    "high_ambiguity_matches": true,
+    "rbd_extraction_matches": false
+   }
+  },
+  "w2022H1a": {
+   "batch": "w2022H1a",
+   "rows": [
+    {
+     "batch": "w2022H1a",
+     "gate": "empty_sequence",
+     "observed": 0,
+     "threshold": "len(normalized_sequence) == 0",
+     "action": "drop",
+     "reason": "default-gate",
+     "alternatives": [
+      "drop"
+     ],
+     "evidence_fields": "-",
+     "consequence": "nothing to score",
+     "recoverable_under_planner": 0,
+     "recoverable_and_valid": 0,
+     "evidence_stats": null,
+     "examples": []
+    },
+    {
+     "batch": "w2022H1a",
+     "gate": "high_ambiguity",
+     "observed": 526,
+     "threshold": "X-fraction > 0.10 (X_MAX)",
+     "action": "drop",
+     "reason": "default-gate",
+     "alternatives": [
+      "drop",
+      "recover_if_valid"
+     ],
+     "evidence_fields": "ambiguity_fraction, canonical_length, n_differences_vs_reference",
+     "consequence": "sequence contributes no mutations to the ranking",
+     "recoverable_under_planner": 526,
+     "recoverable_and_valid": 11,
+     "evidence_stats": {
+      "n_evaluated": 526,
+      "median_resolved_mismatches": 955,
+      "max_resolved_mismatches": 1044,
+      "median_n_ambiguous": 183,
+      "share_within_validity_bound": 0.0209,
+      "recoverable_and_valid": 11
+     },
+     "examples": [
+      {
+       "accession": "REDACTED_GISAID_ACCESSION",
+       "resolved_mismatches": 985,
+       "n_ambiguous": 153,
+       "x_frac": 0.1204,
+       "passes_validity_bound": false
+      },
+      {
+       "accession": "REDACTED_GISAID_ACCESSION",
+       "resolved_mismatches": 985,
+       "n_ambiguous": 153,
+       "x_frac": 0.1204,
+       "passes_validity_bound": false
+      },
+      {
+       "accession": "REDACTED_GISAID_ACCESSION",
+       "resolved_mismatches": 985,
+       "n_ambiguous": 153,
+       "x_frac": 0.1204,
+       "passes_validity_bound": false
+      }
+     ]
+    },
+    {
+     "batch": "w2022H1a",
+     "gate": "too_short",
+     "observed": 2,
+     "threshold": "len(sequence) < 541 (RBD_END)",
+     "action": "drop",
+     "reason": "default-gate",
+     "alternatives": [
+      "drop"
+     ],
+     "evidence_fields": "sequence_length",
+     "consequence": "sequence contributes no mutations to the ranking",
+     "recoverable_under_planner": 0,
+     "recoverable_and_valid": 0,
+     "evidence_stats": null,
+     "examples": []
+    },
+    {
+     "batch": "w2022H1a",
+     "gate": "non_human_host",
+     "observed": 0,
+     "threshold": "host not in {human, homo sapiens, human host}",
+     "action": "drop",
+     "reason": "default-gate",
+     "alternatives": [
+      "drop"
+     ],
+     "evidence_fields": "host",
+     "consequence": "out of scope",
+     "recoverable_under_planner": 0,
+     "recoverable_and_valid": 0,
+     "evidence_stats": null,
+     "examples": []
+    },
+    {
+     "batch": "w2022H1a",
+     "gate": "missing_date",
+     "observed": 0,
+     "threshold": "sample_collection_date empty",
+     "action": "drop",
+     "reason": "default-gate",
+     "alternatives": [
+      "drop"
+     ],
+     "evidence_fields": "sample_collection_date",
+     "consequence": "cannot be placed in the time split",
+     "recoverable_under_planner": 0,
+     "recoverable_and_valid": 0,
+     "evidence_stats": null,
+     "examples": []
+    },
+    {
+     "batch": "w2022H1a",
+     "gate": "rbd_extraction",
+     "observed": 0,
+     "threshold": "extraction_status != ok or mapping_complete == False (hybrid: simple_slice -> pairwise_aligned)",
+     "action": "drop",
+     "reason": "default-gate",
+     "alternatives": [
+      "drop",
+      "fallback_pairwise_aligned",
+      "accept_partial_with_flag"
+     ],
+     "evidence_fields": "extraction_method, failure_reason, mapping_complete, n_differences_vs_reference",
+     "consequence": "sequence contributes no mutations to the ranking",
+     "recoverable_under_planner": 0,
+     "recoverable_and_valid": 0,
+     "evidence_stats": null,
+     "examples": []
+    },
+    {
+     "batch": "w2022H1a",
+     "gate": "v4_target_choice",
+     "observed": 0,
+     "threshold": "the batch declares no trained v4 target (--escape-channel v3, the default); v4 requires an explicit v4:<target> with target in Wuhan_Hu_1/Omicron_BA1/Omicron_BA2",
+     "action": "v3_heads",
+     "reason": "default-gate",
+     "alternatives": [
+      "v3_heads",
+      "v4_stageC_escape_head"
+     ],
+     "evidence_fields": "escape_channel.json (channel, target, source), scores.tsv columns, risk_rank.json",
+     "consequence": "escape channel not evaluated for this batch",
+     "recoverable_under_planner": 0,
+     "recoverable_and_valid": 0,
+     "evidence_stats": null,
+     "examples": []
+    }
+   ],
+   "cross_check": {
+    "qc_report_present": true,
+    "qc_n_input": 1500,
+    "qc_n_kept": 930,
+    "ledger_n_seen": 1500,
+    "ledger_n_kept": 972,
+    "qc_high_ambiguity": 526,
+    "ledger_high_ambiguity": 526,
+    "qc_too_short": 2,
+    "ledger_too_short": 2,
+    "qc_rbd_extraction": 42,
+    "ledger_rbd_extraction": 0,
+    "kept_difference_explained_by_extraction": true,
+    "kept_matches": false,
+    "high_ambiguity_matches": true,
+    "rbd_extraction_matches": false
+   }
+  },
+  "w2022H2a": {
+   "batch": "w2022H2a",
+   "rows": [
+    {
+     "batch": "w2022H2a",
+     "gate": "empty_sequence",
+     "observed": 0,
+     "threshold": "len(normalized_sequence) == 0",
+     "action": "drop",
+     "reason": "default-gate",
+     "alternatives": [
+      "drop"
+     ],
+     "evidence_fields": "-",
+     "consequence": "nothing to score",
+     "recoverable_under_planner": 0,
+     "recoverable_and_valid": 0,
+     "evidence_stats": null,
+     "examples": []
+    },
+    {
+     "batch": "w2022H2a",
+     "gate": "high_ambiguity",
+     "observed": 43,
+     "threshold": "X-fraction > 0.10 (X_MAX)",
+     "action": "drop",
+     "reason": "default-gate",
+     "alternatives": [
+      "drop",
+      "recover_if_valid"
+     ],
+     "evidence_fields": "ambiguity_fraction, canonical_length, n_differences_vs_reference",
+     "consequence": "sequence contributes no mutations to the ranking",
+     "recoverable_under_planner": 43,
+     "recoverable_and_valid": 0,
+     "evidence_stats": {
+      "n_evaluated": 43,
+      "median_resolved_mismatches": 1011,
+      "max_resolved_mismatches": 1057,
+      "median_n_ambiguous": 179,
+      "share_within_validity_bound": 0.0,
+      "recoverable_and_valid": 0
+     },
+     "examples": [
+      {
+       "accession": "REDACTED_GISAID_ACCESSION",
+       "resolved_mismatches": 918,
+       "n_ambiguous": 242,
+       "x_frac": 0.1903,
+       "passes_validity_bound": false
+      },
+      {
+       "accession": "REDACTED_GISAID_ACCESSION",
+       "resolved_mismatches": 996,
+       "n_ambiguous": 179,
+       "x_frac": 0.1408,
+       "passes_validity_bound": false
+      },
+      {
+       "accession": "REDACTED_GISAID_ACCESSION",
+       "resolved_mismatches": 1011,
+       "n_ambiguous": 180,
+       "x_frac": 0.1418,
+       "passes_validity_bound": false
+      }
+     ]
+    },
+    {
+     "batch": "w2022H2a",
+     "gate": "too_short",
+     "observed": 1,
+     "threshold": "len(sequence) < 541 (RBD_END)",
+     "action": "drop",
+     "reason": "default-gate",
+     "alternatives": [
+      "drop"
+     ],
+     "evidence_fields": "sequence_length",
+     "consequence": "sequence contributes no mutations to the ranking",
+     "recoverable_under_planner": 0,
+     "recoverable_and_valid": 0,
+     "evidence_stats": null,
+     "examples": []
+    },
+    {
+     "batch": "w2022H2a",
+     "gate": "non_human_host",
+     "observed": 0,
+     "threshold": "host not in {human, homo sapiens, human host}",
+     "action": "drop",
+     "reason": "default-gate",
+     "alternatives": [
+      "drop"
+     ],
+     "evidence_fields": "host",
+     "consequence": "out of scope",
+     "recoverable_under_planner": 0,
+     "recoverable_and_valid": 0,
+     "evidence_stats": null,
+     "examples": []
+    },
+    {
+     "batch": "w2022H2a",
+     "gate": "missing_date",
+     "observed": 0,
+     "threshold": "sample_collection_date empty",
+     "action": "drop",
+     "reason": "default-gate",
+     "alternatives": [
+      "drop"
+     ],
+     "evidence_fields": "sample_collection_date",
+     "consequence": "cannot be placed in the time split",
+     "recoverable_under_planner": 0,
+     "recoverable_and_valid": 0,
+     "evidence_stats": null,
+     "examples": []
+    },
+    {
+     "batch": "w2022H2a",
+     "gate": "rbd_extraction",
+     "observed": 0,
+     "threshold": "extraction_status != ok or mapping_complete == False (hybrid: simple_slice -> pairwise_aligned)",
+     "action": "drop",
+     "reason": "default-gate",
+     "alternatives": [
+      "drop",
+      "fallback_pairwise_aligned",
+      "accept_partial_with_flag"
+     ],
+     "evidence_fields": "extraction_method, failure_reason, mapping_complete, n_differences_vs_reference",
+     "consequence": "sequence contributes no mutations to the ranking",
+     "recoverable_under_planner": 0,
+     "recoverable_and_valid": 0,
+     "evidence_stats": null,
+     "examples": []
+    },
+    {
+     "batch": "w2022H2a",
+     "gate": "v4_target_choice",
+     "observed": 0,
+     "threshold": "the batch declares no trained v4 target (--escape-channel v3, the default); v4 requires an explicit v4:<target> with target in Wuhan_Hu_1/Omicron_BA1/Omicron_BA2",
+     "action": "v3_heads",
+     "reason": "default-gate",
+     "alternatives": [
+      "v3_heads",
+      "v4_stageC_escape_head"
+     ],
+     "evidence_fields": "escape_channel.json (channel, target, source), scores.tsv columns, risk_rank.json",
+     "consequence": "escape channel not evaluated for this batch",
+     "recoverable_under_planner": 0,
+     "recoverable_and_valid": 0,
+     "evidence_stats": null,
+     "examples": []
+    }
+   ],
+   "cross_check": {
+    "qc_report_present": true,
+    "qc_n_input": 1500,
+    "qc_n_kept": 1379,
+    "ledger_n_seen": 1500,
+    "ledger_n_kept": 1456,
+    "qc_high_ambiguity": 43,
+    "ledger_high_ambiguity": 43,
+    "qc_too_short": 1,
+    "ledger_too_short": 1,
+    "qc_rbd_extraction": 77,
+    "ledger_rbd_extraction": 0,
+    "kept_difference_explained_by_extraction": true,
+    "kept_matches": false,
+    "high_ambiguity_matches": true,
+    "rbd_extraction_matches": false
+   }
+  },
+  "w2023H1a": {
+   "batch": "w2023H1a",
+   "rows": [
+    {
+     "batch": "w2023H1a",
+     "gate": "empty_sequence",
+     "observed": 0,
+     "threshold": "len(normalized_sequence) == 0",
+     "action": "drop",
+     "reason": "default-gate",
+     "alternatives": [
+      "drop"
+     ],
+     "evidence_fields": "-",
+     "consequence": "nothing to score",
+     "recoverable_under_planner": 0,
+     "recoverable_and_valid": 0,
+     "evidence_stats": null,
+     "examples": []
+    },
+    {
+     "batch": "w2023H1a",
+     "gate": "high_ambiguity",
+     "observed": 87,
+     "threshold": "X-fraction > 0.10 (X_MAX)",
+     "action": "drop",
+     "reason": "default-gate",
+     "alternatives": [
+      "drop",
+      "recover_if_valid"
+     ],
+     "evidence_fields": "ambiguity_fraction, canonical_length, n_differences_vs_reference",
+     "consequence": "sequence contributes no mutations to the ranking",
+     "recoverable_under_planner": 87,
+     "recoverable_and_valid": 0,
+     "evidence_stats": {
+      "n_evaluated": 87,
+      "median_resolved_mismatches": 1014,
+      "max_resolved_mismatches": 1049,
+      "median_n_ambiguous": 165,
+      "share_within_validity_bound": 0.0,
+      "recoverable_and_valid": 0
+     },
+     "examples": [
+      {
+       "accession": "REDACTED_GISAID_ACCESSION",
+       "resolved_mismatches": 992,
+       "n_ambiguous": 190,
+       "x_frac": 0.1495,
+       "passes_validity_bound": false
+      },
+      {
+       "accession": "REDACTED_GISAID_ACCESSION",
+       "resolved_mismatches": 1027,
+       "n_ambiguous": 152,
+       "x_frac": 0.1196,
+       "passes_validity_bound": false
+      },
+      {
+       "accession": "REDACTED_GISAID_ACCESSION",
+       "resolved_mismatches": 987,
+       "n_ambiguous": 195,
+       "x_frac": 0.1534,
+       "passes_validity_bound": false
+      }
+     ]
+    },
+    {
+     "batch": "w2023H1a",
+     "gate": "too_short",
+     "observed": 1,
+     "threshold": "len(sequence) < 541 (RBD_END)",
+     "action": "drop",
+     "reason": "default-gate",
+     "alternatives": [
+      "drop"
+     ],
+     "evidence_fields": "sequence_length",
+     "consequence": "sequence contributes no mutations to the ranking",
+     "recoverable_under_planner": 0,
+     "recoverable_and_valid": 0,
+     "evidence_stats": null,
+     "examples": []
+    },
+    {
+     "batch": "w2023H1a",
+     "gate": "non_human_host",
+     "observed": 0,
+     "threshold": "host not in {human, homo sapiens, human host}",
+     "action": "drop",
+     "reason": "default-gate",
+     "alternatives": [
+      "drop"
+     ],
+     "evidence_fields": "host",
+     "consequence": "out of scope",
+     "recoverable_under_planner": 0,
+     "recoverable_and_valid": 0,
+     "evidence_stats": null,
+     "examples": []
+    },
+    {
+     "batch": "w2023H1a",
+     "gate": "missing_date",
+     "observed": 0,
+     "threshold": "sample_collection_date empty",
+     "action": "drop",
+     "reason": "default-gate",
+     "alternatives": [
+      "drop"
+     ],
+     "evidence_fields": "sample_collection_date",
+     "consequence": "cannot be placed in the time split",
+     "recoverable_under_planner": 0,
+     "recoverable_and_valid": 0,
+     "evidence_stats": null,
+     "examples": []
+    },
+    {
+     "batch": "w2023H1a",
+     "gate": "rbd_extraction",
+     "observed": 0,
+     "threshold": "extraction_status != ok or mapping_complete == False (hybrid: simple_slice -> pairwise_aligned)",
+     "action": "drop",
+     "reason": "default-gate",
+     "alternatives": [
+      "drop",
+      "fallback_pairwise_aligned",
+      "accept_partial_with_flag"
+     ],
+     "evidence_fields": "extraction_method, failure_reason, mapping_complete, n_differences_vs_reference",
+     "consequence": "sequence contributes no mutations to the ranking",
+     "recoverable_under_planner": 0,
+     "recoverable_and_valid": 0,
+     "evidence_stats": null,
+     "examples": []
+    },
+    {
+     "batch": "w2023H1a",
+     "gate": "v4_target_choice",
+     "observed": 0,
+     "threshold": "the batch declares no trained v4 target (--escape-channel v3, the default); v4 requires an explicit v4:<target> with target in Wuhan_Hu_1/Omicron_BA1/Omicron_BA2",
+     "action": "v3_heads",
+     "reason": "default-gate",
+     "alternatives": [
+      "v3_heads",
+      "v4_stageC_escape_head"
+     ],
+     "evidence_fields": "escape_channel.json (channel, target, source), scores.tsv columns, risk_rank.json",
+     "consequence": "escape channel not evaluated for this batch",
+     "recoverable_under_planner": 0,
+     "recoverable_and_valid": 0,
+     "evidence_stats": null,
+     "examples": []
+    }
+   ],
+   "cross_check": {
+    "qc_report_present": true,
+    "qc_n_input": 1500,
+    "qc_n_kept": 1375,
+    "ledger_n_seen": 1500,
+    "ledger_n_kept": 1412,
+    "qc_high_ambiguity": 87,
+    "ledger_high_ambiguity": 87,
+    "qc_too_short": 1,
+    "ledger_too_short": 1,
+    "qc_rbd_extraction": 37,
+    "ledger_rbd_extraction": 0,
+    "kept_difference_explained_by_extraction": true,
+    "kept_matches": false,
+    "high_ambiguity_matches": true,
+    "rbd_extraction_matches": false
+   }
+  }
+ }
+}

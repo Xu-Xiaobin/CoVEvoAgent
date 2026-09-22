@@ -1,0 +1,30 @@
+{
+ "rows_total": 18495667,
+ "rows_unparseable_collection": 1,
+ "rows_unparseable_submission": 1,
+ "rows_used": 18495666,
+ "n_lineages": 4443,
+ "n_keys": 872956,
+ "lag_weeks_quantiles": {
+  "p5": 1.0,
+  "p25": 2.0,
+  "p50": 3.0,
+  "p75": 8.0,
+  "p90": 27.0,
+  "p95": 60.0,
+  "p99": 157.0
+ },
+ "share_available_by_lag": {
+  "0": 0.005589,
+  "1": 0.144164,
+  "2": 0.195868,
+  "4": 0.097738,
+  "8": 0.023302,
+  "13": 0.011352,
+  "26": 0.003061,
+  "52": 0.001185
+ },
+ "share_lag_gt_13w": 0.169095,
+ "share_lag_gt_26w": 0.101589,
+ "runtime_sec": 30.2
+}

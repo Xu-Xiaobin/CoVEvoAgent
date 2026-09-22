@@ -1,0 +1,40 @@
+# Fig 1f - trustworthiness panel (lockbox + rolling-origin + split-conformal calibration).
+# SOURCES:
+#   A) esm_ft/esm_rbd_dapt/output/reviewer_response/r3a_lockbox/single/model/eval_lockbox_once/eval_dms_sft_v3.json
+#   B) esm_ft/esm_rbd_dapt/output/reviewer_response/r3a_lockbox/panel/model/eval_lockbox_once/eval_dms_sft_v3.json
+#   C) esm_ft/esm_rbd_dapt/output/reviewer_response/r9b_conformal_calibration.json
+#   D) esm_ft/esm_rbd_dapt/output/reviewer_response/r9a_replay_{20210630,20211231,20220630}/emergence_replay.json
+# KEY PATHS are given per row in source_key. All values are Spearman rho unless unit says 'coverage'.
+# lockbox single-antibody escape (the headline 0.259/0.237/0.312) is by_assay_target['LY_CoV1404_escape|<bg>'];
+# binding/expression rows are the same key with the other assay.
+# panel mean = mean over the 22 escape_* groups of by_assay (0.0357 ~ 0.036).
+# rolling-origin 'functional leg' = the SFT model score (pred_fitness_plus_escape, == pred_fitness at these origins).
+# conformal: 9 assay|target groups, nominal 0.90, empirical range 0.7615-1.0, mean 0.914.
+# Rounded to 4 dp (6 dp for the panel mean). Values are read, never guessed; 'NA' marks a cell that does not apply.
+panel,metric,background,value,unit,source_key
+lockbox_single,spearman_binding,Omicron_BA1,0.5822,spearman,"results.test.metrics.by_assay_target[""ACE2_binding|Omicron_BA1""].spearman"
+lockbox_single,spearman_binding,Omicron_BA2,0.5988,spearman,"results.test.metrics.by_assay_target[""ACE2_binding|Omicron_BA2""].spearman"
+lockbox_single,spearman_binding,Wuhan_Hu_1,0.6882,spearman,"results.test.metrics.by_assay_target[""ACE2_binding|Wuhan_Hu_1""].spearman"
+lockbox_single,spearman_expression,Omicron_BA1,0.5540,spearman,"results.test.metrics.by_assay_target[""RBD_expression|Omicron_BA1""].spearman"
+lockbox_single,spearman_expression,Omicron_BA2,0.5770,spearman,"results.test.metrics.by_assay_target[""RBD_expression|Omicron_BA2""].spearman"
+lockbox_single,spearman_expression,Wuhan_Hu_1,0.4503,spearman,"results.test.metrics.by_assay_target[""RBD_expression|Wuhan_Hu_1""].spearman"
+lockbox_single,spearman_escape,Omicron_BA1,0.2594,spearman,"results.test.metrics.by_assay_target[""LY_CoV1404_escape|Omicron_BA1""].spearman"
+lockbox_single,spearman_escape,Omicron_BA2,0.2371,spearman,"results.test.metrics.by_assay_target[""LY_CoV1404_escape|Omicron_BA2""].spearman"
+lockbox_single,spearman_escape,Wuhan_Hu_1,0.3124,spearman,"results.test.metrics.by_assay_target[""LY_CoV1404_escape|Wuhan_Hu_1""].spearman"
+lockbox_panel,spearman_escape_panel_mean_22_cond,Wuhan_Hu_1 (22 antibody conditions),0.035734,spearman,mean of results.test.metrics.by_assay[*].spearman over the 22 escape_* conditions
+rolling_origin_functional,spearman_pred_fitness_plus_escape_vs_freq_gain,2021-06-30,0.0568,spearman,"r9a_replay_20210630/emergence_replay.json : score_vs_outcome.gain.pred_fitness_plus_escape.spearman (identical to .pred_fitness, escape_in_head=false)"
+rolling_origin_functional,spearman_pred_fitness_plus_escape_vs_freq_gain,2021-12-31,0.0049,spearman,"r9a_replay_20211231/emergence_replay.json : score_vs_outcome.gain.pred_fitness_plus_escape.spearman (identical to .pred_fitness, escape_in_head=false)"
+rolling_origin_functional,spearman_pred_fitness_plus_escape_vs_freq_gain,2022-06-30,0.0252,spearman,"r9a_replay_20220630/emergence_replay.json : score_vs_outcome.gain.pred_fitness_plus_escape.spearman (identical to .pred_fitness, escape_in_head=false)"
+conformal_calibration,conformal_empirical_coverage,ACE2_binding|Omicron_BA1,0.9040,coverage,"r9b_conformal_calibration.json : conformal[""ACE2_binding|Omicron_BA1""].empirical_coverage (target_coverage=0.9)"
+conformal_calibration,conformal_empirical_coverage,ACE2_binding|Omicron_BA2,0.8885,coverage,"r9b_conformal_calibration.json : conformal[""ACE2_binding|Omicron_BA2""].empirical_coverage (target_coverage=0.9)"
+conformal_calibration,conformal_empirical_coverage,ACE2_binding|Wuhan_Hu_1,0.8483,coverage,"r9b_conformal_calibration.json : conformal[""ACE2_binding|Wuhan_Hu_1""].empirical_coverage (target_coverage=0.9)"
+conformal_calibration,conformal_empirical_coverage,LY_CoV1404_escape|Omicron_BA1,0.7615,coverage,"r9b_conformal_calibration.json : conformal[""LY_CoV1404_escape|Omicron_BA1""].empirical_coverage (target_coverage=0.9)"
+conformal_calibration,conformal_empirical_coverage,LY_CoV1404_escape|Omicron_BA2,0.9258,coverage,"r9b_conformal_calibration.json : conformal[""LY_CoV1404_escape|Omicron_BA2""].empirical_coverage (target_coverage=0.9)"
+conformal_calibration,conformal_empirical_coverage,LY_CoV1404_escape|Wuhan_Hu_1,1.0000,coverage,"r9b_conformal_calibration.json : conformal[""LY_CoV1404_escape|Wuhan_Hu_1""].empirical_coverage (target_coverage=0.9)"
+conformal_calibration,conformal_empirical_coverage,RBD_expression|Omicron_BA1,0.9474,coverage,"r9b_conformal_calibration.json : conformal[""RBD_expression|Omicron_BA1""].empirical_coverage (target_coverage=0.9)"
+conformal_calibration,conformal_empirical_coverage,RBD_expression|Omicron_BA2,0.9783,coverage,"r9b_conformal_calibration.json : conformal[""RBD_expression|Omicron_BA2""].empirical_coverage (target_coverage=0.9)"
+conformal_calibration,conformal_empirical_coverage,RBD_expression|Wuhan_Hu_1,0.9721,coverage,"r9b_conformal_calibration.json : conformal[""RBD_expression|Wuhan_Hu_1""].empirical_coverage (target_coverage=0.9)"
+conformal_calibration,conformal_nominal_target_coverage,all_9_groups,0.9000,coverage,r9b_conformal_calibration.json : conformal[*].target_coverage (alpha=0.1)
+conformal_calibration,conformal_empirical_coverage_mean,all_9_groups,0.9140,coverage,mean of conformal[*].empirical_coverage (9 groups)
+conformal_calibration,conformal_empirical_coverage_min,all_9_groups,0.7615,coverage,min of conformal[*].empirical_coverage
+conformal_calibration,conformal_empirical_coverage_max,all_9_groups,1.0000,coverage,max of conformal[*].empirical_coverage

@@ -1,0 +1,47 @@
+{
+ "first_pass_window": {
+  "source_manifest": "agent/prospective_leg/g16/batch_manifest.tsv",
+  "out": "agent/prospective_leg/prereg_v3/batch_manifest_corrected.tsv",
+  "rows": 3092,
+  "rows_with_no_substitution": 1,
+  "columns": [
+   "sequence_id",
+   "collection_date",
+   "lineage",
+   "country",
+   "host",
+   "extraction_method",
+   "mapping_complete",
+   "failure_reason",
+   "n_substitutions",
+   "n_deletions",
+   "n_ambiguous",
+   "rbd_sequence",
+   "mutations"
+  ]
+ },
+ "full_export_window": {
+  "source_manifest": "agent/prospective_leg/full_export/g16/batch_manifest.tsv",
+  "out": "agent/prospective_leg/prereg_v3/batch_manifest_corrected_full.tsv",
+  "rows": 131381,
+  "rows_with_no_substitution": 24,
+  "columns": [
+   "sequence_id",
+   "collection_date",
+   "lineage",
+   "clade",
+   "country",
+   "host",
+   "extraction_method",
+   "mapping_complete",
+   "failure_reason",
+   "n_substitutions",
+   "n_deletions",
+   "n_ambiguous",
+   "qc_status",
+   "rbd_sequence",
+   "mutations"
+  ]
+ },
+ "source_tokens": "agent/prospective_leg/g36_contemporaneous/fix_del483/tokens_corrected.tsv"
+}

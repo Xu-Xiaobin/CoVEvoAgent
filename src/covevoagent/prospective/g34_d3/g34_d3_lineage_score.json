@@ -1,0 +1,213 @@
+{
+ "design": {
+  "origins": [
+   "2025-09-01",
+   "2025-11-01",
+   "2026-01-01",
+   "2026-03-01"
+  ],
+  "window_days": 90,
+  "horizon_days": 90,
+  "characteristic_threshold": 0.5,
+  "min_lineage_sequences": 20,
+  "min_characteristic_mutations": 3,
+  "availability": "collection dates only (this export has no date_submitted) - optimistic for the baselines, hence conservative for the model",
+  "data": {
+   "n_sequences": 131381,
+   "min_date": "2025-07-10",
+   "max_date": "2026-09-01"
+  }
+ },
+ "per_origin": [
+  {
+   "origin": "2025-09-01",
+   "n_universe": 16,
+   "n_cur": 35889,
+   "n_fut": 48105,
+   "model_dapt": {
+    "rho": -0.033,
+    "top5_jaccard": 0.6667,
+    "top1_hit": 0
+   },
+   "model_v3composite": {
+    "rho": -0.0359,
+    "top5_jaccard": 0.4286,
+    "top1_hit": 0
+   },
+   "carry_forward": {
+    "rho": 0.8882,
+    "mae": 0.0076,
+    "top5_jaccard": 0.6667,
+    "top1_hit": 0
+   },
+   "growth": {
+    "rho": 0.8882,
+    "mae": 0.0418,
+    "top5_jaccard": 0.6667
+   },
+   "top_real_lineages": [
+    "XFG.3",
+    "NB.1.8.1",
+    "XFG.5.1",
+    "XFG.2",
+    "XFG"
+   ],
+   "top_model_lineages": [
+    "XFG.3",
+    "XFG.2",
+    "XFG",
+    "XFG.5.1",
+    "XFG.4.1"
+   ]
+  },
+  {
+   "origin": "2025-11-01",
+   "n_universe": 16,
+   "n_cur": 61955,
+   "n_fut": 28997,
+   "model_dapt": {
+    "rho": -0.2043,
+    "top5_jaccard": 0.4286,
+    "top1_hit": 1
+   },
+   "model_v3composite": {
+    "rho": -0.4097,
+    "top5_jaccard": 0.25,
+    "top1_hit": 0
+   },
+   "carry_forward": {
+    "rho": 0.7756,
+    "mae": 0.0094,
+    "top5_jaccard": 0.4286,
+    "top1_hit": 1
+   },
+   "growth": {
+    "rho": 0.8212,
+    "mae": 0.048,
+    "top5_jaccard": 0.4286
+   },
+   "top_real_lineages": [
+    "XFG.3",
+    "QF.2",
+    "NB.1.8.1",
+    "XFG.3.4.1",
+    "XFG"
+   ],
+   "top_model_lineages": [
+    "XFG.3",
+    "XFG.2",
+    "XFG.5.1",
+    "XFG",
+    "XFG.3.4.1"
+   ]
+  },
+  {
+   "origin": "2026-01-01",
+   "n_universe": 17,
+   "n_cur": 32947,
+   "n_fut": 24520,
+   "model_dapt": {
+    "rho": 0.1309,
+    "top5_jaccard": 0.4286,
+    "top1_hit": 0
+   },
+   "model_v3composite": {
+    "rho": -0.1766,
+    "top5_jaccard": 0.25,
+    "top1_hit": 0
+   },
+   "carry_forward": {
+    "rho": 0.6667,
+    "mae": 0.0106,
+    "top5_jaccard": 0.25,
+    "top1_hit": 0
+   },
+   "growth": {
+    "rho": 0.6838,
+    "mae": 0.0479,
+    "top5_jaccard": 0.6667
+   },
+   "top_real_lineages": [
+    "XFG.14.1",
+    "QF.2",
+    "XFG.3",
+    "XFG.17.2.1",
+    "XFG.3.4.1"
+   ],
+   "top_model_lineages": [
+    "XFG.14.1",
+    "XFG.6",
+    "XFG.3",
+    "XFG.5.1",
+    "QF.2"
+   ]
+  },
+  {
+   "origin": "2026-03-01",
+   "n_universe": 20,
+   "n_cur": 28116,
+   "n_fut": 11521,
+   "model_dapt": {
+    "rho": 0.5017,
+    "top5_jaccard": 0.4286,
+    "top1_hit": 0
+   },
+   "model_v3composite": {
+    "rho": -0.3373,
+    "top5_jaccard": 0.1111,
+    "top1_hit": 0
+   },
+   "carry_forward": {
+    "rho": 0.331,
+    "mae": 0.0066,
+    "top5_jaccard": 0.4286,
+    "top1_hit": 0
+   },
+   "growth": {
+    "rho": 0.8379,
+    "mae": 0.0391,
+    "top5_jaccard": 0.4286
+   },
+   "top_real_lineages": [
+    "XFG.1.1",
+    "XFG.14.1",
+    "QF.2",
+    "XFG.1.1.2",
+    "XFG.1.1.1"
+   ],
+   "top_model_lineages": [
+    "XFG.1.1",
+    "XFG.1.1.1",
+    "XFG.1.1.4",
+    "XFG.1.1.2",
+    "XFG.14.1.1"
+   ]
+  }
+ ],
+ "summary": {
+  "model_dapt": {
+   "rho_mean": 0.0988,
+   "rho_min": -0.2043,
+   "rho_max": 0.5017,
+   "top5_jaccard_mean": 0.4881
+  },
+  "model_v3composite": {
+   "rho_mean": -0.2399,
+   "rho_min": -0.4097,
+   "rho_max": -0.0359,
+   "top5_jaccard_mean": 0.2599
+  },
+  "carry_forward": {
+   "rho_mean": 0.6654,
+   "rho_min": 0.331,
+   "rho_max": 0.8882,
+   "top5_jaccard_mean": 0.4435
+  },
+  "growth": {
+   "rho_mean": 0.8078,
+   "rho_min": 0.6838,
+   "rho_max": 0.8882,
+   "top5_jaccard_mean": 0.5476
+  }
+ }
+}

@@ -1,0 +1,24 @@
+# Regenerated for the public release.
+#   original manifest sha256: 57a0544c678868e4538c3623af0904c641e38d288d0320a009247fbdfe40c9c5
+#   entries re-pointed at their location in this release and re-hashed.
+#   Files that are not distributed here are kept as explicit NOT_SHIPPED
+#   lines with the reason, so no entry is silently dropped.
+#   Scientific payloads (frozen prediction JSONs, result JSONs) are
+#   byte-identical to the originals; only file locators changed.
+
+NOT_SHIPPED  frozen_predictions_v3.json  (not present in the public release)
+a08adabb949fa67ad3c14b509d04fd60368b35007b0095e3358f81200c4f4db0  /mnt/afs/250010120/Software/hf/esm2_t33_650M_UR50D/model.safetensors
+539095c22efc52a09d6147074ba4ca119f76a890df5901213b2b55f7d2f96b2b  /mnt/afs/250010120/Software/hf/esm2_t33_650M_UR50D/config.json
+NOT_SHIPPED  esm_ft/esm_rbd_dapt/output/dapt/full_seqid_aligned_drop56_bs32_gc1_eff128_20260601_0924/best_adapter/adapter_model.safetensors  (not present in the public release)
+NOT_SHIPPED  esm_ft/esm_rbd_dapt/output/dapt/full_seqid_aligned_drop56_bs32_gc1_eff128_20260601_0924/best_adapter/adapter_config.json  (not present in the public release)
+NOT_SHIPPED  esm_ft/esm_rbd_dapt/output/dms_sft/dms_sft_v3_muteffect_20260624_1529/dms_sft_v3_head.pt  (not present in the public release)
+NOT_SHIPPED  esm_ft/esm_rbd_dapt/configs/train_dms_sft_v3_muteffect.yaml  (not present in the public release)
+NOT_SHIPPED  esm_ft/esm_rbd_dapt/prepared/dms_v3/dms_v3_train.tsv  (GISAID-derived per-sequence table not redistributable)
+NOT_SHIPPED  esm_ft/esm_rbd_dapt/prepared/full_seqid_aligned/rbd_train.drop56.tsv  (GISAID-derived per-sequence table not redistributable)
+NOT_SHIPPED  agent/prospective_leg/prereg_v3/batch_manifest_corrected_full.tsv  (GISAID-derived per-sequence table not redistributable)
+1175ba1db5b7b466123ccac8eec84e27efa5746671b4005b93030c220b21f3db  scores_corrected_full/scores.tsv
+NOT_SHIPPED  agent/prospective_leg/prereg_v3/batch_manifest_corrected.tsv  (GISAID-derived per-sequence table not redistributable; sha256 78dfb0b3…ecaf050c8cb3c)
+9b529e443c47b407ab84d4b1db715761362b69649016e5f146f8624b9e471c00  scores_corrected_firstpass/scores.tsv
+NOT_SHIPPED  esm_ft/esm_rbd_dapt/output/fitness_forecast/fitness_forecast_merged.tsv  (GISAID-derived per-sequence table not redistributable)
+22b637849b34114edf80f6aa4cf179b06a1f83ffa9cc44766f8d7692f813e7e6  ../../../../src/covevoagent/prospective/planning_power_probe.json
+9a1181a6d56399182d161265049c4934712e987aa12563320f019cbf5e93349b  build_prereg_v3.py  (re-hashed: path refactor)

@@ -1,0 +1,838 @@
+{
+ "frozen_payload_sha256": "fe37af7506cbef2bf54cf70c0baf7cfa8c352e2f62be4b4690e7642ba50a9bc2",
+ "evaluated_utc": "2026-09-16T14:23:33Z",
+ "family": [
+  "A1",
+  "A2",
+  "A3",
+  "A4",
+  "A5"
+ ],
+ "universes": {
+  "held_out_2022-12": {
+   "origin": "2022-12",
+   "tag": "held_out",
+   "n_candidates": 159,
+   "pre_window": "2022-10..2022-12",
+   "fate_window": "2023-01..2023-12",
+   "mean_coverage": 0.9986,
+   "baselines": {
+    "B1": {
+     "name": "peak_past",
+     "spearman": 0.3214,
+     "recall": {
+      "top5": 0.0,
+      "top10": 0.4,
+      "top20": 0.8
+     },
+     "ci_lo": 0.1608,
+     "ci_hi": 0.4616
+    },
+    "B2": {
+     "name": "recent_growth",
+     "spearman": 0.2345,
+     "recall": {
+      "top5": 0.6,
+      "top10": 0.8,
+      "top20": 0.8
+     },
+     "ci_lo": 0.0415,
+     "ci_hi": 0.4149
+    },
+    "B3": {
+     "name": "n_mut",
+     "spearman": 0.1961,
+     "recall": {
+      "top5": 0.2,
+      "top10": 0.4,
+      "top20": 0.4
+     },
+     "ci_lo": 0.0473,
+     "ci_hi": 0.3403
+    }
+   },
+   "families": {
+    "A1": {
+     "name": "mean_risk_z",
+     "n": 159,
+     "spearman": 0.2005,
+     "ci_lo": 0.0538,
+     "ci_hi": 0.343,
+     "p_perm": 0.0105,
+     "recall": {
+      "top5": 0.0,
+      "top10": 0.0,
+      "top20": 0.4
+     },
+     "ties_control": {
+      "n_draws": 500,
+      "mean": 0.2005,
+      "lo": 0.2,
+      "hi": 0.2009
+     }
+    },
+    "A2": {
+     "name": "max_risk_z",
+     "n": 159,
+     "spearman": 0.1272,
+     "ci_lo": -0.0225,
+     "ci_hi": 0.2773,
+     "p_perm": 0.10669,
+     "recall": {
+      "top5": 0.4,
+      "top10": 0.6,
+      "top20": 0.6
+     },
+     "ties_control": {
+      "n_draws": 500,
+      "mean": 0.1147,
+      "lo": 0.0244,
+      "hi": 0.2285
+     }
+    },
+    "A3": {
+     "name": "trimmed_mean_risk_z",
+     "n": 159,
+     "spearman": 0.2145,
+     "ci_lo": 0.0658,
+     "ci_hi": 0.3555,
+     "p_perm": 0.0073,
+     "recall": {
+      "top5": 0.0,
+      "top10": 0.0,
+      "top20": 0.0
+     },
+     "ties_control": {
+      "n_draws": 500,
+      "mean": 0.2145,
+      "lo": 0.2131,
+      "hi": 0.2158
+     }
+    },
+    "A4": {
+     "name": "mean_dapt_pllr",
+     "n": 159,
+     "spearman": -0.117,
+     "ci_lo": -0.2581,
+     "ci_hi": 0.0309,
+     "p_perm": 0.14069,
+     "recall": {
+      "top5": 0.0,
+      "top10": 0.0,
+      "top20": 0.0
+     },
+     "ties_control": {
+      "n_draws": 500,
+      "mean": -0.1169,
+      "lo": -0.1174,
+      "hi": -0.1165
+     }
+    },
+    "A5": {
+     "name": "mean_risk_z_novel_only",
+     "note": "fewer than 10 scored candidates",
+     "n": 0
+    }
+   },
+   "set_endpoint": {
+    "A1": {
+     "n_dominant": 0,
+     "shares_dominant_set": false,
+     "jaccard_top10_vs_dominant": 0.0,
+     "recall_top10": null
+    },
+    "A2": {
+     "n_dominant": 0,
+     "shares_dominant_set": false,
+     "jaccard_top10_vs_dominant": 0.0,
+     "recall_top10": null
+    },
+    "A3": {
+     "n_dominant": 0,
+     "shares_dominant_set": false,
+     "jaccard_top10_vs_dominant": 0.0,
+     "recall_top10": null
+    },
+    "A4": {
+     "n_dominant": 0,
+     "shares_dominant_set": false,
+     "jaccard_top10_vs_dominant": 0.0,
+     "recall_top10": null
+    }
+   }
+  },
+  "contemporaneous_2025-07": {
+   "origin": "2025-07",
+   "tag": "contemporaneous",
+   "n_candidates": 296,
+   "pre_window": "2025-05..2025-07",
+   "fate_window": "2025-08..2026-07",
+   "mean_coverage": 0.9294,
+   "baselines": {
+    "B1": {
+     "name": "peak_past",
+     "spearman": 0.6956,
+     "recall": {
+      "top5": 0.2,
+      "top10": 0.6,
+      "top20": 0.6
+     },
+     "ci_lo": 0.6202,
+     "ci_hi": 0.7612
+    },
+    "B2": {
+     "name": "recent_growth",
+     "spearman": 0.6956,
+     "recall": {
+      "top5": 0.2,
+      "top10": 0.6,
+      "top20": 0.6
+     },
+     "ci_lo": 0.6202,
+     "ci_hi": 0.7612
+    },
+    "B3": {
+     "name": "n_mut",
+     "spearman": 0.0571,
+     "recall": {
+      "top5": 0.0,
+      "top10": 0.0,
+      "top20": 0.0
+     },
+     "ci_lo": -0.054,
+     "ci_hi": 0.1646
+    }
+   },
+   "families": {
+    "A1": {
+     "name": "mean_risk_z",
+     "n": 296,
+     "spearman": 0.1456,
+     "ci_lo": 0.0349,
+     "ci_hi": 0.261,
+     "p_perm": 0.0124,
+     "recall": {
+      "top5": 0.0,
+      "top10": 0.0,
+      "top20": 0.0
+     },
+     "ties_control": {
+      "n_draws": 500,
+      "mean": 0.1456,
+      "lo": 0.1432,
+      "hi": 0.148
+     }
+    },
+    "A2": {
+     "name": "max_risk_z",
+     "n": 296,
+     "spearman": 0.2174,
+     "ci_lo": 0.1089,
+     "ci_hi": 0.3255,
+     "p_perm": 0.0005,
+     "recall": {
+      "top5": 0.0,
+      "top10": 0.0,
+      "top20": 0.6
+     },
+     "ties_control": {
+      "n_draws": 500,
+      "mean": 0.1898,
+      "lo": 0.105,
+      "hi": 0.271
+     }
+    },
+    "A3": {
+     "name": "trimmed_mean_risk_z",
+     "n": 296,
+     "spearman": 0.0794,
+     "ci_lo": -0.0328,
+     "ci_hi": 0.192,
+     "p_perm": 0.17168,
+     "recall": {
+      "top5": 0.0,
+      "top10": 0.0,
+      "top20": 0.0
+     },
+     "ties_control": {
+      "n_draws": 500,
+      "mean": 0.0794,
+      "lo": 0.0742,
+      "hi": 0.084
+     }
+    },
+    "A4": {
+     "name": "mean_dapt_pllr",
+     "n": 296,
+     "spearman": -0.0032,
+     "ci_lo": -0.1161,
+     "ci_hi": 0.1121,
+     "p_perm": 0.9575,
+     "recall": {
+      "top5": 0.0,
+      "top10": 0.2,
+      "top20": 0.2
+     },
+     "ties_control": {
+      "n_draws": 500,
+      "mean": -0.0032,
+      "lo": -0.0055,
+      "hi": -0.0008
+     }
+    },
+    "A5": {
+     "name": "mean_risk_z_novel_only",
+     "n": 288,
+     "spearman": -0.02,
+     "ci_lo": -0.1081,
+     "ci_hi": 0.0749,
+     "p_perm": 0.74813,
+     "recall": {
+      "top5": 0.0,
+      "top10": 0.0,
+      "top20": 0.0
+     },
+     "ties_control": {
+      "n_draws": 500,
+      "mean": -0.0083,
+      "lo": -0.1639,
+      "hi": 0.1889
+     }
+    }
+   },
+   "set_endpoint": {
+    "A1": {
+     "n_dominant": 0,
+     "shares_dominant_set": false,
+     "jaccard_top10_vs_dominant": 0.0,
+     "recall_top10": null
+    },
+    "A2": {
+     "n_dominant": 0,
+     "shares_dominant_set": false,
+     "jaccard_top10_vs_dominant": 0.0,
+     "recall_top10": null
+    },
+    "A3": {
+     "n_dominant": 0,
+     "shares_dominant_set": false,
+     "jaccard_top10_vs_dominant": 0.0,
+     "recall_top10": null
+    },
+    "A4": {
+     "n_dominant": 0,
+     "shares_dominant_set": false,
+     "jaccard_top10_vs_dominant": 0.0,
+     "recall_top10": null
+    },
+    "A5": {
+     "n_dominant": 0,
+     "shares_dominant_set": false,
+     "jaccard_top10_vs_dominant": 0.0,
+     "recall_top10": null
+    }
+   }
+  },
+  "fit_2021-06": {
+   "origin": "2021-06",
+   "tag": "fit",
+   "n_candidates": 541,
+   "pre_window": "2021-04..2021-06",
+   "fate_window": "2021-07..2022-06",
+   "mean_coverage": 0.982,
+   "baselines": {
+    "B1": {
+     "name": "peak_past",
+     "spearman": 0.4652,
+     "recall": {
+      "top5": 0.4,
+      "top10": 0.6,
+      "top20": 0.8
+     },
+     "ci_lo": 0.3852,
+     "ci_hi": 0.5352
+    },
+    "B2": {
+     "name": "recent_growth",
+     "spearman": 0.5127,
+     "recall": {
+      "top5": 0.4,
+      "top10": 0.4,
+      "top20": 0.6
+     },
+     "ci_lo": 0.4394,
+     "ci_hi": 0.5796
+    },
+    "B3": {
+     "name": "n_mut",
+     "spearman": 0.2537,
+     "recall": {
+      "top5": 0.4,
+      "top10": 0.4,
+      "top20": 0.4
+     },
+     "ci_lo": 0.1737,
+     "ci_hi": 0.3303
+    }
+   },
+   "families": {
+    "A1": {
+     "name": "mean_risk_z",
+     "n": 541,
+     "spearman": 0.0791,
+     "ci_lo": -0.0097,
+     "ci_hi": 0.1592,
+     "p_perm": 0.07119,
+     "recall": {
+      "top5": 0.0,
+      "top10": 0.0,
+      "top20": 0.0
+     },
+     "ties_control": {
+      "n_draws": 500,
+      "mean": 0.079,
+      "lo": 0.0783,
+      "hi": 0.08
+     }
+    },
+    "A2": {
+     "name": "max_risk_z",
+     "n": 541,
+     "spearman": 0.1216,
+     "ci_lo": 0.0368,
+     "ci_hi": 0.2032,
+     "p_perm": 0.0049,
+     "recall": {
+      "top5": 0.0,
+      "top10": 0.0,
+      "top20": 0.0
+     },
+     "ties_control": {
+      "n_draws": 500,
+      "mean": 0.1189,
+      "lo": 0.1005,
+      "hi": 0.1413
+     }
+    },
+    "A3": {
+     "name": "trimmed_mean_risk_z",
+     "n": 541,
+     "spearman": 0.0786,
+     "ci_lo": -0.0105,
+     "ci_hi": 0.1585,
+     "p_perm": 0.07299,
+     "recall": {
+      "top5": 0.0,
+      "top10": 0.0,
+      "top20": 0.0
+     },
+     "ties_control": {
+      "n_draws": 500,
+      "mean": 0.0785,
+      "lo": 0.0778,
+      "hi": 0.0795
+     }
+    },
+    "A4": {
+     "name": "mean_dapt_pllr",
+     "n": 541,
+     "spearman": 0.4725,
+     "ci_lo": 0.4003,
+     "ci_hi": 0.5428,
+     "p_perm": 0.0001,
+     "recall": {
+      "top5": 0.0,
+      "top10": 0.0,
+      "top20": 0.0
+     },
+     "ties_control": {
+      "n_draws": 500,
+      "mean": 0.4724,
+      "lo": 0.4716,
+      "hi": 0.4734
+     }
+    },
+    "A5": {
+     "name": "mean_risk_z_novel_only",
+     "note": "fewer than 10 scored candidates",
+     "n": 0
+    }
+   },
+   "set_endpoint": {
+    "A1": {
+     "n_dominant": 0,
+     "shares_dominant_set": false,
+     "jaccard_top10_vs_dominant": 0.0,
+     "recall_top10": null
+    },
+    "A2": {
+     "n_dominant": 0,
+     "shares_dominant_set": false,
+     "jaccard_top10_vs_dominant": 0.0,
+     "recall_top10": null
+    },
+    "A3": {
+     "n_dominant": 0,
+     "shares_dominant_set": false,
+     "jaccard_top10_vs_dominant": 0.0,
+     "recall_top10": null
+    },
+    "A4": {
+     "n_dominant": 0,
+     "shares_dominant_set": false,
+     "jaccard_top10_vs_dominant": 0.0,
+     "recall_top10": null
+    }
+   }
+  },
+  "fit_2021-12": {
+   "origin": "2021-12",
+   "tag": "fit",
+   "n_candidates": 383,
+   "pre_window": "2021-10..2021-12",
+   "fate_window": "2022-01..2022-12",
+   "mean_coverage": 0.9844,
+   "baselines": {
+    "B1": {
+     "name": "peak_past",
+     "spearman": 0.3441,
+     "recall": {
+      "top5": 0.2,
+      "top10": 0.6,
+      "top20": 0.6
+     },
+     "ci_lo": 0.2536,
+     "ci_hi": 0.4302
+    },
+    "B2": {
+     "name": "recent_growth",
+     "spearman": 0.3633,
+     "recall": {
+      "top5": 0.8,
+      "top10": 0.8,
+      "top20": 1.0
+     },
+     "ci_lo": 0.2539,
+     "ci_hi": 0.4648
+    },
+    "B3": {
+     "name": "n_mut",
+     "spearman": 0.3651,
+     "recall": {
+      "top5": 0.6,
+      "top10": 0.8,
+      "top20": 0.8
+     },
+     "ci_lo": 0.2635,
+     "ci_hi": 0.4648
+    }
+   },
+   "families": {
+    "A1": {
+     "name": "mean_risk_z",
+     "n": 383,
+     "spearman": -0.1819,
+     "ci_lo": -0.2836,
+     "ci_hi": -0.0829,
+     "p_perm": 0.0004,
+     "recall": {
+      "top5": 0.0,
+      "top10": 0.0,
+      "top20": 0.0
+     },
+     "ties_control": {
+      "n_draws": 500,
+      "mean": -0.1819,
+      "lo": -0.183,
+      "hi": -0.1806
+     }
+    },
+    "A2": {
+     "name": "max_risk_z",
+     "n": 383,
+     "spearman": 0.231,
+     "ci_lo": 0.1223,
+     "ci_hi": 0.3493,
+     "p_perm": 0.0001,
+     "recall": {
+      "top5": 0.0,
+      "top10": 0.0,
+      "top20": 0.0
+     },
+     "ties_control": {
+      "n_draws": 500,
+      "mean": 0.1947,
+      "lo": 0.1266,
+      "hi": 0.2687
+     }
+    },
+    "A3": {
+     "name": "trimmed_mean_risk_z",
+     "n": 383,
+     "spearman": -0.183,
+     "ci_lo": -0.2832,
+     "ci_hi": -0.0839,
+     "p_perm": 0.0003,
+     "recall": {
+      "top5": 0.0,
+      "top10": 0.0,
+      "top20": 0.0
+     },
+     "ties_control": {
+      "n_draws": 500,
+      "mean": -0.183,
+      "lo": -0.1841,
+      "hi": -0.1818
+     }
+    },
+    "A4": {
+     "name": "mean_dapt_pllr",
+     "n": 383,
+     "spearman": -0.191,
+     "ci_lo": -0.3036,
+     "ci_hi": -0.0791,
+     "p_perm": 0.0003,
+     "recall": {
+      "top5": 0.0,
+      "top10": 0.0,
+      "top20": 0.0
+     },
+     "ties_control": {
+      "n_draws": 500,
+      "mean": -0.191,
+      "lo": -0.1921,
+      "hi": -0.1897
+     }
+    },
+    "A5": {
+     "name": "mean_risk_z_novel_only",
+     "note": "fewer than 10 scored candidates",
+     "n": 0
+    }
+   },
+   "set_endpoint": {
+    "A1": {
+     "n_dominant": 0,
+     "shares_dominant_set": false,
+     "jaccard_top10_vs_dominant": 0.0,
+     "recall_top10": null
+    },
+    "A2": {
+     "n_dominant": 0,
+     "shares_dominant_set": false,
+     "jaccard_top10_vs_dominant": 0.0,
+     "recall_top10": null
+    },
+    "A3": {
+     "n_dominant": 0,
+     "shares_dominant_set": false,
+     "jaccard_top10_vs_dominant": 0.0,
+     "recall_top10": null
+    },
+    "A4": {
+     "n_dominant": 0,
+     "shares_dominant_set": false,
+     "jaccard_top10_vs_dominant": 0.0,
+     "recall_top10": null
+    }
+   }
+  },
+  "fit_2022-06": {
+   "origin": "2022-06",
+   "tag": "fit",
+   "n_candidates": 267,
+   "pre_window": "2022-04..2022-06",
+   "fate_window": "2022-07..2023-06",
+   "mean_coverage": 0.9981,
+   "baselines": {
+    "B1": {
+     "name": "peak_past",
+     "spearman": 0.4338,
+     "recall": {
+      "top5": 0.2,
+      "top10": 0.4,
+      "top20": 0.8
+     },
+     "ci_lo": 0.3214,
+     "ci_hi": 0.5342
+    },
+    "B2": {
+     "name": "recent_growth",
+     "spearman": 0.5173,
+     "recall": {
+      "top5": 0.8,
+      "top10": 0.8,
+      "top20": 0.8
+     },
+     "ci_lo": 0.4047,
+     "ci_hi": 0.6246
+    },
+    "B3": {
+     "name": "n_mut",
+     "spearman": 0.2654,
+     "recall": {
+      "top5": 0.0,
+      "top10": 0.0,
+      "top20": 0.2
+     },
+     "ci_lo": 0.1566,
+     "ci_hi": 0.3726
+    }
+   },
+   "families": {
+    "A1": {
+     "name": "mean_risk_z",
+     "n": 267,
+     "spearman": 0.1817,
+     "ci_lo": 0.0653,
+     "ci_hi": 0.2931,
+     "p_perm": 0.0035,
+     "recall": {
+      "top5": 0.0,
+      "top10": 0.0,
+      "top20": 0.0
+     },
+     "ties_control": {
+      "n_draws": 500,
+      "mean": 0.1817,
+      "lo": 0.1814,
+      "hi": 0.182
+     }
+    },
+    "A2": {
+     "name": "max_risk_z",
+     "n": 267,
+     "spearman": 0.0902,
+     "ci_lo": -0.0234,
+     "ci_hi": 0.2042,
+     "p_perm": 0.14079,
+     "recall": {
+      "top5": 0.0,
+      "top10": 0.2,
+      "top20": 0.2
+     },
+     "ties_control": {
+      "n_draws": 500,
+      "mean": 0.0779,
+      "lo": -0.0033,
+      "hi": 0.1581
+     }
+    },
+    "A3": {
+     "name": "trimmed_mean_risk_z",
+     "n": 267,
+     "spearman": 0.1956,
+     "ci_lo": 0.0785,
+     "ci_hi": 0.3061,
+     "p_perm": 0.0016,
+     "recall": {
+      "top5": 0.0,
+      "top10": 0.0,
+      "top20": 0.0
+     },
+     "ties_control": {
+      "n_draws": 500,
+      "mean": 0.1955,
+      "lo": 0.1942,
+      "hi": 0.1968
+     }
+    },
+    "A4": {
+     "name": "mean_dapt_pllr",
+     "n": 267,
+     "spearman": 0.1475,
+     "ci_lo": 0.0306,
+     "ci_hi": 0.264,
+     "p_perm": 0.0172,
+     "recall": {
+      "top5": 0.0,
+      "top10": 0.0,
+      "top20": 0.0
+     },
+     "ties_control": {
+      "n_draws": 500,
+      "mean": 0.1475,
+      "lo": 0.1472,
+      "hi": 0.1478
+     }
+    },
+    "A5": {
+     "name": "mean_risk_z_novel_only",
+     "note": "fewer than 10 scored candidates",
+     "n": 0
+    }
+   },
+   "set_endpoint": {
+    "A1": {
+     "n_dominant": 0,
+     "shares_dominant_set": false,
+     "jaccard_top10_vs_dominant": 0.0,
+     "recall_top10": null
+    },
+    "A2": {
+     "n_dominant": 0,
+     "shares_dominant_set": false,
+     "jaccard_top10_vs_dominant": 0.0,
+     "recall_top10": null
+    },
+    "A3": {
+     "n_dominant": 0,
+     "shares_dominant_set": false,
+     "jaccard_top10_vs_dominant": 0.0,
+     "recall_top10": null
+    },
+    "A4": {
+     "n_dominant": 0,
+     "shares_dominant_set": false,
+     "jaccard_top10_vs_dominant": 0.0,
+     "recall_top10": null
+    }
+   }
+  }
+ },
+ "selection": {
+  "fit_medians": {
+   "A1": 0.0791,
+   "A2": 0.1216,
+   "A3": 0.0786,
+   "A4": 0.1475,
+   "A5": null
+  },
+  "primary_rule": "A4",
+  "primary_rule_name": "mean_dapt_pllr",
+  "criterion": "median Spearman(score, fate) across the fit origins",
+  "chosen_from": [
+   "2021-06",
+   "2021-12",
+   "2022-06"
+  ]
+ },
+ "stop_loss": {
+  "primary_rule": "A4",
+  "held_out": {
+   "bed": "2022-12",
+   "primary_vs_B1": [
+    -0.117,
+    0.3214
+   ],
+   "primary_ci": [
+    -0.2581,
+    0.0309
+   ],
+   "L1_fires": true
+  },
+  "contemporaneous": {
+   "bed": "2025-07",
+   "primary_vs_B1": [
+    -0.0032,
+    0.6956
+   ],
+   "primary_ci": [
+    -0.1161,
+    0.1121
+   ],
+   "L2_fires": true
+  },
+  "verdict": "L1 and L2 both fire: no sequence-level risk score ships; publish the negative, keep the documented triage label, and do not re-tune"
+ }
+}

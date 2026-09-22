@@ -1,0 +1,9 @@
+# Fig 2c (v5 numbering; promoted from supplementary Fig S1 into the main figures) - ProteinGym zero-shot (pre-SFT DAPT, no DMS label leakage).
+# SOURCE: esm_ft/esm_rbd_dapt/output/p0_short_tasks/proteingym/eval.json
+# KEY   <assay>.{n,raw_spearman,dapt_spearman,raw_spearman_bin,dapt_spearman_bin}
+# NOTE  continuous Spearman is the primary protocol; the binned variant (bin) is the alternative - pick one and declare it in the caption.
+# NOTE  Mpro is the off-domain control: DAPT turns negative => domain adaptation is RBD-specific, not a generic LM improvement.
+assay,key,n,raw_spearman,dapt_spearman,raw_spearman_binned,dapt_spearman_binned
+SPIKE_SARS2_Starr_2020_binding,binding,3802,-0.0184,0.4401,-0.0647,0.3296
+SPIKE_SARS2_Starr_2020_expression,expression,3798,0.0209,0.3976,-0.0105,0.2835
+"R1AB_SARS2_Flynn_2022 (Mpro, off-domain)",mpro,5725,0.1063,-0.0794,0.1195,-0.061

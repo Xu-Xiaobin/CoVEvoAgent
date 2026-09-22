@@ -1,0 +1,237 @@
+{
+ "window_start": "2025-07-10",
+ "n_window_sequences": 3145,
+ "window_mutations": 192,
+ "novel_mutations": 89,
+ "corpus": "agent/prospective_leg/g16/batch_manifest.tsv",
+ "purpose": "sizing probe for the planned CoVFit-endpoint analysis (report 17.5 P-B); no prediction claim",
+ "all": {
+  "n_mutations": 192,
+  "n_blocks_phi_ge_0.9": 112,
+  "largest_block": 52,
+  "blocks": [
+   {
+    "size": 52,
+    "mutations": [
+     "A520P",
+     "A522T",
+     "C488Y",
+     "C525G",
+     "C538V",
+     "E484G",
+     "E516L",
+     "F490P",
+     "F497R",
+     "F515E",
+     "G485P",
+     "G496F",
+     "G502V",
+     "G504H",
+     "G526P",
+     "H519A",
+     "K529S",
+     "K535N",
+     "K537C",
+     "L513S",
+     "L518H",
+     "L533V",
+     "N487C",
+     "N501G",
+     "N532L",
+     "N536K",
+     "N540F",
+     "P491L",
+     "P499T",
+     "P507Y",
+     "P521A",
+     "P527K",
+     "Q493S",
+     "Q498P",
+     "Q506P",
+     "R509V",
+     "S494Y",
+     "S514F",
+     "S530T",
+     "T500Y",
+     "T523V",
+     "T531N",
+     "V483K",
+     "V503G",
+     "V512L",
+     "V524C",
+     "V534K",
+     "V539N",
+     "Y489F",
+     "Y495G",
+     "Y505Q",
+     "Y508R"
+    ],
+    "mean_window_freq": 0.9066
+   },
+   {
+    "size": 9,
+    "mutations": [
+     "A348P",
+     "G339Y",
+     "G446D",
+     "G496S",
+     "I326V",
+     "K529N",
+     "N440R",
+     "T478N",
+     "V445A"
+    ],
+    "mean_window_freq": 0.0299
+   },
+   {
+    "size": 7,
+    "mutations": [
+     "A344D",
+     "G496I",
+     "I358N",
+     "Q474R",
+     "Q498T",
+     "R357K",
+     "Y495E"
+    ],
+    "mean_window_freq": 0.0006
+   },
+   {
+    "size": 6,
+    "mutations": [
+     "F456L",
+     "G339H",
+     "I332V",
+     "L455S",
+     "N440K",
+     "N450D"
+    ],
+    "mean_window_freq": 0.9672
+   },
+   {
+    "size": 5,
+    "mutations": [
+     "A352V",
+     "C432N",
+     "D405K",
+     "G431N",
+     "P330S"
+    ],
+    "mean_window_freq": 0.0003
+   },
+   {
+    "size": 4,
+    "mutations": [
+     "D405Q",
+     "G404S",
+     "S359N",
+     "T415I"
+    ],
+    "mean_window_freq": 0.0003
+   }
+  ],
+  "n_blocks_with_mean_freq_ge_0.05": 30
+ },
+ "novel_only": {
+  "n_mutations": 89,
+  "n_blocks_phi_ge_0.9": 37,
+  "largest_block": 45,
+  "blocks": [
+   {
+    "size": 45,
+    "mutations": [
+     "C488Y",
+     "C525G",
+     "C538V",
+     "E516L",
+     "F497R",
+     "F515E",
+     "G485P",
+     "G496F",
+     "G502V",
+     "G504H",
+     "G526P",
+     "H519A",
+     "K529S",
+     "K535N",
+     "K537C",
+     "L513S",
+     "L518H",
+     "L533V",
+     "N487C",
+     "N501G",
+     "N532L",
+     "N536K",
+     "N540F",
+     "P491L",
+     "P507Y",
+     "P521A",
+     "P527K",
+     "Q493S",
+     "Q498P",
+     "Q506P",
+     "R509V",
+     "S494Y",
+     "S530T",
+     "T500Y",
+     "T523V",
+     "V483K",
+     "V503G",
+     "V512L",
+     "V524C",
+     "V534K",
+     "V539N",
+     "Y489F",
+     "Y495G",
+     "Y505Q",
+     "Y508R"
+    ],
+    "mean_window_freq": 0.9067
+   },
+   {
+    "size": 5,
+    "mutations": [
+     "A344D",
+     "G496I",
+     "I358N",
+     "Q498T",
+     "Y495E"
+    ],
+    "mean_window_freq": 0.0006
+   },
+   {
+    "size": 4,
+    "mutations": [
+     "C432N",
+     "D405K",
+     "G431N",
+     "P330S"
+    ],
+    "mean_window_freq": 0.0003
+   },
+   {
+    "size": 2,
+    "mutations": [
+     "D405Q",
+     "G404S"
+    ],
+    "mean_window_freq": 0.0003
+   },
+   {
+    "size": 1,
+    "mutations": [
+     "F486D"
+    ],
+    "mean_window_freq": 0.6121
+   },
+   {
+    "size": 1,
+    "mutations": [
+     "F486N"
+    ],
+    "mean_window_freq": 0.2951
+   }
+  ],
+  "n_blocks_with_mean_freq_ge_0.05": 5
+ }
+}

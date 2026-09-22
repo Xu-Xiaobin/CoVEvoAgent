@@ -1,0 +1,55 @@
+# Fig 4a (v5 numbering; formerly 4a-i) - quantitative regression comparison on the same split (per-target protocol is primary).
+# SOURCE: benchmark/results/g21_summary_table.tsv (method,task,pooled_spearman,per_target_range,note)
+# SOURCE: benchmark/results/g21_alignment/e2vd_regression/<bind|expr|escape>/summary.json → overall.spearman / per_target.*.spearman
+# NOTE  the pooled 0.704 of MLAEP escape is cross-target baseline inflation; per-target 0.04/-0.06/0.04 => the figure must be plotted per-target.
+# NOTE  EVEscape is null on monoclonal DMS (pooled -0.026); its emergence value (0.151) is another endpoint and is not in this figure.
+method,task,pooled_spearman,per_target_range,note
+raw ESM PLLR,ACE2_binding (Omicron_BA1),0.1729576142686925,—,G20 three-stage
+DAPT PLLR,ACE2_binding (Omicron_BA1),0.1689425325177108,—,G20 three-stage
+v3 SFT,ACE2_binding (Omicron_BA1),0.7204104250761224,—,G20 three-stage
+raw ESM PLLR,ACE2_binding (Omicron_BA2),0.1701276493307722,—,G20 three-stage
+DAPT PLLR,ACE2_binding (Omicron_BA2),0.2906228344376144,—,G20 three-stage
+v3 SFT,ACE2_binding (Omicron_BA2),0.6749418302790224,—,G20 three-stage
+raw ESM PLLR,ACE2_binding (Wuhan_Hu_1),0.0532166591528551,—,G20 three-stage
+DAPT PLLR,ACE2_binding (Wuhan_Hu_1),0.1893569530532782,—,G20 three-stage
+v3 SFT,ACE2_binding (Wuhan_Hu_1),0.6032960349153647,—,G20 three-stage
+raw ESM PLLR,ACE2_binding (pooled),0.1267183707989997,—,G20 three-stage
+DAPT PLLR,ACE2_binding (pooled),0.2203219663929866,—,G20 three-stage
+v3 SFT,ACE2_binding (pooled),0.6900194149659854,—,G20 three-stage
+raw ESM PLLR,LY_CoV1404_escape (Omicron_BA1),-0.1345048233645322,—,G20 three-stage
+DAPT PLLR,LY_CoV1404_escape (Omicron_BA1),0.0060669482731574,—,G20 three-stage
+v3 SFT,LY_CoV1404_escape (Omicron_BA1),0.2302096204926177,—,G20 three-stage
+raw ESM PLLR,LY_CoV1404_escape (Omicron_BA2),-0.0131340956294538,—,G20 three-stage
+DAPT PLLR,LY_CoV1404_escape (Omicron_BA2),0.0423155705642644,—,G20 three-stage
+v3 SFT,LY_CoV1404_escape (Omicron_BA2),0.0839298515659026,—,G20 three-stage
+raw ESM PLLR,LY_CoV1404_escape (Wuhan_Hu_1),-0.127866298061068,—,G20 three-stage
+DAPT PLLR,LY_CoV1404_escape (Wuhan_Hu_1),-0.0703615137829975,—,G20 three-stage
+v3 SFT,LY_CoV1404_escape (Wuhan_Hu_1),0.0106348761355976,—,G20 three-stage
+raw ESM PLLR,LY_CoV1404_escape (pooled),0.0113391582542169,—,G20 three-stage
+DAPT PLLR,LY_CoV1404_escape (pooled),-0.0558067170899239,—,G20 three-stage
+v3 SFT,LY_CoV1404_escape (pooled),0.4541911135848513,—,G20 three-stage
+raw ESM PLLR,RBD_expression (Omicron_BA1),0.1649958228905597,—,G20 three-stage
+DAPT PLLR,RBD_expression (Omicron_BA1),0.1406699471041912,—,G20 three-stage
+v3 SFT,RBD_expression (Omicron_BA1),0.6874439580052717,—,G20 three-stage
+raw ESM PLLR,RBD_expression (Omicron_BA2),0.1588758055981101,—,G20 three-stage
+DAPT PLLR,RBD_expression (Omicron_BA2),0.2563758785995964,—,G20 three-stage
+v3 SFT,RBD_expression (Omicron_BA2),0.696927981445516,—,G20 three-stage
+raw ESM PLLR,RBD_expression (Wuhan_Hu_1),0.0616488649871339,—,G20 three-stage
+DAPT PLLR,RBD_expression (Wuhan_Hu_1),0.1458651602008716,—,G20 three-stage
+v3 SFT,RBD_expression (Wuhan_Hu_1),0.5370616082690386,—,G20 three-stage
+raw ESM PLLR,RBD_expression (pooled),0.098086876495749,—,G20 three-stage
+DAPT PLLR,RBD_expression (pooled),0.2068301646655181,—,G20 three-stage
+v3 SFT,RBD_expression (pooled),0.7375625831567723,—,G20 three-stage
+EVEscape (unsupervised),escape,-0.02579298334920185,n/a,precomputed official scores
+EVEscape,emergence (rare cohort),0.150958143686835,-,vs G11 frequency gain
+"MLAEP (supervised, direction-only)",binding,0.05404058409343369,Wuhan -0.52**,binary prob; reversed on Wuhan background
+MLAEP,escape (8-Ab panel vs LY-CoV1404),0.7041592251983458,Wuhan 0.04 / BA.1 -0.06 / BA.2 0.04,pooled inflated by cross-target baselines
+E2VD (supervised),binding (ACE2),0.87,—,AUC 0.930 | official data/protocol
+E2VD (supervised),escape (multi-Ab panel),0.697,—,AUC 0.871 | official data/protocol; not LY-CoV1404
+E2VD (supervised),expression (RBD),0.844,—,AUC 0.925 | official data/protocol
+"v3 (ours, DMS SFT)",binding,0.69,BA.1 0.72 / BA.2 0.67 / Wuhan 0.60,position-holdout test; ckpt-800
+v3 (ours),expression,0.738,—,position-holdout test; ckpt-800
+v3 (ours),escape,0.454,BA.1 0.24 / BA.2 0.02 / Wuhan -0.03,within-target null — same artifact as MLAEP; Stage A' fixes to 0.31/0.12/0.12
+E2VD-reg (our split),ACE2_binding,0.1993,Omicron_BA1 0.226 / Omicron_BA2 0.150 / Wuhan_Hu_1 0.222,E2VD architecture retrained on our position-holdout split
+E2VD-reg (our split),RBD_expression,0.2813,Omicron_BA1 0.381 / Omicron_BA2 0.353 / Wuhan_Hu_1 0.194,E2VD architecture retrained on our position-holdout split
+E2VD-reg (our split),LY_CoV1404_escape,-0.0289,Omicron_BA1 -0.066 / Omicron_BA2 -0.046 / Wuhan_Hu_1 -0.058,E2VD architecture retrained on our position-holdout split

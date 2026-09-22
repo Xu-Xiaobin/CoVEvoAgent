@@ -1,0 +1,62 @@
+CoVEvoAgent
+Copyright 2026 the CoVEvoAgent authors.
+
+This product includes software developed by the CoVEvoAgent project
+(see LICENSE, Apache License 2.0).  Documentation and figure assets are
+licensed under CC BY 4.0 (see LICENSE-DOCS).
+
+--------------------------------------------------------------------------------
+Third-party components required but NOT redistributed with this repository
+--------------------------------------------------------------------------------
+
+ESM2-650M (facebook/esm2_t33_650M_UR50D)
+    Copyright Meta Platforms, Inc. and affiliates.
+    Licensed under the MIT License.
+    Not distributed here; obtain it from Hugging Face.  The released LoRA
+    adapters and task heads in models/checkpoints/ were trained on top of it
+    and are the authors' own work.
+
+--------------------------------------------------------------------------------
+Redistributed third-party material, with attribution
+--------------------------------------------------------------------------------
+
+data/prepared/ -- deep mutational scanning splits
+    Derived from the public Starr / Bloom-lab SARS-CoV-2 RBD DMS releases:
+      * Starr et al. (2020) Cell 182:1295-1310 -- ACE2 binding and RBD expression
+      * Starr et al. (2022) PLOS Pathogens 18(11):e1010951 -- LY-CoV1404 escape
+    Redistributed with citation.  The splits themselves contain no GISAID
+    accession and no GISAID-derived sequence; see data/prepared/README.md.
+
+data/antibody/ -- antibody structures and Fv sequences
+    Public RCSB PDB entries: 7MMO, 7MM0, 6XCM, 7C01, 7K8S, 7K8V, 7K8X, 7K8Z,
+    7K90, 7L3N.  Credit the PDB entries and their primary publications.
+    The epitope-distance tables and Fv FASTA files derived from them are the
+    authors' own work.
+
+--------------------------------------------------------------------------------
+GISAID
+--------------------------------------------------------------------------------
+
+This repository does NOT redistribute sequence data obtained from GISAID's
+EpiCoV database, nor any sequence-derived table.  GISAID data is governed by the
+GISAID Database Access Agreement independently of the licences above.
+
+We gratefully acknowledge all data contributors, i.e., the Authors and their
+Originating laboratories responsible for obtaining the specimens, and their
+Submitting laboratories for generating the genetic sequence and metadata and
+sharing via the GISAID Initiative, on which this research is based.
+
+See docs/LICENSE_AND_ATTRIBUTION.md for the required citation, the acknowledgement
+text, and how to obtain the EPI_SET identifier and supplemental table that
+GISAID requires at submission.
+
+--------------------------------------------------------------------------------
+Other third-party data
+--------------------------------------------------------------------------------
+
+Wilks et al. (2023) Science 382:eadj0070 -- antigenic cartography ID50 titres.
+Wang et al. (2024) J Virol 10.1128/jvi.00948-24 -- cross-era hamster sera.
+ProteinGym (Notin et al. 2024) -- proteingym.org substitution assays.
+Non-SARS-CoV-2 DMS panels -- dms-vep / jbloomlab upstream releases.
+Daily case-count curves (not distributed) -- Johns Hopkins University CSSE
+    confirmed cases, CoVariants variant shares, Shanghai municipal reports.

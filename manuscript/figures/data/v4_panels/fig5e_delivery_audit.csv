@@ -1,0 +1,27 @@
+# Fig 5e - delivery audit: can the reporting layer be made auditable? (NEW panel).
+# RESOLVED 2026-09-18 (audit): the 99.8% trace coverage and the 1/416 unbacked figure belong to the
+#   EIGHT-tool experiment (this CSV, Agent/output/real_v2 = the G25 run). The ELEVEN-tool layer's own
+#   A/B is Agent/output/toolset_ab_real4/toolset_ab.json: mean_trace_coverage 0.9922 (min 0.9355),
+#   3 of 397 unbacked (legacy eight-tool arm in the same file: 0.9977, 1/428). Draw BOTH arms.
+# SOURCES: Agent/output/real_v2/{results.json,summary.md,paper_table.md} (current run) and
+#          Agent/output/real_v1/results.json (pre-fix evidence, kept for contrast).
+# KEY PATHS: results.json is a list of per-brief records; for each metrics.condition:
+#   n_briefs     -> number of records with that condition (template 4, unguarded 12, guarded 12)
+#   numeric_claims -> sum(metrics.n_claims) ; n_unbacked -> sum(metrics.n_hallucinated)
+#   unbacked_pct -> 100 * n_unbacked / numeric_claims
+#   unbacked_ci_low/high -> Wilson 95% CI on (n_unbacked, numeric_claims), computed by the run's own
+#     Agent/analyze_run.py (wilson(), z=1.96); reproduces paper_table.md exactly (1.1% [0.5-2.6],
+#     0.0% [0.0-1.2], 0.2% [0.0-1.3] for real_v2).
+#   trace_coverage_pct -> 100 * mean(metrics.trace_coverage) over briefs where it is not null;
+#     'NA (no tool trace)' where every brief has null (template/unguarded). Unrounded means: 99.769 (v2),
+#     99.792 (v1) - both quoted as 99.8% in paper_table.md.
+#   n_abstained -> count of briefs with metrics.abstention_correct == 1.0 (all 4 batches carry one
+#     unmeasured lineage-defining mutation, L455S; == 1.0 means the brief states it)
+# Row label carries the run tag so both runs can be drawn side by side; real_v2 is the publishable set.
+mode,n_briefs,numeric_claims,n_unbacked,unbacked_pct,unbacked_ci_low,unbacked_ci_high,trace_coverage_pct,n_abstained,source_file
+"template [real_v2 (current, post-fix)]",4,440,5,1.136,0.49,2.63,NA (no tool trace),0,Agent/output/real_v2/results.json
+"unguarded [real_v2 (current, post-fix)]",12,313,0,0.000,0.00,1.21,NA (no tool trace),12,Agent/output/real_v2/results.json
+"guarded [real_v2 (current, post-fix)]",12,416,1,0.240,0.04,1.35,99.8,12,Agent/output/real_v2/results.json
+template [real_v1 (pre-fix evidence)],4,440,5,1.136,0.49,2.63,NA (no tool trace),0,Agent/output/real_v1/results.json
+unguarded [real_v1 (pre-fix evidence)],12,304,2,0.658,0.18,2.37,NA (no tool trace),10,Agent/output/real_v1/results.json
+guarded [real_v1 (pre-fix evidence)],12,402,1,0.249,0.04,1.40,99.8,12,Agent/output/real_v1/results.json

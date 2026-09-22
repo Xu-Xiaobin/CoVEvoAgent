@@ -1,0 +1,42 @@
+{
+ "ran_at": "2026-08-01T00:00:00+00:00",
+ "control_as_of": "2024-06-30",
+ "control": {
+  "n_rising": 3,
+  "n_falling": 0,
+  "alarm": false,
+  "n_units_evaluated": 111,
+  "basis": "the real series truncated at 2024-06-30, no injection"
+ },
+ "small_injection": {
+  "units_ramped": 4,
+  "n_rising": 7,
+  "alarm": false,
+  "reading": "below the calibrated operating point; should NOT fire"
+ },
+ "injected": {
+  "units_ramped": 22,
+  "n_rising": 25,
+  "alarm": true,
+  "alarm_reason": "25 units rising (threshold 20)"
+ },
+ "checks": {
+  "fires_on_large_injected_drift": true,
+  "silent_on_control": true,
+  "silent_on_small_injection": true,
+  "calibration": {
+   "n_weekly_cutoffs": 315,
+   "rising_count": {
+    "min": 0,
+    "median": 4,
+    "p75": 7,
+    "p90": 18,
+    "p95": 20,
+    "max": 26
+   },
+   "first_draft_threshold": 3,
+   "first_draft_false_alarm_rate": 0.657
+  }
+ },
+ "verdict": "alarm fires on large injected drift and stays silent on both the control and the small injection"
+}

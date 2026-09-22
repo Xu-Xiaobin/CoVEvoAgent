@@ -1,0 +1,14 @@
+# Fig 5f (new panel in v5) - the four self-audit gates (preregistration / information-chain probes / document verifier / stop-loss on our own evaluation).
+# SOURCE gate1: agent/prospective_leg/prereg_v{2,3}/ (frozen_predictions_v{2,3}.json, MANIFEST*.sha256, PREREGISTRATION*.md)
+# SOURCE gate2: agent/info_chain_audit/chain_audit.json (rows[].cells[].status, artifacts)
+# SOURCE gate3: agent/verifier/verify_report.json (summary.documents[].n_tokens/n_unbacked_distinct)
+# SOURCE gate4: agent/l5_metric/{v3_RESULT.json, prereg_v3.json, defect_set_v3.json, L5_METRIC.md}
+# NOTE  this panel shows the audit machinery and its own results, not model capability; 52 PASS only proves "statements are backed by artifacts", it does not mean the conclusions are right.
+# COL   gate3's headline uses **invariants** (six documents / 0 unbacked numbers / 18-18 claims passing);
+#       the token count changes as the documents grow (2026-09-18 = 32,136), so it is a dated footnote only and not a headline number of the panel.
+# CLOSED Open item 3 (approved by the user 2026-09-18): the panel carries invariants instead, and the token count moves to the caption with its date.
+gate,artifact,value_a,value_b,value_c,value_d
+gate1_preregistration,G27 prereg v3,frozen_predictions_v3.json,manifest lines=16,"rehearsal reproduces 16/23 published metrics (payload_sha256_verified=True, n_seq=131381)",the outcome evaluation still awaits a GISAID export of >=2026-09-12; mismatches = superseded first-run values
+gate2_info_chain,G31 probe table,rows=16,"{""PASS"": 52, ""N-A"": 28}",artifacts hashed=34,"boundaries=corpus,dms,features,candidates,outcome"
+gate3_doc_verifier,verify_docs.py,documents=6 (EN/ZH pairs),unbacked distinct numbers=0,claims 18/18 pass,numeric tokens=32136 (as of 2026-09-18; volatile - rerun at freeze time)
+gate4_self_audit_stoploss,L5 v1-v3,"{""n_labels"": 11, ""n_findings"": 30, ""n_tp_labels"": 11, ""n_tp_findings"": 14, ""recall"": 1.0, ""recall_ci"": [1.0, 1.0], ""baseline_recall"": 0.0, ""precision"": 0.5185, ""precision_denominator"": 27, ""precision_wilson_lb"": 0.3399, ""buckets"": {""true_positive"": 14, ""same_contradiction_other_side"": 2, ""re_find"": 1, ""false_positive"": 13}, ""R1_recall_beats_baseline"": true, ""R2_evidence"": true, ""R3_precision"": false}",NOT CLAIMED,"The first informative verdict in the series: R2 is met (30 pooled findings against a floor of 20), so precision is measured rather than merely small - and it is 0.52 with a Wilson lower bound of 0.34, below the declared 0.50. The reviewer found EVERY one of the 11 fresh defects (recall 1.00, CI [1.00, 1.00]) and lost the claim on precision. The binding constraint has moved: it is no longer the answer key's capacity or the run set's size, it is the triage layer's willingness to stay quiet.",v1 precision 0.625 < 0.70; v2 UNDERPOWERED; v3 precision Wilson LB 0.3399 < 0.50

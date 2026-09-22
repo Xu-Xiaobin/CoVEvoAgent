@@ -1,0 +1,26 @@
+# Fig 2f - JN.1/KP.3 block rank annotation, RECOMPUTED ON THE CORRECTED LABEL SET (report sections 31.1/32).
+# SOURCES:
+#   agent/prospective_leg/corrected_run/scripts/g28_future_genotype.json (aggregate, corrected)
+#   agent/prospective_leg/corrected_run/scripts/g28_future_genotype.py (set/block definitions, redirected copy)
+#   agent/prospective_leg/corrected_run/g16/batch_manifest.tsv  (window sequences + per-sequence mutations)
+#   agent/prospective_leg/corrected_run/g16/scores.tsv          (per-mutation DAPT PLLR)
+#   reference for the g11 cohort membership: esm_ft/esm_rbd_dapt/output/fitness_forecast/fitness_forecast_merged.tsv
+# METHOD (identical to g28_future_genotype.py):
+#   window = collection 2025-07-10..2026-09-01 of the corrected manifest (2,647 sequences);
+#   stratum window_all = every substitution observed in the window (121 vs 192 published);
+#   stratum novel_no_2022_prior = window substitutions absent from the 2022 G11 cohort (27 vs 89 published);
+#   blocks = phi >= 0.9 co-occurrence union-find over the stratum's sequences;
+#   'the JN.1/KP.3 block' = the block with the highest mean window frequency among blocks of size >= 2
+#   (this rule reproduces the published narrative's 52-mutation / 90.7% block on the published labels);
+#   rank = position by DAPT PLLR DESCENDING within the stratum (rank 1 = highest PLLR).
+# RESULT (corrected): the JN.1/KP.3 block is now 6 mutations - F456L, G339H, I332V, L455S, N450D, Y505H -
+#   mean window frequency 0.96877. All 6 are cohort-observed (present in the 2022 G11 cohort), so the block
+#   contributes ZERO members to the decisive novel stratum: novel-stratum block_size = 0, ranks NA.
+#   In window_all their DAPT PLLR ranks are: N450D 18, L455S 74, I332V 79, Y505H 81, F456L 83, G339H 113
+#   (rank_min 18, rank_max 113 of 121).
+# SUPERSEDED (published labels, reference only - DO NOT PLOT): the same rule gives a 52-member block at mean
+#   frequency 0.9067, 45 of them novel, ranked 7th-87th of 89 novel mutations. That block was overwhelmingly a
+#   labelling-defect artefact (positions >= 484 shifted by one); the corrected numbers above replace it.
+stratum,n_mutations,rank_min,rank_max,block_size,source
+window_all (corrected labels),121,18,113,6,"corrected_run/scripts/g28_future_genotype.{json,py} + corrected_run/g16/{batch_manifest,scores}.tsv"
+novel_no_2022_prior (corrected labels),27,NA,NA,0,"corrected_run/scripts/g28_future_genotype.{json,py} + corrected_run/g16/{batch_manifest,scores}.tsv"

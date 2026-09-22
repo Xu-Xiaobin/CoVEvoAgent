@@ -1,0 +1,52 @@
+{
+ "registry_version": 1,
+ "declared": "2026-09-16",
+ "jobs": [
+  {
+   "job": "weekly_brief",
+   "every": "7d",
+   "kind": "local",
+   "what": "render the dated L2 brief from the substitution-level series"
+  },
+  {
+   "job": "alarm_calibration",
+   "every": "90d",
+   "kind": "local",
+   "what": "sensitivity/specificity of the drift alarm on injected drift"
+  },
+  {
+   "job": "trigger_batch",
+   "every": "1d",
+   "kind": "prepare_then_submit",
+   "what": "when the declared drift alarm fires on a new observation, prepare a G16 batch run for the affected window"
+  }
+ ],
+ "trigger": {
+  "lookback_weeks": 12,
+  "freshness_max_gap_weeks": 8,
+  "min_window_sequences": 500,
+  "batch_sources": {
+   "slicer": {
+    "what": "slice an existing export through scripts/g16_make_batch_slice.py",
+    "reads": "esm_ft/data_processing/output/tables/01_clean_metadata.tsv",
+    "use_when": "no newer export has landed; fast, but the batch cannot be newer than the dump, and the frontier month may hold very few records",
+    "measured_2026_09_16": {
+     "table_rows": 17587578,
+     "last_month": "2026-04",
+     "last_month_records": 762,
+     "dense_through": "2025-12",
+     "reading": "the frontier month is thin (762 records) while 2025-10..2025-11 hold 17,378 and 10,434, so 'the table reaches 2026-04' is not the same claim as 'a 2026-04 batch is worth scoring' — hence the density gate. This block is the declared expectation; the live values come from `slicer_frontier()` at trigger time and are written into each job's batch.data_freshness (2026-09-16 run: dense_through = 2026-01, which is later than this note assumed — the code measures, the note anticipates, and the measurement wins"
+    }
+   },
+   "prepared_export": {
+    "what": "a GISAID export the operator has placed on disk, translated/aligned by Nextclade and passed to the loop as FASTA + metadata",
+    "reaches_collection_dates_through": "the export's own last date",
+    "use_when": "genuinely new sequences exist; this is the only path that moves the frontier"
+   }
+  },
+  "default_source": "slicer",
+  "submission": "ACP — the user submits the printed command (project standing division of labour)",
+  "no_forecast": true,
+  "constraint": "measurement only: the alarm states that the MEASURED share of these units rose between the declared recent and baseline windows. It is not a forecast, it does not say any unit will dominate, and the batch it triggers only scores sequences that already exist."
+ }
+}

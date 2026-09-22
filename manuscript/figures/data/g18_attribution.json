@@ -1,0 +1,100 @@
+{
+ "model": "dms_sft_v4_stageC (best)",
+ "n_escape_test": 778,
+ "feature_columns": [
+  "dapt_pllr",
+  "raw_esm_pllr",
+  "delta_pllr_dapt_minus_raw",
+  "delta_charge",
+  "delta_hydrophobicity",
+  "delta_volume",
+  "delta_polarity",
+  "is_to_proline",
+  "is_to_glycine",
+  "is_to_cysteine",
+  "is_rbm",
+  "is_key_escape_site",
+  "site_total_escape",
+  "site_max_escape",
+  "epitope_distance"
+ ],
+ "mean_abs_ig": {
+  "site_max_escape": 0.01869,
+  "site_total_escape": 0.01274,
+  "delta_pllr_dapt_minus_raw": 0.00678,
+  "epitope_distance": 0.00554,
+  "dapt_pllr": 0.00545,
+  "is_rbm": 0.00375,
+  "is_to_proline": 0.00347,
+  "delta_hydrophobicity": 0.00271,
+  "delta_volume": 0.00237,
+  "is_to_cysteine": 0.00216,
+  "is_key_escape_site": 0.00138,
+  "raw_esm_pllr": 0.00123,
+  "is_to_glycine": 0.00065,
+  "delta_polarity": 0.0005,
+  "delta_charge": 0.00043
+ },
+ "base_within_target_spearman": {
+  "Omicron_BA1": 0.3285,
+  "Omicron_BA2": 0.152,
+  "Wuhan_Hu_1": 0.1269,
+  "mean": 0.2025
+ },
+ "ablation_top_features": {
+  "site_max_escape": {
+   "spearman": {
+    "Omicron_BA1": 0.2745,
+    "Omicron_BA2": 0.15,
+    "Wuhan_Hu_1": 0.1269,
+    "mean": 0.1838
+   },
+   "delta_mean": -0.0187
+  },
+  "site_total_escape": {
+   "spearman": {
+    "Omicron_BA1": 0.3092,
+    "Omicron_BA2": 0.1514,
+    "Wuhan_Hu_1": 0.125,
+    "mean": 0.1952
+   },
+   "delta_mean": -0.0073
+  },
+  "delta_pllr_dapt_minus_raw": {
+   "spearman": {
+    "Omicron_BA1": 0.329,
+    "Omicron_BA2": 0.1501,
+    "Wuhan_Hu_1": 0.1213,
+    "mean": 0.2001
+   },
+   "delta_mean": -0.0023
+  },
+  "epitope_distance": {
+   "spearman": {
+    "Omicron_BA1": 0.3317,
+    "Omicron_BA2": 0.1482,
+    "Wuhan_Hu_1": 0.1295,
+    "mean": 0.2031
+   },
+   "delta_mean": 0.0007
+  },
+  "dapt_pllr": {
+   "spearman": {
+    "Omicron_BA1": 0.3285,
+    "Omicron_BA2": 0.152,
+    "Wuhan_Hu_1": 0.1205,
+    "mean": 0.2003
+   },
+   "delta_mean": -0.0021
+  },
+  "is_rbm": {
+   "spearman": {
+    "Omicron_BA1": 0.3273,
+    "Omicron_BA2": 0.152,
+    "Wuhan_Hu_1": 0.1166,
+    "mean": 0.1986
+   },
+   "delta_mean": -0.0039
+  }
+ }
+}

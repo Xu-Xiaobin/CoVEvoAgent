@@ -1,0 +1,21 @@
+# Fig 2a - four-origin emergence replay (model vs 8-week growth baseline).
+# SOURCES (per row, in column order of `origin`):
+#   esm_ft/esm_rbd_dapt/output/reviewer_response/r9a_replay_20210630/emergence_replay.json
+#   esm_ft/esm_rbd_dapt/output/reviewer_response/r9a_replay_20211231/emergence_replay.json
+#   esm_ft/esm_rbd_dapt/output/reviewer_response/r9a_replay_20220630/emergence_replay.json
+#   esm_ft/esm_rbd_dapt/output/reviewer_response/r9a_replay_validation_2022-12-31.json
+#   (the 2022-12-31 row is duplicated in r5_epi_baselines.json, which agrees to 4 dp)
+# KEY PATHS:
+#   cohort_n            -> n_rare_cohort
+#   model_spearman      -> score_vs_outcome.gain.pred_fitness_plus_escape.spearman  (== .pred_fitness at the
+#                          three earlier origins: those models have no escape head, escape_in_head=false)
+#   ci_low/ci_high      -> score_vs_outcome.gain.pred_fitness_plus_escape.ci95[0]/[1]
+#   growth8wk_baseline  -> baseline_vs_gain.growth_8wk
+#   dapt_pllr_spearman  -> score_vs_outcome.gain.dapt_pllr.spearman
+#   partial_after_growth-> partial_vs_gain['pred_fitness_plus_escape|ctrl_growth_8wk'].spearman
+# Cross-check vs the expected values (+0.057/+0.005/+0.025/+0.152; growth 0.551/0.489/0.533/0.406): all match.
+origin,cohort_n,model_spearman,ci_low,ci_high,growth8wk_baseline,dapt_pllr_spearman,partial_after_growth
+2021-06-30,284,0.0568,-0.0557,0.1848,0.5509,-0.2206,0.0341
+2021-12-31,333,0.0049,-0.1059,0.1190,0.4895,-0.1207,-0.0239
+2022-06-30,364,0.0252,-0.0846,0.1357,0.5329,-0.1221,-0.0015
+2022-12-31,366,0.1516,0.0413,0.2540,0.4062,-0.1738,0.0954

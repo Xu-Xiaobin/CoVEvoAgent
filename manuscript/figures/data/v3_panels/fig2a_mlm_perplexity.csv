@@ -1,0 +1,11 @@
+# Fig 2a (v5 numbering; formerly Fig 1c) - MLM perplexity, raw ESM2 vs DAPT.
+# SOURCE: .../output/dapt/full_seqid_aligned_drop56_bs32_gc1_eff128_20260601_0924/compare_mlm_raw_vs_dapt.json
+# KEY   summary_rows[<variant>].{time_val_perplexity,test_perplexity}
+# SOURCE lineage: compare_mlm_raw_vs_dapt_lineage.json in the same directory
+# KEY   metrics_by_variant.<raw|dapt>.lineages.<time_val|test>.metrics['<lineage>']['eval_<split>_lineage_<lineage>_loss']
+# NOTE  the unique-haplotype recomputation and the values of the 165 test-only lineages are in docs/paper_figures_spec.md §1c (v4); this table carries the main bars only.
+group,raw_esm2,dapt,delta,note_pct_or_lineage
+time_val,16.0024,1.0564,-14.946,-93.4
+test,16.0941,1.4005,-14.6936,-91.3
+lineages_time_val,20,NA,NA,20/20 improved; worst JN.1.1 -2.4382
+lineages_test,20,NA,NA,20/20 improved; worst KP.3.3 -2.4158

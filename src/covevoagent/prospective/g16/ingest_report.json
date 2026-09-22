@@ -1,0 +1,7 @@
+{
+  "kept": 8949,
+  "dropped": {
+    "rbd_high_x": 1039
+  },
+  "manifest": "/mnt/aoss/AgEvoAgent/agent/prospective_leg/g16/batch_manifest.tsv"
+}

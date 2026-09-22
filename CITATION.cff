@@ -1,0 +1,124 @@
+# Citation File Format 1.2.0
+#
+# Status 2026-09-22. Everything in this file is real; nothing is invented.
+#   * No `authors` key -- author names are deliberately not recorded in this
+#     repository (a decision, not an omission). See the note below.
+#   * `doi` IS present: the release is deposited as one Zenodo record
+#     (10.5281/zenodo.22893830). The identifier was reserved when the deposit was
+#     created; if it does not resolve yet, the record has not been published --
+#     publishing it activates the DOI. No other DOI is invented here.
+#   * `date-released` IS present: 2026-09-22, the authors' Zenodo publication
+#     date for the record that carries the large files. It matches Zenodo, so the
+#     two agree.
+#   * No `preferred-citation`: the companion paper is under review, so the paper
+#     DOI does not exist. Keys with no value are omitted, not filled with filler.
+# TODO(authors): on acceptance, fill in `preferred-citation` and add `authors`.
+# TODO(authors): nothing left in this file except the author list and the paper
+# citation, both of which are added on acceptance.
+#
+# NOTE on the licence -- DECIDED 2026-09-21, at the authors' instruction:
+#   source code      -> Apache-2.0   (LICENSE)
+#   docs and figures -> CC BY 4.0    (LICENSE-DOCS)
+#   Citation File Format permits only one `license` field, so it carries the
+#   software licence; the documentation licence is stated in LICENSE-DOCS,
+#   README.md and docs/LICENSE_AND_ATTRIBUTION.md.
+
+cff-version: 1.2.0
+
+message: >-
+  If you use CoVEvoAgent, please cite both the software itself and the paper
+  describing it. The paper citation will be added by the authors on acceptance;
+  until then, cite this repository and the version you used.
+
+title: "CoVEvoAgent: a sequence-only engine for SARS-CoV-2 spike evolution"
+
+type: software
+
+version: 1.0.0
+
+abstract: >-
+  CoVEvoAgent is a sequence-only engine for studying SARS-CoV-2 Spike antigenic
+  evolution. It builds on a two-stage transfer-learning recipe over ESM2-650M:
+  LoRA masked-language-model domain adaptation on SARS-CoV-2 RBD sequences
+  (DAPT), followed by supervised fine-tuning on deep mutational scanning (DMS)
+  labels in three variants, v2 (multi-assay regression), v3 (a paired
+  wild-type/mutant encoder with multi-scale fusion and Huber, focal and ranking
+  heads; the formal model is checkpoint-800), and v4-escape (which adds an
+  antibody Fv encoder and cross-attention for escape prediction). Around that
+  core, the release provides independent evaluators with split-conformal
+  calibration and leakage checks, a deployment loop that ingests a sequence
+  batch, scores it, ranks mutations by composite risk and emits a
+  machine-readable risk_rank.json, an auditable reporting layer in which every
+  number in a generated brief must come from a tool call, and a set of
+  prospective replay experiments against real GISAID variant emergence. The
+  engine is positioned for functional triage over natural sequences only; it
+  does not generate or design enhanced sequences, and the reported
+  emergence-forecasting results are weak and origin-dependent, losing to
+  trivial baselines.
+
+keywords:
+  - SARS-CoV-2
+  - Spike protein
+  - antigenic evolution
+  - protein language model
+  - ESM2
+  - LoRA
+  - domain-adaptive pretraining
+  - deep mutational scanning
+  - immune escape
+  - variant surveillance
+  - sequence-only prediction
+  - reproducibility
+
+license:
+  # Decided 2026-09-21 at the authors' instruction.  The documentation and figure
+  # assets are additionally available under CC BY 4.0 -- see LICENSE-DOCS.
+  - "Apache-2.0"
+
+# No `authors` key, by decision (not by oversight): author names are not recorded
+# in this repository. GitHub's "Cite this repository" panel will therefore show no
+# names. The paper carries the full author list with affiliations and ORCIDs.
+
+repository-code: "https://github.com/Xu-Xiaobin/CoVEvoAgent"
+
+# Software DOI: the Zenodo deposit that carries the ten large files (model
+# weights and the five largest DMS splits). GitHub's "Cite this repository"
+# panel will show this as the version DOI.
+doi: "10.5281/zenodo.22893830"
+
+# Date released: the Zenodo publication date of the deposit that carries the ten
+# large files, given by the authors on 2026-09-22.
+date-released: "2026-09-22"
+
+# url: ""
+# contact:
+#   - family-names: ""
+#     given-names: ""
+#     email: ""
+
+# Companion manuscript -- status 2026-09-22: under review, not accepted, so no DOI
+# and no final title exist. Left commented out rather than filled with a guess.
+# Uncomment and complete after acceptance.
+# preferred-citation:
+#   type: article
+#   title: "<final title>"
+#   journal: "<journal>"
+#   doi: "<DOI>"
+#   authors:
+#     - family-names: "<Family>"
+#       given-names: "<Given>"
+
+references:
+  # Upstream resources that this software depends on and does not redistribute.
+  - type: software
+    title: "ESM-2 protein language models (esm2_t33_650M_UR50D)"
+    authors:
+      - name: "Meta AI (Facebook AI Research)"
+    repository-code: "https://huggingface.co/facebook/esm2_t33_650M_UR50D"
+    license: "MIT"
+  - type: software
+    title: "Hugging Face Transformers"
+    repository-code: "https://github.com/huggingface/transformers"
+  - type: software
+    title: "PEFT: Parameter-Efficient Fine-Tuning"
+    repository-code: "https://github.com/huggingface/peft"

@@ -1,0 +1,123 @@
+{
+  "2x mRNA-1273": {
+    "n_sera": 58,
+    "n_antigens": 10,
+    "n_pairs": 30,
+    "spearman_mantel": 0.3793103448275862,
+    "mantel_p": 0.02448775612193903,
+    "spearman_plain": 0.3793103448275862,
+    "plain_p": 0.03870947184516464
+  },
+  "2x mRNA-1273.351": {
+    "n_sera": 11,
+    "n_antigens": 7,
+    "n_pairs": 21,
+    "spearman_mantel": 0.13766233766233765,
+    "mantel_p": 0.2843578210894553,
+    "spearman_plain": 0.13766233766233765,
+    "plain_p": 0.5518008406047312
+  },
+  "3x mRNA-1273 (6 month)": {
+    "n_sera": 8,
+    "n_antigens": 5,
+    "n_pairs": 10,
+    "spearman_mantel": 0.2121212121212121,
+    "mantel_p": 0.28285857071464265,
+    "spearman_plain": 0.2121212121212121,
+    "plain_p": 0.5563057751029299
+  },
+  "3x mRNA-1273 BD01": {
+    "n_sera": 16,
+    "n_antigens": 4,
+    "n_pairs": 6,
+    "spearman_mantel": -0.14285714285714288,
+    "mantel_p": 0.6491754122938531,
+    "spearman_plain": -0.14285714285714288,
+    "plain_p": 0.7871720116618075
+  },
+  "3x mRNA-1273 BD29": {
+    "n_sera": 26,
+    "n_antigens": 7,
+    "n_pairs": 12,
+    "spearman_mantel": 0.8741258741258742,
+    "mantel_p": 0.0004997501249375312,
+    "spearman_plain": 0.8741258741258742,
+    "plain_p": 0.00020071307332423193
+  },
+  "B.1.1.7": {
+    "n_sera": 14,
+    "n_antigens": 7,
+    "n_pairs": 21,
+    "spearman_mantel": -0.2324675324675325,
+    "mantel_p": 0.8455772113943029,
+    "spearman_plain": -0.2324675324675325,
+    "plain_p": 0.3105598986279132
+  },
+  "B.1.351": {
+    "n_sera": 19,
+    "n_antigens": 7,
+    "n_pairs": 21,
+    "spearman_mantel": -0.09220779220779221,
+    "mantel_p": 0.6561719140429785,
+    "spearman_plain": -0.09220779220779221,
+    "plain_p": 0.6909811745118994
+  },
+  "B.1.526+E484K": {
+    "n_sera": 6,
+    "n_antigens": 6,
+    "n_pairs": 14,
+    "spearman_mantel": -0.1824175824175824,
+    "mantel_p": 0.7501249375312344,
+    "spearman_plain": -0.1824175824175824,
+    "plain_p": 0.5325088185186945
+  },
+  "B.1.617.2": {
+    "n_sera": 28,
+    "n_antigens": 10,
+    "n_pairs": 39,
+    "spearman_mantel": 0.4008097165991903,
+    "mantel_p": 0.009495252373813094,
+    "spearman_plain": 0.4008097165991903,
+    "plain_p": 0.011450919496199087
+  },
+  "BA.1": {
+    "n_sera": 7,
+    "n_antigens": 11,
+    "n_pairs": 45,
+    "spearman_mantel": -0.05928853754940711,
+    "mantel_p": 0.6441779110444777,
+    "spearman_plain": -0.05928853754940711,
+    "plain_p": 0.6988536837891075
+  },
+  "D614G": {
+    "n_sera": 15,
+    "n_antigens": 8,
+    "n_pairs": 28,
+    "spearman_mantel": 0.12041598248494799,
+    "mantel_p": 0.2813593203398301,
+    "spearman_plain": 0.12041598248494799,
+    "plain_p": 0.541624333037944
+  },
+  "P.1": {
+    "n_sera": 17,
+    "n_antigens": 8,
+    "n_pairs": 28,
+    "spearman_mantel": -0.014230979748221127,
+    "mantel_p": 0.543728135932034,
+    "spearman_plain": -0.014230979748221127,
+    "plain_p": 0.942702597621653
+  },
+  "_summary": {
+    "n_groups_reported": 12,
+    "n_groups_significant": 3,
+    "significant_groups": [
+      "2x mRNA-1273",
+      "3x mRNA-1273 BD29",
+      "B.1.617.2"
+    ],
+    "mantel_rho_range": [
+      -0.2324675324675325,
+      0.8741258741258742
+    ]
+  }
+}

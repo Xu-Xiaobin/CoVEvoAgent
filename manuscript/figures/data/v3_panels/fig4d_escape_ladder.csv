@@ -1,0 +1,14 @@
+# Fig 4d (v5 numbering; formerly 4b-i) - escape-repair ladder: 3 solid bars + 1 arrow note (the grey falsification band was withdrawn on the user's instruction on 2026-09-19; the three controlled negatives are now carried by the 4d caption).
+# SOURCE: data/stage_ladder.tsv (stage,BA.1,BA.2,Wuhan,note)
+# ROLE  solid = only these three bars are drawn (v3_reg_head → stage_A_prime → stage_C); arrow_note = head swap (zero retraining, showing that part of the original failure was an evaluation artefact); note_only = was the grey falsification band, from 2026-09-19 it goes into the caption only and takes no bar (R0: a purely negative fact takes no main-figure area).
+# NOTE  the whole ladder is marked † (rank-selected protocol + label priors); the primary no-prior protocol is in fig1c_per_target.csv.
+# NOTE  'the priors alone reach 0.314 on BA.1'; 'C110 0.310 first panel antibody above 0.3; C002 +0.067' (multi-antibody panel S14).
+# NOTE  the structural inset sits inside the ladder: 7MM0 coloured by min C-alpha distance to Fv (data/structure/bebtelovimab_epitope_distances.tsv).
+stage,BA.1,BA.2,Wuhan,note,draw_role
+v3_reg_head,0.23,0.084,0.011,evaluated output,solid
+v3_rank_head,0.302,0.132,0.121,zero-retrain head swap,arrow_note
+stage_A_reg,0.21,-0.051,-0.042,reweight without shared head (failure),note_only
+stage_A_prime,0.31,0.118,0.118,rank_on_reg,solid
+stage_B,0.302,0.126,0.002,antibody encoder (controlled negative),note_only
+stage_C,0.328,0.15,0.128,epitope-distance feature (best),solid
+stage_C_prime,0.308,0.117,0.065,attention bias (negative),note_only

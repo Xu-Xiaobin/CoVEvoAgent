@@ -1,0 +1,92 @@
+{
+ "prereg_version": "g40-serology-v1",
+ "goal": "G40 serology arm - an explicit antigenic-displacement output, tested against a sequence control",
+ "created_utc": "2026-09-16T15:46:06Z",
+ "repo_head_at_build": "b239a7c9f488096c29ca7b3cf1eb5f0599556d83",
+ "builder": "agent/prospective_leg/g40/armS_freeze.py",
+ "claim_boundary": "Frozen before any distance matrix or correlation is computed. Asserts nothing about performance. Immutable without a new version and a written reason.",
+ "why": {
+  "gap": "serum data is validated on the training-era haplotype set but no artifact emits a per-variant antigenic displacement; the loop has no serum channel at all",
+  "prior": "Grewar 2024 macro distance: embedding rho 0.886 against a BLOSUM control of 0.777, so the honest expectation is that a sequence-identity distance already carries most of the signal"
+ },
+ "question": "does the embedding distance between two variants carry information beyond a sequence-identity distance on the SAME pairs of the SAME sequences?",
+ "design": {
+  "variant_set": "the variants the serum panels themselves define (no variant is added or dropped except by data availability, reported)",
+  "antigen_representation": {
+   "embedding": "L2-normalised mean of the assigned haplotypes' mean-pool DAPT embeddings, then cosine distance - the G12/G23 convention",
+   "sequence": "consensus RBD (modal residue per position, alignment gaps dropped) of the same assigned haplotypes; distance = fraction of differing positions (Hamming)"
+  },
+  "baselines": [
+   "Hamming (fraction of differing RBD positions)",
+   "BLOSUM62 (mean normalised substitution score over the RBD, sign flipped so larger = further)",
+   "zero model: distance between randomly matched haplotype centroids of the same sizes"
+  ],
+  "panels": {
+   "wilks2023": "ID50 titers; antigen-to-antigen titer distance = mean |log2 difference| across sera for the pair (the G23 P3 convention)",
+   "grewar2024": "published antigenic distances from D614G (human and merged maps)"
+  },
+  "metric": "Spearman over antigen pairs; pairing identical across arms",
+  "primary": "delta = rho(embedding) - rho(BLOSUM) with a paired bootstrap CI over antigen pairs",
+  "secondary": [
+   "rho(Hamming)",
+   "the zero-model floor",
+   "per-panel and pooled"
+  ]
+ },
+ "stop_loss": [
+  {
+   "id": "S1",
+   "rule": "if the paired CI of delta includes 0, the embedding map adds nothing over sequence identity: the output is downgraded to a documented 'orientation hint' and no antigenic-displacement score ships"
+  },
+  {
+   "id": "S2",
+   "rule": "if the zero model reaches the embedding's rho, the map's macro structure is not distinguishable from a random baseline and that is stated"
+  },
+  {
+   "id": "S3",
+   "rule": "no re-tuning after the numbers are seen; distances are fixed above"
+  }
+ ],
+ "inputs": [
+  {
+   "path": "esm_ft/esm_rbd_dapt/output/antigenic_cartography/haplotype_embeddings_meanpool.npy",
+   "sha256": "fc57bdca3b3c6ac6b00237a292303bbd8015372c02750dc1c7a9b22a25590f89",
+   "role": "haplotype embeddings (mean-pool DAPT)"
+  },
+  {
+   "path": "esm_ft/esm_rbd_dapt/output/antigenic_cartography/haplotype_ids.txt",
+   "sha256": "62bb4d4a20cd4f5ba1c7b63bb6922b3fa1a6c61d6376dee1ddd046ad9f83c429",
+   "role": "haplotype id order"
+  },
+  {
+   "path": "esm_ft/data_processing/output/step8_phylogeny/step8_haplotype_summary.tsv",
+   "sha256": "fe7979bb3a3a65730bcb37f39064087d4bbc6ba0cb2d3bb21ec661a7f3f855ab",
+   "role": "haplotype -> dominant lineage"
+  },
+  {
+   "path": "esm_ft/data_processing/output/step8_phylogeny/step8_spike_haplotypes_aligned.fasta",
+   "sha256": "dec14bfc1fa251c8abcf6f5a7d7a9fe6e77d77023852b3e4c10d579518880b20",
+   "role": "aligned haplotype sequences"
+  },
+  {
+   "path": "esm_ft/esm_rbd_dapt/output/surveillance_loop/reference_spike.fasta",
+   "sha256": "dbad6a1df448416fd520fca3b696da88c8531715e3aaff851d865000b9d43e35",
+   "role": "Wuhan reference spike"
+  },
+  {
+   "path": "esm_ft/data/G12_19/wilks2023_acorg/raw_data/titerdata.csv",
+   "sha256": "314ee76dadeb2636d2b4a4b4197ae77e3df5615641ff243bdd3c611ea706be1d",
+   "role": "Wilks 2023 ID50 titers"
+  },
+  {
+   "path": "esm_ft/esm_rbd_dapt/output/antigenic_cartography_v2/g23_p2_titers.json",
+   "sha256": "f5cea9df3a2217ef18e8e4fc60712a37686769e5a2d4240fbf3cc25b9af0c793",
+   "role": "Grewar 2024 antigenic distances"
+  },
+  {
+   "path": "esm_ft/esm_rbd_dapt/scripts/build_antigenic_map.py",
+   "sha256": "db10ab275dd50d5fa62aa21ed7d316bb3138fa1deb9d850891e7fb969a284ea8",
+   "role": "source of TITER_LINEAGE_MAP"
+  }
+ ]
+}

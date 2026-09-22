@@ -1,0 +1,26 @@
+# Fig S17 (supplementary) - cross-backbone radius: within-target Spearman of the v3 SFT heads and of
+# the DAPT PLLR channel, per sarbecovirus backbone, ordered by per cent identity to SARS-CoV-2.
+# SOURCE  esm_ft/esm_rbd_dapt/output/g47_r6_v3heads/r6_backbone_radius_panel.csv
+#         produced by the R6' leg: v3 SFT heads scored on 14 sarbecovirus backbones
+# KEY     one row per backbone; *_rho are within-target Spearman; delta_v3_minus_dapt = v3 - DAPT
+# SCALE   pct_id_sars2 is per cent amino-acid identity of the RBD alignment row to SARS-CoV-2
+# NOTE    this panel is the supplementary record of a boundary, not a main-figure claim: the radius
+#         argument rests on where the v3-minus-DAPT gain changes sign, not on any single backbone.
+# SUMMARY see r6_summary.json in the same upstream directory: 14 backbones, v3 beats DAPT on 11,
+#         mean delta +0.2162 overall (+0.4204 at >=89.6% identity, +0.1027 below).
+#         The pre-declared stop-loss (RaTG13: +0.4506 vs +0.4114) did not fire.
+backbone,pct_id_sars2,group_ancestral,n,n_positions,v3_binding_rho,v3_binding_ci_lo,v3_binding_ci_hi,dapt_pllr_rho,delta_v3_minus_dapt,v3_expression_rho,dapt_pllr_expression_rho
+SARS-CoV-2,100.0,extant,120,6,0.6371,0.5407,0.7569,0.3073,0.3298,0.6613,-0.0987
+AncSARS2c_MAP,98.0,ancestral,120,6,0.6782,0.4971,0.7857,0.1108,0.5674,0.394,-0.205
+GD-Pangolin,96.0,extant,120,6,0.655,0.3963,0.793,0.1257,0.5293,0.4069,0.0763
+AncSARS2a_MAP,94.0,ancestral,119,6,0.441,-0.0322,0.7642,-0.1955,0.6365,0.2337,0.0361
+RaTG13,89.6,extant,120,6,0.4506,-0.1624,0.6959,0.4114,0.0392,0.4129,0.0608
+AncAsia_MAP,87.1,ancestral,120,6,0.4218,0.0273,0.6745,0.0575,0.3643,0.4716,0.1606
+AncSARS1a_MAP,82.5,ancestral,119,6,-0.0079,-0.282,0.2705,-0.1786,0.1707,0.1612,0.0867
+AncSarbecovirus_MAP,77.4,ancestral,118,6,0.1494,-0.0806,0.3109,0.1988,-0.0494,0.3438,-0.224
+Rs7327,76.5,extant,120,6,0.1154,-0.1989,0.4788,0.0998,0.0156,0.2171,-0.0275
+SARS-CoV-1_PC4-137_PC04,75.5,extant,120,6,0.3079,-0.1691,0.648,-0.0571,0.365,0.1771,0.0722
+SARS-CoV-1_Urbani_HP03L,74.5,extant,120,6,0.2862,-0.2783,0.6451,0.0705,0.2157,0.2734,-0.0507
+BtKY72,73.9,extant,120,6,0.1185,-0.3704,0.5286,0.38,-0.2615,,
+AncClade2_MAP,71.6,ancestral,100,5,-0.0132,-0.0952,0.138,0.0625,-0.0757,0.0698,-0.1564
+BM48-31,71.4,extant,120,6,0.225,-0.0001,0.3708,0.0451,0.1799,0.2077,0.0054

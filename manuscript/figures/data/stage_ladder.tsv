@@ -1,0 +1,8 @@
+stage	BA.1	BA.2	Wuhan	note
+v3_reg_head	0.23	0.084	0.011	evaluated output
+v3_rank_head	0.302	0.132	0.121	zero-retrain head swap
+stage_A_reg	0.21	-0.051	-0.042	reweight without shared head (failure)
+stage_A_prime	0.31	0.118	0.118	rank_on_reg
+stage_B	0.302	0.126	0.002	antibody encoder (controlled negative)
+stage_C	0.328	0.15	0.128	epitope-distance feature (best)
+stage_C_prime	0.308	0.117	0.065	attention bias (negative)

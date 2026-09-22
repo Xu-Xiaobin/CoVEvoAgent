@@ -1,0 +1,90 @@
+{
+ "amendment": "A1",
+ "n_variants": 18,
+ "variants": [
+  "B.1.1.7",
+  "B.1.351",
+  "B.1.617.2",
+  "B.1.621",
+  "BA.1",
+  "BA.1.1",
+  "BA.2",
+  "BA.2.12.1",
+  "BA.4/BA.5",
+  "C.37",
+  "EG.5",
+  "EG.5.1",
+  "JN.1",
+  "P.1",
+  "XBB",
+  "XBB.1.16",
+  "XBB.1.5",
+  "XBB.2.3"
+ ],
+ "anchor": "__wuhan__ (reference RBD string)",
+ "limitation": "the embedding map has no vector for the explicit reference string: it was built over lineages, so the embedding arm is evaluated on variant-to-variant pairs and the sequence arm on the same pairs. Pairs that need the anchor are therefore scored by the sequence arm only, and that is reported, not hidden.",
+ "panels": {
+  "grewar_antigenic_dist_merged": {
+   "n_pairs": 153,
+   "label": "Grewar 2024 (merged map), both measured from the ancestor",
+   "embedding": {
+    "spearman": 0.3293
+   },
+   "hamming": {
+    "spearman": 0.0297
+   },
+   "blosum": {
+    "spearman": -0.0117
+   },
+   "zero_model": {
+    "mean": 0.0257,
+    "pct95": 0.3542,
+    "fraction_at_or_above_embedding": 0.08
+   },
+   "S2_fires": true,
+   "delta_embedding_minus_blosum": 0.3383,
+   "delta_ci95": [
+    0.1871,
+    0.4989
+   ],
+   "S1_fires": false
+  },
+  "grewar_antigenic_dist_human": {
+   "n_pairs": 55,
+   "label": "Grewar 2024 (human map), both measured from the ancestor",
+   "embedding": {
+    "spearman": 0.1262
+   },
+   "hamming": {
+    "spearman": -0.2133
+   },
+   "blosum": {
+    "spearman": -0.2984
+   },
+   "zero_model": {
+    "mean": 0.0354,
+    "pct95": 0.5784,
+    "fraction_at_or_above_embedding": 0.47
+   },
+   "S2_fires": true,
+   "delta_embedding_minus_blosum": 0.4178,
+   "delta_ci95": [
+    0.0824,
+    0.7519
+   ],
+   "S1_fires": false
+  }
+ },
+ "stop_loss": {
+  "S1_fires_in": [],
+  "panels_with_test": [
+   "grewar_antigenic_dist_merged",
+   "grewar_antigenic_dist_human"
+  ],
+  "S2_fires_in": [
+   "grewar_antigenic_dist_merged",
+   "grewar_antigenic_dist_human"
+  ],
+  "verdict": "S1 does not fire everywhere; read the per-panel table"
+ }
+}

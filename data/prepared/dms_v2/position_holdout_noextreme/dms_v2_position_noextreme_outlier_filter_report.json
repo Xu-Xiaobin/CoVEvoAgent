@@ -1,0 +1,26 @@
+{
+  "policy": {
+    "scope": "train_only",
+    "assay_name": "ACE2_binding",
+    "remove_if_score_gt": 5.0,
+    "valid_test_policy": "unchanged"
+  },
+  "counts": {
+    "train_before": 23337,
+    "train_removed": 51,
+    "train_after": 23286,
+    "valid": 2998,
+    "test": 2716
+  },
+  "removed_score_summary": {
+    "min": 5.048356315,
+    "median": 10.71099952,
+    "max": 66.54263586
+  },
+  "output_files": {
+    "train": "prepared/dms_v2/position_holdout_noextreme/dms_v2_position_noextreme_train.tsv",
+    "valid": "prepared/dms_v2/position_holdout_noextreme/dms_v2_position_noextreme_valid.tsv",
+    "test": "prepared/dms_v2/position_holdout_noextreme/dms_v2_position_noextreme_test.tsv",
+    "removed_train_outliers": "prepared/dms_v2/position_holdout_noextreme/dms_v2_position_noextreme_removed_train_outliers.tsv"
+  }
+}

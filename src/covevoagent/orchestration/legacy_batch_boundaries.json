@@ -1,0 +1,50 @@
+{
+ "_what_this_is": "G37 item 3 measurement. The four real batches under output/surveillance_loop/agent_batches/ were produced BEFORE the information boundary was declared (2026-09-16), so their risk_rank.json carries an undeclared boundary: `g11_latest_freq` there is the last value of the whole weekly series (which ends 2025-07-07), not the frequency observable on the batch's own date.",
+ "_not_a_rewrite": "Those artifacts are NOT modified by this record and NOT re-run. They stay exactly as published; this file records what the boundary would have been and how much the exposed number moves, so that any future quotation can state the correction instead of inheriting a silent leak.",
+ "_fix": "New runs truncate by default (rank --as-of, default = batch max collection_date); the declaration is written into risk_rank.json .batch.frequency_cutoff and into surveillance_report.md. --allow-future reproduces the old behaviour explicitly.",
+ "_affected_by_batch": {
+  "w2021H2a": {
+   "cutoff": "2021-07-08",
+   "n_batch_mutations": 31,
+   "freq_changed": 30,
+   "changed_by_more_than_10x": 17,
+   "max_understatement_factor": 16574.7,
+   "example_mutation": "L452R",
+   "series_end": "2025-07-07"
+  },
+  "w2022H1a": {
+   "cutoff": "2022-01-07",
+   "n_batch_mutations": 33,
+   "freq_changed": 31,
+   "changed_by_more_than_10x": 11,
+   "max_understatement_factor": 2836.3,
+   "example_mutation": "S371L",
+   "series_end": "2025-07-07"
+  },
+  "w2022H2a": {
+   "cutoff": "2022-07-08",
+   "n_batch_mutations": 37,
+   "freq_changed": 36,
+   "changed_by_more_than_10x": 9,
+   "max_understatement_factor": 2070.4,
+   "example_mutation": "F486V",
+   "series_end": "2025-07-07"
+  },
+  "w2023H1a": {
+   "cutoff": "2023-01-05",
+   "n_batch_mutations": 57,
+   "freq_changed": 57,
+   "changed_by_more_than_10x": 17,
+   "max_understatement_factor": 1814.7,
+   "example_mutation": "L452R",
+   "series_end": "2025-07-07"
+  }
+ },
+ "_footprint": {
+  "batches_affected": 4,
+  "batch_mutations_with_a_changed_exposed_frequency": 154,
+  "of_which_understated_by_more_than_10x": 54,
+  "reading": "the leak understated prevalence almost everywhere (the mutations were far more common at the batch's date than in 2025), by up to 16,575x; the risk ranking itself is unaffected because risk_z uses frozen z-references and no frequency input, and flag_novel/tracked_in_g11 are unchanged on these batches (every batch mutation also has an observation before the cutoff).",
+  "downstream": "Agent/output/blind_review/review_pack.md quotes a g11_latest_freq (K444R 0.0216) from a pre-fix batch briefing; the value comes from that briefing's artifact and is not corrected here."
+ }
+}

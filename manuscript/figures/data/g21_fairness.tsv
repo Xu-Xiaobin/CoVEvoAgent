@@ -1,0 +1,7 @@
+task	metric	e2vd	v3_ours	note
+ACE2_binding	spearman	0.199	0.69	E2VD per-target 0.226/0.150/0.222
+RBD_expression	spearman	0.281	0.738	E2VD per-target 0.381/0.353/0.194
+LY_CoV1404_escape	spearman	-0.029	0.454	pooled; within-target 0.230/0.084/0.011
+ACE2_binding	AUC	0.614	0.743	
+RBD_expression	AUC	0.586	0.811	
+LY_CoV1404_escape	AUC	0.511	0.971	*rides on label-derived site priors

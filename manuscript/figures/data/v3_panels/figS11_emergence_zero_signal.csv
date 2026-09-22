@@ -1,0 +1,17 @@
+# Fig S11 (new in v5; the home of the demoted original 2a+2b) - the zero signal of emergence forecasting: per origin + quartile expansion.
+# SOURCE origins: data/v4_panels/fig2a_emergence_origins.csv (an in-package copy; its header lists the paths of the four r9a emergence_replay.json files;
+#         this function asserts model_spearman / growth8wk_baseline cell by cell for the 4 origins and fails the build on any mismatch)
+# SOURCE quartiles: esm_ft/esm_rbd_dapt/output/fitness_forecast/fitness_forecast_report.json
+# KEY   quartiles.Q1_low.{n,n_expanded,expansion_rate} / quartiles.Q4_high.* / quartiles.chi2_q1_vs_q4.{chi2,p}
+# COL   extra = n_expanded (quartile rows) or NA; the chi2 row puts chi2 / p in the ci_low / ci_high columns
+# NOTE  Q2/Q3 were never computed (the artifact stores only the two ends), so the quartile panel draws Q1 and Q4 only; the quartile cut points differ across the four origins,
+#       and spec v5 §6 requires each to be recomputed -> that is a new experiment, not done this round, so only the 2022-12 origin is drawn (full cohort 552, n=138 per group).
+# NOTE  this panel is the home of a negative result (the model loses badly to the 8-week growth-rate baseline) after it was withdrawn from the main figures (the companion rule of criterion R0).
+kind,label,n,model_or_rate,ci_low_or_p,ci_high,growth8wk,dapt_pllr,partial_or_n_expanded
+origin,2021-06-30,284,0.0568,-0.0557,0.1848,0.5509,-0.2206,0.0341
+origin,2021-12-31,333,0.0049,-0.1059,0.119,0.4895,-0.1207,-0.0239
+origin,2022-06-30,364,0.0252,-0.0846,0.1357,0.5329,-0.1221,-0.0015
+origin,2022-12-31,366,0.1516,0.0413,0.254,0.4062,-0.1738,0.0954
+quartile,Q1_low,138,0.0507,NA,NA,NA,NA,7
+quartile,Q4_high,138,0.0942,NA,NA,NA,NA,13
+chi2_q1_vs_q4,chi2,NA,1.3477,0.2457,NA,NA,NA,NA

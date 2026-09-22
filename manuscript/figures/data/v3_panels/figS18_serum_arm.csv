@@ -1,0 +1,8 @@
+# Fig S18 - the **polyclonal serum arm** moved out of 4e (2026-09-19). The monoclonal-vs-serum dichotomy of H3N2 did not reproduce across R1-R5: H5N1 sera +0.093 (11/13 positive), RSV F human sera +0.106 (5/5 positive).
+# SOURCE: data/v4_panels/fig4d_sign_boundary.csv (Perth09 20 rows); g46_r1_h5n1/per_selection.json (serum| 13 rows); g46_r4_rsv/analysis.json (serum| 5 rows).
+# NOTE  the same protocol as 4e (raw-ESM2 site PLLR); the purpose of this table is "sera do not follow the monoclonal rule", not supporting evidence.
+# NOTE  Jeffreys 95% recomputed: Perth09 0/20 → positive side 0.000-0.117 (negative side 0.883-1.000); H5N1 11/13 → 0.591-0.967; RSV F 5/5 → 0.621-1.000.
+dataset,label,n,n_positive,mean_spearman,range_low,range_high,jeffreys_lo,jeffreys_hi,note
+H3N2_Perth09,H3N2 HA Perth09 (serum-like selections),20,0,-0.1099,-0.2112,-0.0497,0.0000,0.1166,0/20 negative (Jeffreys 0.883-1.000 for the negative side)
+H5N1_sera,H5N1 HA (13 sera: cattle + mRNA-vaccine mouse),13,11,0.0925,-0.0302,0.2448,0.5910,0.9666,
+RSV_F_human_sera,RSV F (5 human sera),5,5,0.1058,0.0677,0.1674,0.6206,1.0000,

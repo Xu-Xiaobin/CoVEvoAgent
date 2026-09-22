@@ -1,0 +1,60 @@
+{
+ "design": {
+  "deltas_weeks": [
+   4,
+   13,
+   26,
+   52,
+   null
+  ],
+  "origins": 51,
+  "note": "outcome restricted to sequences visible by origin + Delta; 'mature' reproduces the published Part A configuration"
+ },
+ "results": {
+  "delta_4w": {
+   "mae_carry": 0.0325,
+   "rho_carry": 0.5819,
+   "rho_growth": 0.8123,
+   "jac_carry": 0.5134,
+   "top1_carry": 0.549,
+   "n_fut_seqs": 43125.3725,
+   "n_origins": 51
+  },
+  "delta_13w": {
+   "mae_carry": 0.0335,
+   "rho_carry": 0.5927,
+   "rho_growth": 0.7749,
+   "jac_carry": 0.515,
+   "top1_carry": 0.4706,
+   "n_fut_seqs": 253081.5294,
+   "n_origins": 51
+  },
+  "delta_26w": {
+   "mae_carry": 0.0333,
+   "rho_carry": 0.5919,
+   "rho_growth": 0.7655,
+   "jac_carry": 0.515,
+   "top1_carry": 0.451,
+   "n_fut_seqs": 276696.0,
+   "n_origins": 51
+  },
+  "delta_52w": {
+   "mae_carry": 0.0333,
+   "rho_carry": 0.5874,
+   "rho_growth": 0.7619,
+   "jac_carry": 0.5103,
+   "top1_carry": 0.451,
+   "n_fut_seqs": 287941.4706,
+   "n_origins": 51
+  },
+  "mature": {
+   "mae_carry": 0.0333,
+   "rho_carry": 0.5851,
+   "rho_growth": 0.7625,
+   "jac_carry": 0.5138,
+   "top1_carry": 0.451,
+   "n_fut_seqs": 301393.3529,
+   "n_origins": 51
+  }
+ }
+}

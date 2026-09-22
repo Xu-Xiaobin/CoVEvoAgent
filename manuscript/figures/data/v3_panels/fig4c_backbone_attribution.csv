@@ -1,0 +1,13 @@
+# Fig 4c (new panel in v5) - attribution of the gap: not the backbone, but the architecture/features and the protocol.
+# SOURCE: benchmark/results/g21_alignment/e2vd_home/<escape|expr|bind>/<customize|esm2>/dual/summary.json
+# KEY   {val_auc:{mean,std}, test_corr:{mean,std}, test_spearman:{mean,std}}
+# NOTE  customize = E2VD's in-house PLM embedding; esm2 = our ESM2-650M embedding; every other setting follows their official fold protocol.
+# NOTE  the official reference (escape) 0.8711 / 0.6970 has been reproduced => the tie is not the product of a failed reproduction.
+# NOTE  the control on our split side (their architecture 0.199/0.281/-0.029) is in fig4a_baseline_regression.csv.
+task,backbone_arm,val_auc_mean,val_auc_std,test_corr_mean,test_spearman_mean,note
+escape,customize,0.8606,0.0064,0.6727,0.6937,E2VD home data & folds
+escape,esm2,0.858,0.0076,0.6696,0.6909,E2VD home data & folds
+expr,customize,0.9828,0.021,0.8576,0.8105,E2VD home data & folds
+expr,esm2,0.9797,0.0201,0.8235,0.7856,E2VD home data & folds
+bind,customize,NA,NA,NA,NA,artifact absent (bind/customize: demo rows carry no sequences)
+bind,esm2,0.9794,0.0409,0.8302,0.7291,E2VD home data & folds

@@ -1,0 +1,40 @@
+# Fig 5a (v5 numbering; formerly 5a-i background bands + 5a-ii) - **deployment scoreboard** (rebuilt 2026-09-19, deduplication option A): 7 lineage-dominance grey bands + crossing dates and criterion + alarm burden/sensitivity + zero lead time. **This panel no longer draws weekly frequency curves** (the original 6 were a subset of the eight in 2e, same source, same axis, same vertical line; see PROTOCOL §9.4b).
+# SOURCE: esm_ft/esm_rbd_dapt/output/reviewer_response/r6_prevalence_baseline.json
+# KEY   alarm_burden['<thr>'].{n_cohort_crossed_in_2023,n_alerts_before_jn1_dominance,n_after_dapt_plausibility_filter,filter_reduction,false_alert_rate_prev_only}
+# KEY   sensitivity['<thr>'].jn1_hit_rate ; jn1['0.001']['<mut>'].{first_cross,lead_weeks} ; system_r7.aggregate
+# SOURCE dominance & K356T/Q493E: esm_ft/esm_rbd_dapt/output/r7_demo/r7_deployment_report.json (variant_reports[].{dominance_first_week,dominance_weeks,peak_freq,peak_week}, jn1_alerting[])
+# NOTE  lead time = 0 (the prevalence-only baseline alerts on the same day, 2023-10-09); only three of the four JN.1 mutations first rise on that day.
+# NOTE  threshold sensitivity must be shown together with the hit rate: 0.05%/0.1% hit all four; 0.5%/1% miss all of them before dominance.
+# OPEN  the two dates for N450D disagree (r6 vs r7); see the discrepancy row.
+kind,key,value_a,value_b,value_c,note
+alarm_burden,0.0005,58,46,14,filter_reduction=0.6957 prev_only_false_alert_rate=1.00
+alarm_burden,0.001,48,40,12,filter_reduction=0.7000 prev_only_false_alert_rate=1.00
+alarm_burden,0.005,44,30,10,filter_reduction=0.6667 prev_only_false_alert_rate=1.00
+alarm_burden,0.01,42,28,10,filter_reduction=0.6429 prev_only_false_alert_rate=1.00
+threshold_sensitivity,0.0005,1.0,,,share of the 4 JN.1-defining mutations hit before dominance
+threshold_sensitivity,0.001,1.0,,,share of the 4 JN.1-defining mutations hit before dominance
+threshold_sensitivity,0.005,0.0,,,share of the 4 JN.1-defining mutations hit before dominance
+threshold_sensitivity,0.01,0.0,,,share of the 4 JN.1-defining mutations hit before dominance
+dominance_definition,JN.1,2023-11-12,,,first week with >=10% weekly frequency (2023-11-12)
+summary_box,system_r7,37,27,0,of 38 lineage-defining RBD mutations; unmeasured=L455S; plausible_share=0.73
+mutation_first_cross,I332V,2023-10-09,4.9,,r6 prevalence baseline (corrected labels)
+mutation_first_cross,L452W,2023-10-09,4.9,,r6 prevalence baseline (corrected labels)
+mutation_first_cross,V445H,2023-10-09,4.9,,r6 prevalence baseline (corrected labels)
+mutation_first_cross,N450D,2020-08-17,168.9,,r6 prevalence baseline (corrected labels)
+mutation_first_cross,K356T,2023-01-02,44,,r7 deployment report (not in the r6 JN.1 set)
+mutation_first_cross,Q493E,2024-01-01,-8,,r7 deployment report (not in the r6 JN.1 set)
+discrepancy,N450D,r6: 2020-08-17,r7: 2023-10-09,,"the two files disagree; **recomputed on the in-package weekly frequency table with the single criterion below, r6 is right** (N450D first >=0.1% = 2020-08-17, count=2); r7's 2023-10-09 is a reading inside the batch window, not the first crossing. The figure uses r6 and states the criterion."
+mutation_first_cross_rule,I332V,2023-10-09,count=478,f=0.00111,rule: first week at >= 0.1% weekly frequency (esm_ft/esm_rbd_dapt/output/fitness_forecast/mutation_weekly_frequency.tsv)
+mutation_first_cross_rule,L452W,2023-10-09,count=472,f=0.00110,rule: first week at >= 0.1% weekly frequency (esm_ft/esm_rbd_dapt/output/fitness_forecast/mutation_weekly_frequency.tsv)
+mutation_first_cross_rule,V445H,2023-10-09,count=465,f=0.00108,rule: first week at >= 0.1% weekly frequency (esm_ft/esm_rbd_dapt/output/fitness_forecast/mutation_weekly_frequency.tsv)
+mutation_first_cross_rule,N450D,2020-08-17,count=2,f=0.00253,rule: first week at >= 0.1% weekly frequency (esm_ft/esm_rbd_dapt/output/fitness_forecast/mutation_weekly_frequency.tsv)
+mutation_first_cross_rule,K356T,2020-08-10,count=1,f=0.00117,rule: first week at >= 0.1% weekly frequency (esm_ft/esm_rbd_dapt/output/fitness_forecast/mutation_weekly_frequency.tsv)
+mutation_first_cross_rule,Q493E,2024-01-01,count=3026,f=0.00487,rule: first week at >= 0.1% weekly frequency (esm_ft/esm_rbd_dapt/output/fitness_forecast/mutation_weekly_frequency.tsv)
+mutation_first_cross_rule,K356T_volume,2022-10-10,count=146,f=0.00119,"first week at >= 0.1%% **with >= 100 sequences** (sustained, not sporadic)"
+lineage_dominance_start,XBB.1.5,2023-01-08,47 weeks,peak 0.592 @2023-03-26,r7 deployment report: first week with >=10%% weekly frequency
+lineage_dominance_start,JN.1,2023-11-12,91 weeks,peak 0.925 @2024-02-25,r7 deployment report: first week with >=10%% weekly frequency
+lineage_dominance_start,KP.3,2024-05-05,51 weeks,peak 0.589 @2024-10-06,r7 deployment report: first week with >=10%% weekly frequency
+lineage_dominance_start,XEC,2024-09-29,32 weeks,peak 0.410 @2025-01-12,r7 deployment report: first week with >=10%% weekly frequency
+lineage_dominance_start,LP.8.1,2025-01-19,27 weeks,peak 0.361 @2025-04-13,r7 deployment report: first week with >=10%% weekly frequency
+lineage_dominance_start,NB.1.8.1,2025-04-20,54 weeks,peak 0.346 @2026-04-19,r7 deployment report: first week with >=10%% weekly frequency
+lineage_dominance_start,XFG,2025-05-25,49 weeks,peak 0.749 @2025-10-19,r7 deployment report: first week with >=10%% weekly frequency

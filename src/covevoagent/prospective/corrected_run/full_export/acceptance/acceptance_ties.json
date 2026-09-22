@@ -1,0 +1,186 @@
+{
+ "full": {
+  "batch": "full",
+  "n_window_sequences": 131381,
+  "n_hits": 53,
+  "n_blocks": 528,
+  "effective_n": 458.89156626506025,
+  "rho": {
+   "pred_fitness_plus_escape": 0.16958166938422078,
+   "pred_fitness": 0.11744950110608106,
+   "dapt_pllr": 0.2866931652628791,
+   "last_train_freq": 0.10784225515421808,
+   "train_max_freq": 0.25945318046985233
+  },
+  "rho_ci": {
+   "pred_fitness_plus_escape": [
+    0.08322124591453547,
+    0.25073216318390507
+   ],
+   "pred_fitness": [
+    0.028363555812575315,
+    0.19733670270332962
+   ],
+   "dapt_pllr": [
+    0.2040263138220645,
+    0.36779787948460024
+   ],
+   "last_train_freq": [
+    0.002476481836025305,
+    0.20473678966845388
+   ],
+   "train_max_freq": [
+    0.17292851084608002,
+    0.3384478742311749
+   ]
+  },
+  "auc_hit": {
+   "pred_fitness_plus_escape": 0.6332665330661322,
+   "pred_fitness": 0.5978371838015654,
+   "dapt_pllr": 0.651813060082429,
+   "last_train_freq": 0.7952886905887246,
+   "train_max_freq": 0.6931220932430899
+  },
+  "delta_dapt_minus_prevalence": {
+   "point": 0.178850910108661,
+   "ci": [
+    0.0481926959354194,
+    0.3114478571942919
+   ]
+  },
+  "delta_v3_minus_prevalence": {
+   "point": 0.061739414230002704,
+   "ci": [
+    -0.058705374647316566,
+    0.1800386327021144
+   ]
+  },
+  "tie_structure": {
+   "pred_fitness_plus_escape": {
+    "distinct": 552,
+    "modal_count": 1,
+    "zeros": 0
+   },
+   "pred_fitness": {
+    "distinct": 552,
+    "modal_count": 1,
+    "zeros": 0
+   },
+   "dapt_pllr": {
+    "distinct": 129,
+    "modal_count": 15,
+    "zeros": 0
+   },
+   "last_train_freq": {
+    "distinct": 187,
+    "modal_count": 71,
+    "zeros": 0
+   },
+   "train_max_freq": {
+    "distinct": 279,
+    "modal_count": 20,
+    "zeros": 0
+   }
+  },
+  "n_untied_subset": 59,
+  "rho_on_untied_subset": {
+   "pred_fitness_plus_escape": 0.1318329289088938,
+   "pred_fitness": 0.11291151009513684,
+   "dapt_pllr": 0.4261761520056727,
+   "last_train_freq": 0.7498640542930217,
+   "train_max_freq": 0.629754178344825
+  }
+ },
+ "thin": {
+  "batch": "thin",
+  "n_window_sequences": 2647,
+  "n_hits": 52,
+  "n_blocks": 536,
+  "effective_n": 470.22222222222223,
+  "rho": {
+   "pred_fitness_plus_escape": 0.13491651909657443,
+   "pred_fitness": 0.09154360905086763,
+   "dapt_pllr": 0.20359163562948207,
+   "last_train_freq": 0.2049606712365585,
+   "train_max_freq": 0.20794838177585803
+  },
+  "rho_ci": {
+   "pred_fitness_plus_escape": [
+    0.04528691814238918,
+    0.2219039189935306
+   ],
+   "pred_fitness": [
+    0.0015452342328037738,
+    0.1767704076850777
+   ],
+   "dapt_pllr": [
+    0.1201808234809179,
+    0.283589269431483
+   ],
+   "last_train_freq": [
+    0.08996909411248581,
+    0.3131966014355684
+   ],
+   "train_max_freq": [
+    0.11712934100240377,
+    0.2869921437714616
+   ]
+  },
+  "auc_hit": {
+   "pred_fitness_plus_escape": 0.6281153846153846,
+   "pred_fitness": 0.5915769230769231,
+   "dapt_pllr": 0.6579807692307692,
+   "last_train_freq": 0.7986153846153846,
+   "train_max_freq": 0.7052307692307692
+  },
+  "delta_dapt_minus_prevalence": {
+   "point": -0.0013690356070764353,
+   "ci": [
+    -0.138714424840338,
+    0.13810294349797647
+   ]
+  },
+  "delta_v3_minus_prevalence": {
+   "point": -0.07004415213998408,
+   "ci": [
+    -0.18540357468270874,
+    0.05104879062239892
+   ]
+  },
+  "tie_structure": {
+   "pred_fitness_plus_escape": {
+    "distinct": 552,
+    "modal_count": 1,
+    "zeros": 0
+   },
+   "pred_fitness": {
+    "distinct": 552,
+    "modal_count": 1,
+    "zeros": 0
+   },
+   "dapt_pllr": {
+    "distinct": 129,
+    "modal_count": 15,
+    "zeros": 0
+   },
+   "last_train_freq": {
+    "distinct": 187,
+    "modal_count": 71,
+    "zeros": 0
+   },
+   "train_max_freq": {
+    "distinct": 279,
+    "modal_count": 20,
+    "zeros": 0
+   }
+  },
+  "n_untied_subset": 59,
+  "rho_on_untied_subset": {
+   "pred_fitness_plus_escape": 0.06540976557268541,
+   "pred_fitness": 0.08914667474743271,
+   "dapt_pllr": 0.37101789230505977,
+   "last_train_freq": 0.702543527160123,
+   "train_max_freq": 0.5590559493745965
+  }
+ }
+}

@@ -1,0 +1,20 @@
+[
+ {
+  "source": "agent/prospective_leg/g16/batch_manifest.tsv",
+  "tokens": "agent/prospective_leg/corrected_run/tokens_corrected_firstpass.tsv",
+  "out": "agent/prospective_leg/corrected_run/g16/batch_manifest.tsv",
+  "rows": 7582,
+  "manifest_rows": 8949,
+  "rows_dropped_not_in_alignment": 1367,
+  "rows_with_no_substitution": 3
+ },
+ {
+  "source": "agent/prospective_leg/full_export/g16/batch_manifest.tsv",
+  "tokens": "agent/prospective_leg/corrected_run/tokens_corrected_full.tsv",
+  "out": "agent/prospective_leg/corrected_run/full_export/g16/batch_manifest.tsv",
+  "rows": 131381,
+  "manifest_rows": 131381,
+  "rows_dropped_not_in_alignment": 0,
+  "rows_with_no_substitution": 24
+ }
+]

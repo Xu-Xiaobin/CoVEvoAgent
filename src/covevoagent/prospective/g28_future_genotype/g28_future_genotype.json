@@ -1,0 +1,489 @@
+{
+ "analysis": "G28 - fitness extrapolation to future genotypes (CoVFit endpoint)",
+ "run_utc": "2026-09-14T11:58:23Z",
+ "window": {
+  "start": "2025-07-10",
+  "end": "2026-09-01",
+  "n_sequences": 3145,
+  "half1": {
+   "start": "2025-07-10",
+   "end": "2025-12-31",
+   "n_sequences": 2263
+  },
+  "half2": {
+   "start": "2026-01-01",
+   "end": "2026-09-01",
+   "n_sequences": 882
+  },
+  "pre_window": {
+   "start": "2024-09-01",
+   "end": "2025-07-09",
+   "n_sequences": 5804
+  }
+ },
+ "score_source": "/mnt/aoss/AgEvoAgent/agent/prospective_leg/g16/scores.tsv",
+ "claim_boundary": "retrospective scoring audit; candidates are selected by having been observed in the same window that supplies the outcome, so this is 'can the frozen model evaluate a genotype that appeared later', not 'did it predict the appearance'. Rung 4 is G27.",
+ "design": {
+  "block_phi": 0.9,
+  "n_bootstrap": 2000,
+  "n_permutation": 10000,
+  "seed": 20260914,
+  "primary_metric": "block-level Spearman(block-mean score, block-mean outcome frequency)",
+  "high_frequency_threshold": 0.1
+ },
+ "sets": {
+  "window_all": {
+   "n_mutations": 192,
+   "n_blocks": 112,
+   "block_sizes_top5": [
+    52,
+    9,
+    7,
+    6,
+    5
+   ],
+   "outcome": {
+    "freq_min": 0.000318,
+    "freq_median": 0.029889,
+    "freq_max": 0.998092,
+    "n_ge_0.10": 83,
+    "n_lt_0.01": 82
+   },
+   "models": {
+    "dapt_pllr": {
+     "block_spearman_vs_freq": 0.212914,
+     "block_spearman_vs_freq_ci95": [
+      0.033283,
+      0.380095
+     ],
+     "block_permutation_p": 0.026997,
+     "block_spearman_vs_growth": 0.041121,
+     "per_mutation_spearman_vs_freq_FLAGGED": -0.080003,
+     "top10_high_freq_fraction": 0.4,
+     "F2_block_spearman_vs_half2": 0.194555,
+     "F2_increment_over_half1": {
+      "delta": -0.561455,
+      "bootstrap_mean": -0.557833,
+      "ci95": [
+       -0.758926,
+       -0.356184
+      ],
+      "significant_positive": false
+     }
+    },
+    "raw_pllr": {
+     "block_spearman_vs_freq": -0.102926,
+     "block_spearman_vs_freq_ci95": [
+      -0.293139,
+      0.091853
+     ],
+     "block_permutation_p": 0.281672,
+     "block_spearman_vs_growth": 0.045097,
+     "per_mutation_spearman_vs_freq_FLAGGED": -0.026848,
+     "top10_high_freq_fraction": 0.5,
+     "F2_block_spearman_vs_half2": -0.110432,
+     "F2_increment_over_half1": {
+      "delta": -0.866441,
+      "bootstrap_mean": -0.862011,
+      "ci95": [
+       -1.073423,
+       -0.62632
+      ],
+      "significant_positive": false
+     }
+    },
+    "v3_composite": {
+     "block_spearman_vs_freq": 0.097068,
+     "block_spearman_vs_freq_ci95": [
+      -0.08862,
+      0.29728
+     ],
+     "block_permutation_p": 0.314769,
+     "block_spearman_vs_growth": -0.067884,
+     "per_mutation_spearman_vs_freq_FLAGGED": 0.038437,
+     "top10_high_freq_fraction": 0.7,
+     "F2_block_spearman_vs_half2": 0.103023,
+     "F2_increment_over_half1": {
+      "delta": -0.652986,
+      "bootstrap_mean": -0.650306,
+      "ci95": [
+       -0.87759,
+       -0.42032
+      ],
+      "significant_positive": false
+     },
+     "note": "z(ACE2)+z(expression)+z(escape) with stratum-A z-references"
+    }
+   },
+   "baselines": {},
+   "block_level_outcome": {
+    "carry_prewindow_rho_vs_freq": 0.843076,
+    "carry_prewindow_permutation_p": 0.0001,
+    "carry_within_window_rho_vs_freq_PARTLY_CIRCULAR": 0.909769,
+    "carry_within_window_rho_vs_growth": -0.280967,
+    "n_mutations_absent_prewindow": 46,
+    "note": "carry_prewindow is non-overlapping and legitimate; carry_within_window uses the first half of the outcome window itself, so it shares data with the whole-window outcome and is reported only for the strictly-ordered half1 -> half2 endpoint below",
+    "F2_strictly_ordered_half1_to_half2": {
+     "baseline_half1_rho_vs_half2": 0.756009,
+     "baseline_half1_permutation_p": 0.0001
+    }
+   },
+   "largest_blocks": [
+    {
+     "size": 52,
+     "mean_freq": 0.906561,
+     "mean_dapt_pllr": -13.5565,
+     "examples": [
+      "A520P",
+      "A522T",
+      "C488Y",
+      "C525G",
+      "C538V",
+      "E484G"
+     ]
+    },
+    {
+     "size": 9,
+     "mean_freq": 0.029924,
+     "mean_dapt_pllr": -11.0451,
+     "examples": [
+      "A348P",
+      "G339Y",
+      "G446D",
+      "G496S",
+      "I326V",
+      "K529N"
+     ]
+    },
+    {
+     "size": 7,
+     "mean_freq": 0.000636,
+     "mean_dapt_pllr": -13.2009,
+     "examples": [
+      "A344D",
+      "G496I",
+      "I358N",
+      "Q474R",
+      "Q498T",
+      "R357K"
+     ]
+    },
+    {
+     "size": 6,
+     "mean_freq": 0.96725,
+     "mean_dapt_pllr": -10.3281,
+     "examples": [
+      "F456L",
+      "G339H",
+      "I332V",
+      "L455S",
+      "N440K",
+      "N450D"
+     ]
+    }
+   ]
+  },
+  "novel_no_2022_prior": {
+   "n_mutations": 89,
+   "n_blocks": 37,
+   "block_sizes_top5": [
+    45,
+    5,
+    4,
+    2,
+    1
+   ],
+   "outcome": {
+    "freq_min": 0.000318,
+    "freq_median": 0.899205,
+    "freq_max": 0.908426,
+    "n_ge_0.10": 49,
+    "n_lt_0.01": 37
+   },
+   "models": {
+    "dapt_pllr": {
+     "block_spearman_vs_freq": -0.105463,
+     "block_spearman_vs_freq_ci95": [
+      -0.424596,
+      0.220091
+     ],
+     "block_permutation_p": 0.531847,
+     "block_spearman_vs_growth": 0.357379,
+     "per_mutation_spearman_vs_freq_FLAGGED": -0.110278,
+     "top10_high_freq_fraction": 0.4,
+     "F2_block_spearman_vs_half2": -0.057957,
+     "F2_increment_over_half1": {
+      "delta": -0.592988,
+      "bootstrap_mean": -0.579858,
+      "ci95": [
+       -1.073461,
+       0.015242
+      ],
+      "significant_positive": false
+     }
+    },
+    "raw_pllr": {
+     "block_spearman_vs_freq": -0.077802,
+     "block_spearman_vs_freq_ci95": [
+      -0.404241,
+      0.271009
+     ],
+     "block_permutation_p": 0.649735,
+     "block_spearman_vs_growth": 0.103586,
+     "per_mutation_spearman_vs_freq_FLAGGED": 0.021993,
+     "top10_high_freq_fraction": 0.4,
+     "F2_block_spearman_vs_half2": -0.011504,
+     "F2_increment_over_half1": {
+      "delta": -0.546536,
+      "bootstrap_mean": -0.538838,
+      "ci95": [
+       -1.01113,
+       -0.037023
+      ],
+      "significant_positive": false
+     }
+    },
+    "v3_composite": {
+     "block_spearman_vs_freq": 0.196138,
+     "block_spearman_vs_freq_ci95": [
+      -0.15079,
+      0.514085
+     ],
+     "block_permutation_p": 0.242876,
+     "block_spearman_vs_growth": -0.087155,
+     "per_mutation_spearman_vs_freq_FLAGGED": 0.080053,
+     "top10_high_freq_fraction": 0.7,
+     "F2_block_spearman_vs_half2": 0.107379,
+     "F2_increment_over_half1": {
+      "delta": -0.427653,
+      "bootstrap_mean": -0.423595,
+      "ci95": [
+       -0.856213,
+       0.043635
+      ],
+      "significant_positive": false
+     },
+     "note": "z(ACE2)+z(expression)+z(escape) with stratum-A z-references"
+    }
+   },
+   "baselines": {},
+   "block_level_outcome": {
+    "carry_prewindow_rho_vs_freq": 0.630942,
+    "carry_prewindow_permutation_p": 0.0001,
+    "carry_within_window_rho_vs_freq_PARTLY_CIRCULAR": 0.737472,
+    "carry_within_window_rho_vs_growth": -0.269173,
+    "n_mutations_absent_prewindow": 21,
+    "note": "carry_prewindow is non-overlapping and legitimate; carry_within_window uses the first half of the outcome window itself, so it shares data with the whole-window outcome and is reported only for the strictly-ordered half1 -> half2 endpoint below",
+    "F2_strictly_ordered_half1_to_half2": {
+     "baseline_half1_rho_vs_half2": 0.535032,
+     "baseline_half1_permutation_p": 0.0009
+    }
+   },
+   "largest_blocks": [
+    {
+     "size": 45,
+     "mean_freq": 0.906653,
+     "mean_dapt_pllr": -13.9278,
+     "examples": [
+      "C488Y",
+      "C525G",
+      "C538V",
+      "E516L",
+      "F497R",
+      "F515E"
+     ]
+    },
+    {
+     "size": 5,
+     "mean_freq": 0.000636,
+     "mean_dapt_pllr": -14.9625,
+     "examples": [
+      "A344D",
+      "G496I",
+      "I358N",
+      "Q498T",
+      "Y495E"
+     ]
+    },
+    {
+     "size": 4,
+     "mean_freq": 0.000318,
+     "mean_dapt_pllr": -13.9297,
+     "examples": [
+      "C432N",
+      "D405K",
+      "G431N",
+      "P330S"
+     ]
+    },
+    {
+     "size": 2,
+     "mean_freq": 0.000318,
+     "mean_dapt_pllr": -14.1562,
+     "examples": [
+      "D405Q",
+      "G404S"
+     ]
+    }
+   ]
+  },
+  "cohort_observed": {
+   "n_mutations": 103,
+   "n_blocks": 80,
+   "block_sizes_top5": [
+    8,
+    7,
+    6,
+    2,
+    2
+   ],
+   "outcome": {
+    "freq_min": 0.000318,
+    "freq_median": 0.026709,
+    "freq_max": 0.998092,
+    "n_ge_0.10": 34,
+    "n_lt_0.01": 45
+   },
+   "models": {
+    "dapt_pllr": {
+     "block_spearman_vs_freq": 0.227539,
+     "block_spearman_vs_freq_ci95": [
+      0.020933,
+      0.416699
+     ],
+     "block_permutation_p": 0.042396,
+     "block_spearman_vs_growth": -0.008231,
+     "per_mutation_spearman_vs_freq_FLAGGED": 0.110516,
+     "top10_high_freq_fraction": 0.4,
+     "F2_block_spearman_vs_half2": 0.188937,
+     "F2_increment_over_half1": {
+      "delta": -0.625983,
+      "bootstrap_mean": -0.622645,
+      "ci95": [
+       -0.833973,
+       -0.412662
+      ],
+      "significant_positive": false
+     }
+    },
+    "raw_pllr": {
+     "block_spearman_vs_freq": -0.09059,
+     "block_spearman_vs_freq_ci95": [
+      -0.319852,
+      0.13992
+     ],
+     "block_permutation_p": 0.427357,
+     "block_spearman_vs_growth": 0.030299,
+     "per_mutation_spearman_vs_freq_FLAGGED": -0.080279,
+     "top10_high_freq_fraction": 0.4,
+     "F2_block_spearman_vs_half2": -0.110564,
+     "F2_increment_over_half1": {
+      "delta": -0.925484,
+      "bootstrap_mean": -0.920365,
+      "ci95": [
+       -1.1747,
+       -0.654428
+      ],
+      "significant_positive": false
+     }
+    },
+    "v3_composite": {
+     "block_spearman_vs_freq": 0.048241,
+     "block_spearman_vs_freq_ci95": [
+      -0.178358,
+      0.274147
+     ],
+     "block_permutation_p": 0.667133,
+     "block_spearman_vs_growth": -0.054058,
+     "per_mutation_spearman_vs_freq_FLAGGED": 0.013851,
+     "top10_high_freq_fraction": 0.5,
+     "F2_block_spearman_vs_half2": 0.087797,
+     "F2_increment_over_half1": {
+      "delta": -0.727123,
+      "bootstrap_mean": -0.724194,
+      "ci95": [
+       -0.978376,
+       -0.468779
+      ],
+      "significant_positive": false
+     },
+     "note": "z(ACE2)+z(expression)+z(escape) with stratum-A z-references"
+    }
+   },
+   "baselines": {
+    "baseline_last_train_freq": {
+     "block_spearman_vs_freq": 0.734595,
+     "block_permutation_p": 0.0001,
+     "top10_high_freq_fraction": 0.7
+    },
+    "baseline_train_max_freq": {
+     "block_spearman_vs_freq": 0.391647,
+     "block_permutation_p": 0.0004,
+     "top10_high_freq_fraction": 0.3
+    }
+   },
+   "block_level_outcome": {
+    "carry_prewindow_rho_vs_freq": 0.887886,
+    "carry_prewindow_permutation_p": 0.0001,
+    "carry_within_window_rho_vs_freq_PARTLY_CIRCULAR": 0.945549,
+    "carry_within_window_rho_vs_growth": -0.288065,
+    "n_mutations_absent_prewindow": 25,
+    "note": "carry_prewindow is non-overlapping and legitimate; carry_within_window uses the first half of the outcome window itself, so it shares data with the whole-window outcome and is reported only for the strictly-ordered half1 -> half2 endpoint below",
+    "F2_strictly_ordered_half1_to_half2": {
+     "baseline_half1_rho_vs_half2": 0.81492,
+     "baseline_half1_permutation_p": 0.0001
+    }
+   },
+   "largest_blocks": [
+    {
+     "size": 8,
+     "mean_freq": 0.029809,
+     "mean_dapt_pllr": -10.918,
+     "examples": [
+      "A348P",
+      "G339Y",
+      "G446D",
+      "G496S",
+      "K529N",
+      "N440R"
+     ]
+    },
+    {
+     "size": 7,
+     "mean_freq": 0.905973,
+     "mean_dapt_pllr": -11.1696,
+     "examples": [
+      "A520P",
+      "A522T",
+      "E484G",
+      "F490P",
+      "P499T",
+      "S514F"
+     ]
+    },
+    {
+     "size": 6,
+     "mean_freq": 0.96725,
+     "mean_dapt_pllr": -10.3281,
+     "examples": [
+      "F456L",
+      "G339H",
+      "I332V",
+      "L455S",
+      "N440K",
+      "N450D"
+     ]
+    },
+    {
+     "size": 2,
+     "mean_freq": 0.000318,
+     "mean_dapt_pllr": -6.1562,
+     "examples": [
+      "L452K",
+      "N439K"
+     ]
+    }
+   ]
+  }
+ }
+}

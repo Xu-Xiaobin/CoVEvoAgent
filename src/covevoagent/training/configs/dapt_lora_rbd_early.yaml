@@ -1,0 +1,120 @@
+experiment:
+  name: esm2_650m_rbd_dapt_lora
+  seed: 42
+  output_dir: ${OUT}/dapt/rbd_early_stop
+  report_to: tensorboard
+
+model:
+  # model_name_or_path: facebook/esm2_t33_650M_UR50D
+  model_name_or_path: "${ESM2}"
+  task: mlm
+  bf16: true
+  gradient_checkpointing: true
+
+data:
+  train_file: ${CACHE}/data_processing/fasta/01_clean_spike_dapt_balanced.fasta
+  all_sequences_fasta: ${DATA}/spikeprot0723/spikeprot0723.fasta
+  smoke_skip_metadata_scan: true
+  validation_file: null
+  metadata_file: ${CACHE}/data_processing/tables/04_time_split_table.tsv
+  clean_sequence_metadata_file: ${CACHE}/data_processing/tables/02_clean_sequence_metadata.tsv
+
+  file_type: fasta
+  sequence_column: sequence
+  sequence_id_column: epi_isl_id
+  date_column: sample_collection_date
+  lineage_column: lineage
+  region_column: country
+  split_column: split
+  protein_region_column: protein_region
+
+  train_ids_file: ${CACHE}/data_processing/splits/train_ids.txt
+  valid_ids_file: ${CACHE}/data_processing/splits/valid_ids.txt
+  test_ids_file: ${CACHE}/data_processing/splits/test_ids.txt
+  use_train_ids_file_for_routing: false
+
+  region_target: RBD
+  already_rbd: false
+  enable_spike_to_rbd_extraction: true
+  rbd_start_1based: 319
+  rbd_end_1based: 541
+  use_alignment_for_rbd_extraction: false
+
+  prepared_train_tsv: ${DATA}/prepared/rbd_train.tsv
+  prepared_valid_tsv: ${DATA}/prepared/rbd_time_val.tsv
+  prepared_test_tsv: ${DATA}/prepared/rbd_test.tsv
+
+qc:
+  allowed_aa: "ACDEFGHIKLMNPQRSTVWYX"
+  max_x_fraction: 0.05
+  min_length: 180
+  max_length: 260
+  deduplicate: true
+  deduplicate_by: sequence
+  filter_length_outlier: true
+  drop_non_standard_aa_except_x: true
+
+tokenization:
+  max_length: auto
+  truncation: true
+  dynamic_padding: true
+  mlm_probability: 0.15
+
+lora:
+  enabled: true
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  bias: none
+  target_modules: ["query", "key", "value", "dense"]
+  fallback_target_modules: ["query", "value"]
+  train_lm_head: false
+  save_adapter_only: true
+  adapter_path: null
+
+training:
+  num_train_epochs: 3
+  max_steps: -1
+  learning_rate: 2.0e-4
+  weight_decay: 0.01
+  per_device_train_batch_size: 8
+  per_device_eval_batch_size: 8
+  gradient_accumulation_steps: 2
+  logging_steps: 20
+  eval_steps: 500
+  save_steps: 500
+  save_total_limit: 3
+  resume_from_checkpoint: null
+  dataloader_num_workers: 4
+
+validation:
+  enabled_splits: ["time_val"]
+  eval_by_protein_region: true
+  early_stopping_metric: time_val_loss
+  early_stopping_patience: 5
+  greater_is_better: false
+  time_holdout_start: "2023-01-01"
+  test_holdout_start: "2024-01-01"
+  lineage_holdout_list: null
+
+distributed:
+  use_accelerate: true
+  use_deepspeed: true
+  deepspeed_config: ${ROOT}/src/covevoagent/training/configs/deepspeed_zero2.json
+  zero_stage: 2
+
+dms:
+  enable_interface: true
+  dms_file: null
+  file_type: tsv
+  wt_sequence_column: wt_sequence
+  mutant_sequence_column: mutant_sequence
+  mutation_column: mutation
+  position_column: position
+  wt_aa_column: wt_aa
+  mut_aa_column: mut_aa
+  score_column: score
+  assay_name_column: assay_name
+  coordinate_system: spike_1based
+  single_mutation_only: true
+  metrics: ["spearman", "pearson", "top_k_enrichment", "ndcg"]

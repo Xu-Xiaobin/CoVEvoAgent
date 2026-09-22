@@ -1,0 +1,85 @@
+experiment:
+  name: dms_sft_smoke
+  seed: 42
+  output_dir: ${OUT}/sft_v2/smoke
+  report_to: tensorboard
+
+model:
+  model_name_or_path: "${ESM2}"
+  bf16: true
+  fp16: false
+  gradient_checkpointing: true
+  require_cuda: true
+
+data:
+  rbd_start_1based: 319
+
+dms:
+  train_file: ${ROOT}/src/covevoagent/training/configs/dms_template.tsv
+  valid_file: ${ROOT}/src/covevoagent/training/configs/dms_template.tsv
+  test_file: ${ROOT}/src/covevoagent/training/configs/dms_template.tsv
+  dms_file: null
+  split_column: split
+  variant_id_column: variant_id
+  wt_sequence_column: wt_sequence
+  mutant_sequence_column: mutant_sequence
+  mutation_column: mutation
+  position_column: position
+  wt_aa_column: wt_aa
+  mut_aa_column: mut_aa
+  score_column: score
+  assay_name_column: assay_name
+  phenotype_column: phenotype
+  antibody_name_column: antibody_name
+  antibody_class_column: antibody_class
+  antibody_epitope_column: antibody_epitope
+  serum_or_donor_id_column: serum_or_donor_id
+  source_study_column: source_study
+  coordinate_system: spike_1based
+  normalize_labels_by_assay: true
+  drop_unknown_eval_assays: true
+  max_length: auto
+  truncation: true
+  max_x_fraction: 0.05
+  min_length: 180
+  max_sequence_length: 260
+  allowed_aa: "ACDEFGHIKLMNPQRSTVWYX"
+  head_dropout: 0.1
+  loss_type: mse
+  pooling: cls
+  freeze_backbone: false
+
+lora:
+  enabled: true
+  init_adapter_path: ${MODELS}/checkpoints/dapt_rbd_2022
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  bias: none
+  target_modules: ["query", "key", "value", "dense"]
+  fallback_target_modules: ["query", "value"]
+
+training:
+  num_train_epochs: 3
+  max_steps: 20
+  learning_rate: 1.0e-4
+  weight_decay: 0.01
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 1
+  logging_steps: 5
+  eval_steps: 10
+  save_steps: 10
+  save_total_limit: 2
+  resume_from_checkpoint: null
+  dataloader_num_workers: 0
+
+validation:
+  early_stopping_metric: loss
+  early_stopping_patience: 3
+  greater_is_better: false
+
+distributed:
+  use_accelerate: false
+  use_deepspeed: false
+  deepspeed_config: null

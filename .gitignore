@@ -1,0 +1,92 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# ---- Local configuration and credentials ----
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.secret
+credentials.json
+secrets.yaml
+
+# ---- Run outputs ----
+# Outputs default to $COVEVOAGENT_OUTPUT (repo/output). Never commit a run.
+output/
+runs/
+logs/
+*.log
+tb_logs/
+
+# ---- Caches ----
+.cache/
+COVEVOAGENT_CACHE/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+htmlcov/
+.coverage
+
+# ---- Data ----
+# GISAID sequence data and GISAID-derived tables are never committed (see
+# docs/DATA.md). The one exception is data/prepared/: those are the DMS
+# train/valid/test splits, which are built from *published* deep-mutational-
+# scanning datasets and reference sequences, contain no GISAID accessions, and
+# are what the released configurations read by path. They are shipped so the
+# published metrics are reproducible without GISAID access.
+data/**
+!data/README.md
+!data/.gitkeep
+!data/prepared/
+!data/prepared/**
+# Public PDB structures and the Fv / epitope-distance tables derived from them are
+# redistributable and are needed to reproduce the v4 escape panels. They were being
+# caught by `data/**` -- found by diffing the tracked set against the tree on
+# 2026-09-22 (30 files were silently missing from the index).
+!data/antibody/
+!data/antibody/**
+
+# ---- Large model files ----
+# The three released checkpoints ARE committed (they are small: 11.7 MB,
+# 84.8 MB, 130.9 MB). The base ESM2 weights are NOT: the user downloads them
+# from Hugging Face. See docs/MODELS.md.
+models/esm2_t33_650M_UR50D/
+models/*.safetensors
+models/**/pytorch_model*.bin
+models/**/tf_model.h5
+models/**/optimizer.pt
+models/**/rng_state*.pth
+models/**/scheduler.pt
+models/**/trainer_state.json
+models/**/training_args.bin
+models/**/runs/
+
+# ---- Editors / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# ---- Temporary scratch ----
+scratch/
+tmp/
+*.tmp
+
+# GISAID Database Access Agreement: per-sequence payloads (accession identifiers,
+# extracted RBD amino-acid sequences and per-isolate tables) are NOT redistributed.
+# The directories below ship code, frozen prediction payloads and derived summary
+# JSONs only. See docs/DATA.md and docs/LICENSE_AND_ATTRIBUTION.md.
+src/covevoagent/prospective/**/batch_manifest*.tsv
+src/covevoagent/prospective/**/tokens_corrected_*.tsv
+src/covevoagent/prospective/**/armA2_candidates.tsv

@@ -1,0 +1,29 @@
+# Fig 1c (v5 numbering; 1e in the v4 spec) - v3 per-target within-target Spearman. **One source, one protocol**.
+# SOURCE (the single primary source) esm_ft/esm_rbd_dapt/output/dms_sft/dms_sft_v3_r1c_noprior/eval_v3_independent/eval_dms_sft_v3.json
+# KEY   results.test.metrics.by_assay_target['<assay>|<target>'].{spearman,n_samples}
+# CONVENTION  primary value = the **R1c no-prior retrain** (that artifact's feature_stats zeroes site_total_escape / site_max_escape /
+#       is_key_escape_site, i.e. the priors really are off). All three columns share one source and one protocol: binding 0.7347/0.6772/0.5846,
+#       expression 0.7208/0.7359/0.5560, escape 0.2235/0.1525/0.1198; macro averages 0.6655/0.6709/0.1653.
+# Reference column (provenance only, not drawn) esm_ft/esm_rbd_dapt/output/reviewer_response/r4_within_target_metrics.json
+#       this artifact is the evaluation table of dms_sft_v3_stageA2 (= the Stage A' rung of the Fig 4d ladder, priors ON); its three columns are
+#       binding 0.7267/0.6779/0.5996, expression 0.7104/0.7309/0.5680, escape 0.3098/0.1178/0.1185.
+#       its escape column is the spec's † 0.310/0.118/0.118 - **already drawn in Fig 4d** - so Fig 1c no longer draws the † bar and
+#       keeps one pointer sentence in the caption; binding/expression differ from the primary values by 0.001-0.016, which is a change of model, not of protocol.
+# Deprecated column (a third protocol, removed) benchmark/results/g20_threestage/g20_threestage_table.tsv
+#       the 'v3 SFT (regression)' row expression 0.6874/0.6969/0.5371 (the deployed regression head, priors ON),
+#       which is also a different run from r4; as of 2026-09-18 it is no column of Fig 1c.
+# NOTE  the rank-selected 0.230/0.084/0.011 belong only to the starting rung of the Fig 4d ladder and must not be used as values of this panel (T1/T2).
+# CLOSED Open item 1 (approved by the user 2026-09-18): three mixed protocols -> collapsed onto the single no-prior source; the † bar leaves this panel.
+assay,target,n,spearman_primary_no_prior,spearman_with_prior_reference_only,difference,note
+ACE2_binding,Omicron_BA1,323,0.7347,0.7267,0.008,primary = R1c no-prior retrain (spec v5 sec.1c); the with-prior column is a DIFFERENT model and is not drawn (Fig 4d owns those numbers)
+ACE2_binding,Omicron_BA2,323,0.6772,0.6779,-0.0007,primary = R1c no-prior retrain (spec v5 sec.1c); the with-prior column is a DIFFERENT model and is not drawn (Fig 4d owns those numbers)
+ACE2_binding,Wuhan_Hu_1,323,0.5846,0.5996,-0.015,primary = R1c no-prior retrain (spec v5 sec.1c); the with-prior column is a DIFFERENT model and is not drawn (Fig 4d owns those numbers)
+ACE2_binding,macro_average,NA,0.6655,0.6681,-0.0026,macro over the three targets
+RBD_expression,Omicron_BA1,323,0.7208,0.7104,0.0104,primary = R1c no-prior retrain (spec v5 sec.1c); the with-prior column is a DIFFERENT model and is not drawn (Fig 4d owns those numbers)
+RBD_expression,Omicron_BA2,323,0.7359,0.7309,0.005,primary = R1c no-prior retrain (spec v5 sec.1c); the with-prior column is a DIFFERENT model and is not drawn (Fig 4d owns those numbers)
+RBD_expression,Wuhan_Hu_1,323,0.556,0.568,-0.012,primary = R1c no-prior retrain (spec v5 sec.1c); the with-prior column is a DIFFERENT model and is not drawn (Fig 4d owns those numbers)
+RBD_expression,macro_average,NA,0.6709,0.6698,0.0011,macro over the three targets
+LY_CoV1404_escape,Omicron_BA1,239,0.2235,0.3098,-0.0863,primary = R1c no-prior retrain (spec v5 sec.1c); the with-prior column is a DIFFERENT model and is not drawn (Fig 4d owns those numbers)
+LY_CoV1404_escape,Omicron_BA2,256,0.1525,0.1178,0.0347,primary = R1c no-prior retrain (spec v5 sec.1c); the with-prior column is a DIFFERENT model and is not drawn (Fig 4d owns those numbers)
+LY_CoV1404_escape,Wuhan_Hu_1,283,0.1198,0.1185,0.0013,primary = R1c no-prior retrain (spec v5 sec.1c); the with-prior column is a DIFFERENT model and is not drawn (Fig 4d owns those numbers)
+LY_CoV1404_escape,macro_average,NA,0.1653,0.182,-0.0167,macro over the three targets

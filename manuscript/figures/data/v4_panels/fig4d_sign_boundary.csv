@@ -1,0 +1,98 @@
+# Fig 4d - two-sided sign-boundary panel (H3N2 HK19 monoclonal vs Perth09 serum-like), NEW framing.
+# RESOLVED 2026-09-18: the value to DRAW in the left (SARS-CoV-2) panel is the ARTIFACT value
+#   benchmark/results/g20_threestage/g20_threestage_report.json -> pooled.dapt_pllr.spearman = -0.0558067
+#   (n = 778, p = 0.1199) -- pooled escape axis, near-null and not significant.
+#   The -0.1740 row below is DAPT PLLR vs EMERGENCE GAIN (rare cohort, 2022-12 origin) and must NOT be
+#   drawn or labelled as a monoclonal-escape number. See CHANGELOG_v2.md section 4.
+# SOURCE A (all per-target rows): esm_ft/esm_rbd_dapt/output/other_virus/zero_shot_eval.json
+#   dataset -> top-level key ('rabies'|'lassa'|'h3'); per-target value -> [<dataset>].per_target[<target_id>]
+#   n_targets -> [<dataset>].n_targets ; summary row `spearman` -> [<dataset>].pooled_spearman
+#   mean/range -> computed over [<dataset>].per_target.values() (mean_spearman, range_low, range_high)
+# SOURCE B (cross-check of the group means): reviewer_response/r10a_other_virus_ci.json -> [<dataset>].mean,
+#   .per_target_range, .n_positive_targets (agrees with A; rabies is 6/8 positive there, not 7/8 - see MANIFEST).
+# H3N2 split rows: target ids containing 'HK19' (31 mAbs) vs 'Perth09' (20, mostly serum-like).
+# For h3 per-target rows, mean_spearman/range_low/range_high are the row's own STRAIN group (HK19 or Perth09)
+# values, so each point can be drawn against its group mean and range band; the whole-H3N2 values sit on the
+# h3/ALL_TARGETS row. 'NA' = not applicable to that row (never a guess).
+# SARS-CoV-2 rows (source C/D):
+#   C) benchmark/results/g20_threestage/g20_threestage_report.json -> results.LY_CoV1404_escape.pooled.dapt_pllr.spearman
+#      = -0.0558 (this is the artifact value for 'DAPT PLLR vs monoclonal escape'); per-target mean row likewise.
+#   D) DAPT_PLLR_vs_emergence_gain_rare_cohort = -0.174, from report/report.md section 11.10 (table, 2022-12 row) and
+#      section 6.4; this is the number the v4.0 figure spec labels as rho = -0.17. It is the FREQUENCY-GAIN axis,
+#      NOT monoclonal escape. Only the report carries it; no artifact was found for that pairing. See MANIFEST.
+# Polarity column: 'positive'/'negative' = sign of that target's Spearman; summary rows carry a longer tag.
+# Concept: raw-ESM2 site PLLR, no adaptation, no fine-tuning; escape_mean vs site PLLR.
+dataset,n_targets,target_id,panel_label,spearman,mean_spearman,range_low,range_high,polarity
+rabies,8,Rabies_Pasteur_G_17C7,rabies,0.0526,0.0545,-0.0276,0.1117,positive
+rabies,8,Rabies_Pasteur_G_CR4098,rabies,0.0922,0.0545,-0.0276,0.1117,positive
+rabies,8,Rabies_Pasteur_G_CR57,rabies,-0.0033,0.0545,-0.0276,0.1117,negative
+rabies,8,Rabies_Pasteur_G_CTB012,rabies,-0.0276,0.0545,-0.0276,0.1117,negative
+rabies,8,Rabies_Pasteur_G_RVA122,rabies,0.0785,0.0545,-0.0276,0.1117,positive
+rabies,8,Rabies_Pasteur_G_RVC20,rabies,0.0657,0.0545,-0.0276,0.1117,positive
+rabies,8,Rabies_Pasteur_G_RVC58,rabies,0.0661,0.0545,-0.0276,0.1117,positive
+rabies,8,Rabies_Pasteur_G_RVC68,rabies,0.1117,0.0545,-0.0276,0.1117,positive
+rabies,8,ALL_TARGETS,rabies,0.0496,0.0545,-0.0276,0.1117,"positive_mean (pooled=0.0496, r10a mean=0.0545, 6/8 positive targets)"
+lassa,6,Lassa_Josiah_GPC_121F,lassa,-0.0055,-0.0142,-0.0315,0.0057,negative
+lassa,6,Lassa_Josiah_GPC_2510C,lassa,-0.0304,-0.0142,-0.0315,0.0057,negative
+lassa,6,Lassa_Josiah_GPC_256A,lassa,0.0057,-0.0142,-0.0315,0.0057,positive
+lassa,6,Lassa_Josiah_GPC_372D,lassa,0.0003,-0.0142,-0.0315,0.0057,positive
+lassa,6,Lassa_Josiah_GPC_377H,lassa,-0.0238,-0.0142,-0.0315,0.0057,negative
+lassa,6,Lassa_Josiah_GPC_89F,lassa,-0.0315,-0.0142,-0.0315,0.0057,negative
+lassa,6,ALL_TARGETS,lassa,-0.0132,-0.0142,-0.0315,0.0057,"negative_mean (pooled=-0.0132, r10a mean=-0.0142, 2/6 positive targets)"
+h3,51,H3N2_HK19_150C,H3N2_HK19,0.1102,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_18C,H3N2_HK19,0.0712,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_197C,H3N2_HK19,0.1485,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_199C,H3N2_HK19,0.1524,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_210C,H3N2_HK19,0.1193,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_215C,H3N2_HK19,0.1447,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_2323,H3N2_HK19,0.1182,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_2343,H3N2_HK19,0.1206,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_2350,H3N2_HK19,0.1917,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_2365,H3N2_HK19,0.1314,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_2367,H3N2_HK19,0.0573,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_2380,H3N2_HK19,0.0089,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_2382,H3N2_HK19,0.1589,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_2388,H3N2_HK19,0.0544,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_2389,H3N2_HK19,0.1350,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_2462,H3N2_HK19,0.1479,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_2463,H3N2_HK19,0.0711,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_33C,H3N2_HK19,0.1421,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_34C,H3N2_HK19,0.1412,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_3856,H3N2_HK19,0.1641,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_3857,H3N2_HK19,0.1205,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_3862,H3N2_HK19,0.1447,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_3866,H3N2_HK19,0.0999,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_3895,H3N2_HK19,0.1106,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_3944,H3N2_HK19,0.1108,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_3973,H3N2_HK19,0.1082,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_4299,H3N2_HK19,0.1402,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_4584,H3N2_HK19,0.1183,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_68C,H3N2_HK19,0.1212,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_74C,H3N2_HK19,0.1285,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_HK19_AUSAB-13,H3N2_HK19,0.0678,0.1181,0.0089,0.1917,positive
+h3,51,H3N2_Perth09_HC060002,H3N2_Perth09,-0.0885,-0.1099,-0.2112,-0.0497,negative
+h3,51,H3N2_Perth09_HC070021,H3N2_Perth09,-0.1432,-0.1099,-0.2112,-0.0497,negative
+h3,51,H3N2_Perth09_HC070041,H3N2_Perth09,-0.1603,-0.1099,-0.2112,-0.0497,negative
+h3,51,H3N2_Perth09_HC070072,H3N2_Perth09,-0.0878,-0.1099,-0.2112,-0.0497,negative
+h3,51,H3N2_Perth09_HC070097,H3N2_Perth09,-0.1770,-0.1099,-0.2112,-0.0497,negative
+h3,51,H3N2_Perth09_HC080043,H3N2_Perth09,-0.1166,-0.1099,-0.2112,-0.0497,negative
+h3,51,H3N2_Perth09_HC080054,H3N2_Perth09,-0.0497,-0.1099,-0.2112,-0.0497,negative
+h3,51,H3N2_Perth09_HC120043,H3N2_Perth09,-0.0833,-0.1099,-0.2112,-0.0497,negative
+h3,51,H3N2_Perth09_HC140028,H3N2_Perth09,-0.1098,-0.1099,-0.2112,-0.0497,negative
+h3,51,H3N2_Perth09_HC150036,H3N2_Perth09,-0.2107,-0.1099,-0.2112,-0.0497,negative
+h3,51,H3N2_Perth09_HC150044,H3N2_Perth09,-0.1332,-0.1099,-0.2112,-0.0497,negative
+h3,51,H3N2_Perth09_HC150108,H3N2_Perth09,-0.0649,-0.1099,-0.2112,-0.0497,negative
+h3,51,H3N2_Perth09_VIDD1,H3N2_Perth09,-0.0999,-0.1099,-0.2112,-0.0497,negative
+h3,51,H3N2_Perth09_VIDD2,H3N2_Perth09,-0.1242,-0.1099,-0.2112,-0.0497,negative
+h3,51,H3N2_Perth09_VIDD4,H3N2_Perth09,-0.2112,-0.1099,-0.2112,-0.0497,negative
+h3,51,H3N2_Perth09_VIDD5,H3N2_Perth09,-0.1035,-0.1099,-0.2112,-0.0497,negative
+h3,51,H3N2_Perth09_WHOCCPerth,H3N2_Perth09,-0.0530,-0.1099,-0.2112,-0.0497,negative
+h3,51,H3N2_Perth09_f9267d23,H3N2_Perth09,-0.0542,-0.1099,-0.2112,-0.0497,negative
+h3,51,H3N2_Perth09_f9435d23,H3N2_Perth09,-0.0571,-0.1099,-0.2112,-0.0497,negative
+h3,51,H3N2_Perth09_f9437d23,H3N2_Perth09,-0.0705,-0.1099,-0.2112,-0.0497,negative
+h3,51,ALL_TARGETS,H3N2_all,-0.0132,0.0287,-0.2112,0.1917,"positive_mean (pooled=-0.0132, r10a mean=0.0287, 31/51 positive targets)"
+h3,31,ALL_TARGETS,H3N2_HK19,NA,0.1181,0.0089,0.1917,monoclonal_positive: 31/31 positive
+h3,20,ALL_TARGETS,H3N2_Perth09,NA,-0.1099,-0.2112,-0.0497,serum_like_negative: 0/20 positive
+SARS-CoV-2,3,LY_CoV1404_escape_POOLED,SARS-CoV-2_within_virus,-0.0558,NA,NA,NA,negative_near_zero
+SARS-CoV-2,3,LY_CoV1404_escape_per_target_mean,SARS-CoV-2_within_virus,-0.0073,NA,NA,NA,near_zero_mixed_sign
+SARS-CoV-2,NA,DAPT_PLLR_vs_emergence_gain_rare_cohort,SARS-CoV-2_within_virus,-0.1740,NA,NA,NA,negative (REPORT TEXT + r9a artifact)

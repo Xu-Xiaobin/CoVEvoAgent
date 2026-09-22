@@ -1,0 +1,45 @@
+{
+ "dapt": {
+  "train_in": 965878,
+  "train_kept": 374090,
+  "val_kept": 61149,
+  "val_window": [
+   "2021-05-01",
+   "2021-06-30"
+  ],
+  "train_by_month_last6": {
+   "2020-11": 30618,
+   "2020-12": 30357,
+   "2021-01": 30000,
+   "2021-02": 30420,
+   "2021-03": 30572,
+   "2021-04": 30623
+  }
+ },
+ "sft": {
+  "train": {
+   "in": 23286,
+   "kept": 6138
+  },
+  "valid": {
+   "in": 2998,
+   "kept": 756
+  },
+  "test": {
+   "in": 2716,
+   "kept": 646
+  }
+ },
+ "sft_kept": {
+  "target": "Wuhan_Hu_1",
+  "assays": [
+   "ACE2_binding",
+   "RBD_expression"
+  ],
+  "dropped": [
+   "LY_CoV1404_escape assay (published 2022)",
+   "Omicron_BA1/BA2 targets (post-2021 backgrounds)"
+  ]
+ },
+ "dapt_cutoff": "2021-06-30"
+}

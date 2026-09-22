@@ -1,0 +1,31 @@
+# Fig 2f (v5 numbering; formerly Fig 2e) - persistence decay: the carry-forward baseline decays with staleness vs the frozen model staying flat.
+# SOURCE: the same file as data/v4_panels/fig2e_persistence_decay.csv (its numeric rows are reused byte for byte; its original header comments live in that file).
+# COL   n_blocks = total number of frozen phi>=0.9 blocks (698, **not** the resampling unit); n_bootstrap = number of bootstrap draws (2000);
+#       n_bootstrap_clusters = number of clusters actually resampled by the paired block bootstrap = 528 (the candidate-carrying clusters),
+#       SOURCE agent/prospective_leg/user_cut_w1_2024_2025/user_cut_metrics.json
+#       KEY   user_cut.block_bootstrap_delta_rho_model_minus_baseline.n_clusters
+# NOTE  the in-figure parenthetical note is meant to read: block bootstrap over the 528 candidate-carrying clusters
+#       (698 frozen phi>=0.9 blocks in total) - both numbers must appear, each in its own place.
+# CLOSED Open item 5 (approved by the user 2026-09-18): 698 and 528 in one column invite confusion -> split into two columns.
+# # Fig 2e - persistence decay: staleness of the prevalence baseline vs the frozen model (NEW panel).
+# # SOURCE: agent/prospective_leg/user_cut_w1_2024_2025/user_cut_metrics.json (produced by cut_metrics.py);
+# #         numbers also quoted in report/report.md section 37 and in that directory's REPORT.md.
+# # WINDOW: 'now' = 2025-09. W1 (observation) = collection 2024-09-01..2025-09-01;
+# #         W2 (outcome) = collection 2025-09-01..2026-09-01, 95,492 sequences, hit = W2 frequency >= 1%.
+# # KEY PATHS (per row):
+# #   baseline_rho       -> user_cut.rankings.<baseline>.spearman_vs_window_freq
+# #   model_rho          -> user_cut.rankings.dapt_pllr.spearman_vs_window_freq  (constant across staleness:
+# #                         the cut moves the baseline, not the model; full published window = 0.2867)
+# #   p_at_10_baseline   -> user_cut.rankings.<baseline>.p@10 ; p_at_10_model -> user_cut.rankings.dapt_pllr.p@10
+# #   auc_baseline/model -> user_cut.rankings.<baseline>.auc_hit / user_cut.rankings.dapt_pllr.auc_hit
+# #   delta_rho + CI     -> user_cut.block_bootstrap_delta_rho_model_minus_baseline.deltas.<key>.delta_rho_mean
+# #                         and .delta_rho_ci95 (paired block bootstrap, B=2000, seed 20260916)
+# #   n_blocks           -> 698 frozen phi>=0.9 blocks (prereg_v3/frozen_predictions_v3.json blocks.n_blocks);
+# #                         the bootstrap resamples the 528 clusters that carry candidates
+# #                         (.n_clusters = 528; reported separately in the manifest).
+# # Baseline rows are <key>: adjacent_fresh (7.5 weeks), stale_year_g11_last (1 year), last_train_freq (3.5 years).
+# # The model's ONLY win is against the 3.5-year snapshot (delta_rho +0.1752 [+0.0500, +0.3007]).
+baseline_staleness,baseline_rho,model_rho,p_at_10_baseline,p_at_10_model,auc_baseline,auc_model,delta_rho,delta_ci_low,delta_ci_high,n_blocks,n_bootstrap,source,n_bootstrap_clusters
+7.5 weeks,0.7467,0.2916,1.0000,0.6000,0.9588,0.6518,-0.4536,-0.5421,-0.3621,698,2000,"""user_cut_metrics.json : user_cut.rankings.baseline_adjacent_fresh vs user_cut.rankings.dapt_pllr | user_cut.block_bootstrap_delta_rho_model_minus_baseline.deltas.adjacent_fresh (same-corpus frequency 2025-07-10..2025-08-31 (35","889 sequences))""",528
+1 year,0.5918,0.2916,1.0000,0.6000,0.9734,0.6518,-0.2967,-0.3977,-0.1904,698,2000,user_cut_metrics.json : user_cut.rankings.baseline_stale_year_g11_last vs user_cut.rankings.dapt_pllr | user_cut.block_bootstrap_delta_rho_model_minus_baseline.deltas.stale_year_g11_last (G11 weekly series last frequency <= 2025-09-01),528
+3.5 years,0.1182,0.2916,0.9000,0.6000,0.7953,0.6518,0.1752,0.0500,0.3007,698,2000,user_cut_metrics.json : user_cut.rankings.baseline_last_train_freq vs user_cut.rankings.dapt_pllr | user_cut.block_bootstrap_delta_rho_model_minus_baseline.deltas.last_train_freq (training-era snapshot <= 2022-12),528
