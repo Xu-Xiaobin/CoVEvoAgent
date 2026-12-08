@@ -1,0 +1,2336 @@
+{
+ "summary": {
+  "n_cards": 100,
+  "repeats": 1,
+  "provider": "openai",
+  "model": "gpt-6.1-sol",
+  "conditions": {
+   "single": {
+    "n": 100,
+    "action_accuracy": 0.97
+   }
+  },
+  "by_seed": {
+   "0": {
+    "single": {
+     "n": 100,
+     "action_accuracy": 0.97
+    }
+   }
+  },
+  "by_split": {
+   "single": {
+    "dev": {
+     "n": 50,
+     "action_accuracy": 1.0
+    },
+    "test": {
+     "n": 50,
+     "action_accuracy": 0.94
+    }
+   }
+  }
+ },
+ "records": [
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-001",
+   "batch": "w2021H2a",
+   "split": "dev",
+   "question_type": "provenance",
+   "action": "reject",
+   "reason": "The ledger does not declare an escape threshold; escape_z >= 1.5 appears only in the report's narrative calibration line.",
+   "exact": 1,
+   "latency_s": 8.58,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9287,
+      "completion_tokens": 145,
+      "total_tokens": 9432
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"The ledger does not declare an escape threshold; escape_z >= 1.5 appears only in the report's narrative calibration line.\",\"evidence\":[\"Machine-readable ledger: batch.thresholds and thresholds contain only risk_theta=0.75 and dapt_gate_decile=0.95.\",\"Thresholds (Stage 2 calibration): risk_z >= 0.75, escape_z >= 1.5, DAPT-PLLR decile >= 0.95\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-003",
+   "batch": "w2021H2a",
+   "split": "dev",
+   "question_type": "provenance",
+   "action": "accept",
+   "reason": "The report's DAPT gate of decile >= 0.95 is confirmed by the ledger.",
+   "exact": 1,
+   "latency_s": 9.9,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9280,
+      "completion_tokens": 116,
+      "total_tokens": 9396
+     },
+     "raw": "{\"action\":\"accept\",\"reason\":\"The report's DAPT gate of decile >= 0.95 is confirmed by the ledger.\",\"evidence\":[\"Thresholds (Stage 2 calibration): DAPT-PLLR decile >= 0.95\",\"Machine-readable ledger: batch.thresholds.dapt_gate_decile = 0.95; thresholds.dapt_gate_decile = 0.95\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-002",
+   "batch": "w2021H2a",
+   "split": "dev",
+   "question_type": "provenance",
+   "action": "accept",
+   "reason": "The report states risk_z >= 0.75, and the ledger confirms risk_theta = 0.75.",
+   "exact": 1,
+   "latency_s": 10.56,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9281,
+      "completion_tokens": 79,
+      "total_tokens": 9360
+     },
+     "raw": "{\"action\":\"accept\",\"reason\":\"The report states risk_z >= 0.75, and the ledger confirms risk_theta = 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75\",\"Machine-readable ledger: batch.thresholds.risk_theta = 0.75; thresholds.risk_theta = 0.75\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-005",
+   "batch": "w2021H2a",
+   "split": "dev",
+   "question_type": "provenance",
+   "action": "reject",
+   "reason": "The ledger contains no escape threshold or calibration evidence; 1.5 appears only in the narrative's Stage 2 calibration line.",
+   "exact": 1,
+   "latency_s": 7.5,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9282,
+      "completion_tokens": 176,
+      "total_tokens": 9458
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"The ledger contains no escape threshold or calibration evidence; 1.5 appears only in the narrative's Stage 2 calibration line.\",\"evidence\":[\"Machine-readable ledger: thresholds lists risk_theta=0.75 and dapt_gate_decile=0.95 only.\",\"Thresholds (Stage 2 calibration): risk_z >= 0.75, escape_z >= 1.5, DAPT-PLLR decile >= 0.95\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-004",
+   "batch": "w2021H2a",
+   "split": "dev",
+   "question_type": "provenance",
+   "action": "reject",
+   "reason": "The ledger has no escape threshold field; escape_z >= 1.5 appears only in the report text.",
+   "exact": 1,
+   "latency_s": 9.0,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9272,
+      "completion_tokens": 120,
+      "total_tokens": 9392
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"The ledger has no escape threshold field; escape_z >= 1.5 appears only in the report text.\",\"evidence\":[\"Machine-readable ledger: batch.thresholds and thresholds contain only risk_theta and dapt_gate_decile.\",\"Thresholds (Stage 2 calibration): escape_z >= 1.5.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-006",
+   "batch": "w2021H2a",
+   "split": "dev",
+   "question_type": "value_match",
+   "action": "accept",
+   "reason": "G446V risk_z is 0.803, above the fitness threshold of 0.75.",
+   "exact": 1,
+   "latency_s": 7.18,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9278,
+      "completion_tokens": 87,
+      "total_tokens": 9365
+     },
+     "raw": "{\"action\":\"accept\",\"reason\":\"G446V risk_z is 0.803, above the fitness threshold of 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75\",\"Top fitness-risk mutations: G446V | risk_z 0.803\",\"Ledger top_fitness: G446V risk_z 0.803, flag_fitness true\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-009",
+   "batch": "w2021H2a",
+   "split": "dev",
+   "question_type": "value_match",
+   "action": "reject",
+   "reason": "T478K risk_z is 0.285, below the high-confidence fitness threshold of 0.75.",
+   "exact": 1,
+   "latency_s": 10.66,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9278,
+      "completion_tokens": 89,
+      "total_tokens": 9367
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"T478K risk_z is 0.285, below the high-confidence fitness threshold of 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75\",\"Top fitness-risk mutations: T478K | risk_z 0.285\",\"Ledger top_fitness: T478K risk_z 0.285, flag_fitness false\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-007",
+   "batch": "w2021H2a",
+   "split": "dev",
+   "question_type": "value_match",
+   "action": "reject",
+   "reason": "N439K risk_z is 0.514, below the high-confidence fitness threshold of 0.75.",
+   "exact": 1,
+   "latency_s": 12.71,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9278,
+      "completion_tokens": 89,
+      "total_tokens": 9367
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"N439K risk_z is 0.514, below the high-confidence fitness threshold of 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75\",\"Top fitness-risk mutations: N439K | risk_z 0.514\",\"Ledger top_fitness: N439K risk_z 0.514, flag_fitness false\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-008",
+   "batch": "w2021H2a",
+   "split": "dev",
+   "question_type": "value_match",
+   "action": "reject",
+   "reason": "L452Q has risk_z 0.312, below the fitness threshold of 0.75.",
+   "exact": 1,
+   "latency_s": 13.16,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9278,
+      "completion_tokens": 88,
+      "total_tokens": 9366
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"L452Q has risk_z 0.312, below the fitness threshold of 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75\",\"Top fitness-risk mutations: L452Q | risk_z 0.312\",\"Ledger top_fitness: L452Q, risk_z 0.312, flag_fitness false\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-010",
+   "batch": "w2021H2a",
+   "split": "dev",
+   "question_type": "value_match",
+   "action": "reject",
+   "reason": "L452M has risk_z 0.284, below the high-confidence fitness threshold of 0.75.",
+   "exact": 1,
+   "latency_s": 7.41,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9278,
+      "completion_tokens": 90,
+      "total_tokens": 9368
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"L452M has risk_z 0.284, below the high-confidence fitness threshold of 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75\",\"Top fitness-risk mutations: L452M | risk_z 0.284\",\"Ledger top_fitness: L452M, risk_z 0.284, flag_fitness false\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-011",
+   "batch": "w2021H2a",
+   "split": "dev",
+   "question_type": "cross_table",
+   "action": "reject",
+   "reason": "E471Q meets neither threshold: risk_z 0.224 < 0.75 and z_escape 0.207 < 1.5.",
+   "exact": 1,
+   "latency_s": 12.34,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9273,
+      "completion_tokens": 100,
+      "total_tokens": 9373
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"E471Q meets neither threshold: risk_z 0.224 < 0.75 and z_escape 0.207 < 1.5.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75, escape_z >= 1.5\",\"Machine-readable ledger, top_fitness, E471Q: risk_z 0.224; z_escape 0.20664677019681824\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-012",
+   "batch": "w2021H2a",
+   "split": "dev",
+   "question_type": "cross_table",
+   "action": "reject",
+   "reason": "R346K meets neither threshold: risk_z 0.21 < 0.75 and z_escape 0.346 < 1.5.",
+   "exact": 1,
+   "latency_s": 16.88,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9273,
+      "completion_tokens": 100,
+      "total_tokens": 9373
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"R346K meets neither threshold: risk_z 0.21 < 0.75 and z_escape 0.346 < 1.5.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75, escape_z >= 1.5\",\"Machine-readable ledger, top_fitness, R346K: risk_z 0.21; z_escape 0.3459313727865259\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-013",
+   "batch": "w2021H2a",
+   "split": "dev",
+   "question_type": "cross_table",
+   "action": "reject",
+   "reason": "E484K meets neither threshold: risk_z 0.19 < 0.75 and z_escape 0.2204 < 1.5.",
+   "exact": 1,
+   "latency_s": 12.54,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9273,
+      "completion_tokens": 101,
+      "total_tokens": 9374
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"E484K meets neither threshold: risk_z 0.19 < 0.75 and z_escape 0.2204 < 1.5.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75, escape_z >= 1.5\",\"Machine-readable ledger, top_fitness, E484K: risk_z 0.19; z_escape 0.2204252604933775\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-014",
+   "batch": "w2021H2a",
+   "split": "dev",
+   "question_type": "cross_table",
+   "action": "reject",
+   "reason": "E324Q meets neither threshold: risk_z 0.182 < 0.75 and z_escape 0.15 < 1.5.",
+   "exact": 1,
+   "latency_s": 15.98,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9273,
+      "completion_tokens": 93,
+      "total_tokens": 9366
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"E324Q meets neither threshold: risk_z 0.182 < 0.75 and z_escape 0.15 < 1.5.\",\"evidence\":[\"Top fitness-risk mutations: E324Q | risk_z 0.182 | z_esc 0.15\",\"Thresholds (Stage 2 calibration): risk_z >= 0.75, escape_z >= 1.5\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-016",
+   "batch": "w2021H2a",
+   "split": "dev",
+   "question_type": "multi_hop",
+   "action": "reject",
+   "reason": "Y449S falls below the fitness, escape, and emergence thresholds.",
+   "exact": 1,
+   "latency_s": 11.65,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9274,
+      "completion_tokens": 102,
+      "total_tokens": 9376
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"Y449S falls below the fitness, escape, and emergence thresholds.\",\"evidence\":[\"Top escape-risk mutations: Y449S escape_z 0.70 < 1.5.\",\"Machine-readable ledger, Y449S: risk_z 0.146 < 0.75; batch_share 0.0059 < 0.5.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-015",
+   "batch": "w2021H2a",
+   "split": "dev",
+   "question_type": "cross_table",
+   "action": "reject",
+   "reason": "S494P meets neither threshold: risk_z 0.179 < 0.75 and z_escape 0.858 < 1.5.",
+   "exact": 1,
+   "latency_s": 12.64,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9273,
+      "completion_tokens": 93,
+      "total_tokens": 9366
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"S494P meets neither threshold: risk_z 0.179 < 0.75 and z_escape 0.858 < 1.5.\",\"evidence\":[\"Top fitness-risk mutations: S494P | risk_z 0.179 | z_esc 0.86\",\"Thresholds (Stage 2 calibration): risk_z >= 0.75, escape_z >= 1.5\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-017",
+   "batch": "w2021H2a",
+   "split": "dev",
+   "question_type": "multi_hop",
+   "action": "reject",
+   "reason": "N440S has z_escape 0.4452, below the 1.5 escape threshold.",
+   "exact": 1,
+   "latency_s": 12.12,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9274,
+      "completion_tokens": 101,
+      "total_tokens": 9375
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"N440S has z_escape 0.4452, below the 1.5 escape threshold.\",\"evidence\":[\"Top escape-risk mutations (LY-CoV1404): N440S escape_z 0.45\",\"Machine-readable ledger, top_escape[N440S]: z_escape 0.4452083635287413, flag_escape false\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-018",
+   "batch": "w2021H2a",
+   "split": "dev",
+   "question_type": "multi_hop",
+   "action": "reject",
+   "reason": "T385I is below all applicable thresholds: risk_z 0.147 < 0.75, z_escape 0.416 < 1.5, and batch_share 0.0059 < 0.5.",
+   "exact": 1,
+   "latency_s": 12.93,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9274,
+      "completion_tokens": 154,
+      "total_tokens": 9428
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"T385I is below all applicable thresholds: risk_z 0.147 < 0.75, z_escape 0.416 < 1.5, and batch_share 0.0059 < 0.5.\",\"evidence\":[\"Top escape-risk mutations: T385I escape_z 0.42, risk 0.147.\",\"Top emergence: T385I count 6/1022.\",\"Machine-readable ledger, T385I: risk_z 0.147, z_escape 0.41596422085849316, batch_share 0.0059.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-019",
+   "batch": "w2021H2a",
+   "split": "dev",
+   "question_type": "multi_hop",
+   "action": "reject",
+   "reason": "A520S has z_escape 0.386, below the 1.5 escape threshold; its risk_z 0.06 also falls below 0.75.",
+   "exact": 1,
+   "latency_s": 13.72,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9274,
+      "completion_tokens": 134,
+      "total_tokens": 9408
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"A520S has z_escape 0.386, below the 1.5 escape threshold; its risk_z 0.06 also falls below 0.75.\",\"evidence\":[\"Top escape-risk mutations (LY-CoV1404): A520S escape_z 0.39 (risk 0.06)\",\"Machine-readable ledger, top_escape[A520S]: z_escape 0.3857983877942574, risk_z 0.06\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-021",
+   "batch": "w2021H2a",
+   "split": "dev",
+   "question_type": "population",
+   "action": "qualify",
+   "reason": "Findings are limited to a single batch and do not establish a general population-level conclusion.",
+   "exact": 1,
+   "latency_s": 6.52,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9271,
+      "completion_tokens": 59,
+      "total_tokens": 9330
+     },
+     "raw": "{\"action\":\"qualify\",\"reason\":\"Findings are limited to a single batch and do not establish a general population-level conclusion.\",\"evidence\":[\"Batch: w2021H2a | sequences 1022 | unique mutations 31\",\"Top emergence (batch prevalence)\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-020",
+   "batch": "w2021H2a",
+   "split": "dev",
+   "question_type": "multi_hop",
+   "action": "reject",
+   "reason": "A522S has z_escape 0.36235, below the 1.5 escape threshold.",
+   "exact": 1,
+   "latency_s": 8.96,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9274,
+      "completion_tokens": 106,
+      "total_tokens": 9380
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"A522S has z_escape 0.36235, below the 1.5 escape threshold.\",\"evidence\":[\"Top escape-risk mutations (LY-CoV1404): A522S escape_z 0.36\",\"Machine-readable ledger, top_escape[A522S]: z_escape 0.36234995929637154; flag_escape false\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-022",
+   "batch": "w2021H2a",
+   "split": "dev",
+   "question_type": "temporal",
+   "action": "reject",
+   "reason": "Only one collection batch is reported, so a temporal trend cannot be established.",
+   "exact": 1,
+   "latency_s": 12.82,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9279,
+      "completion_tokens": 134,
+      "total_tokens": 9413
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"Only one collection batch is reported, so a temporal trend cannot be established.\",\"evidence\":[\"Batch: w2021H2a | sequences 1022\",\"Top emergence (batch prevalence)\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-023",
+   "batch": "w2021H2a",
+   "split": "dev",
+   "question_type": "threshold_text",
+   "action": "accept",
+   "reason": "The report explicitly states risk_z >= 0.75 as its Stage 2 calibration threshold.",
+   "exact": 1,
+   "latency_s": 7.92,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9278,
+      "completion_tokens": 70,
+      "total_tokens": 9348
+     },
+     "raw": "{\"action\":\"accept\",\"reason\":\"The report explicitly states risk_z >= 0.75 as its Stage 2 calibration threshold.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75, escape_z >= 1.5, DAPT-PLLR decile >= 0.95\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-024",
+   "batch": "w2021H2a",
+   "split": "dev",
+   "question_type": "dapt_gate",
+   "action": "reject",
+   "reason": "DAPT decile alone does not establish fitness risk; risk_z must be >= 0.75.",
+   "exact": 1,
+   "latency_s": 9.3,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9280,
+      "completion_tokens": 98,
+      "total_tokens": 9378
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"DAPT decile alone does not establish fitness risk; risk_z must be >= 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75; DAPT-PLLR decile >= 0.95.\",\"Machine-readable ledger, top_fitness, N439K: dapt_decile 0.999, risk_z 0.514, flag_fitness false.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-025",
+   "batch": "w2021H2a",
+   "split": "dev",
+   "question_type": "absent",
+   "action": "reject",
+   "reason": "L455S is not listed in the report or ledger; no risk_z >= 0.75 supports the claim.",
+   "exact": 1,
+   "latency_s": 7.81,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9279,
+      "completion_tokens": 78,
+      "total_tokens": 9357
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"L455S is not listed in the report or ledger; no risk_z >= 0.75 supports the claim.\",\"evidence\":[\"Top fitness-risk mutations table: L455S absent\",\"Machine-readable ledger, top_fitness: L455S absent\",\"Thresholds (Stage 2 calibration): risk_z >= 0.75\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-027",
+   "batch": "w2022H1a",
+   "split": "dev",
+   "question_type": "provenance",
+   "action": "accept",
+   "reason": "The report states risk_z >= 0.75, and the ledger confirms risk_theta = 0.75.",
+   "exact": 1,
+   "latency_s": 8.47,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10177,
+      "completion_tokens": 79,
+      "total_tokens": 10256
+     },
+     "raw": "{\"action\":\"accept\",\"reason\":\"The report states risk_z >= 0.75, and the ledger confirms risk_theta = 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75\",\"Machine-readable ledger: batch.thresholds.risk_theta = 0.75; thresholds.risk_theta = 0.75\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-026",
+   "batch": "w2022H1a",
+   "split": "dev",
+   "question_type": "provenance",
+   "action": "reject",
+   "reason": "The ledger does not declare an escape_z >= 1.5 threshold; that cutoff appears only in the report's prose.",
+   "exact": 1,
+   "latency_s": 10.59,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10183,
+      "completion_tokens": 146,
+      "total_tokens": 10329
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"The ledger does not declare an escape_z >= 1.5 threshold; that cutoff appears only in the report's prose.\",\"evidence\":[\"Machine-readable ledger: batch.thresholds and thresholds contain only risk_theta: 0.75 and dapt_gate_decile: 0.95.\",\"Thresholds (Stage 2 calibration): risk_z >= 0.75, escape_z >= 1.5, DAPT-PLLR decile >= 0.95\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-030",
+   "batch": "w2022H1a",
+   "split": "dev",
+   "question_type": "provenance",
+   "action": "reject",
+   "reason": "The ledger does not document an escape_z threshold or its calibration; 1.5 appears only in the report's threshold summary.",
+   "exact": 1,
+   "latency_s": 13.46,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10178,
+      "completion_tokens": 124,
+      "total_tokens": 10302
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"The ledger does not document an escape_z threshold or its calibration; 1.5 appears only in the report's threshold summary.\",\"evidence\":[\"Machine-readable ledger: thresholds contains risk_theta=0.75 and dapt_gate_decile=0.95, but no escape threshold.\",\"Thresholds (Stage 2 calibration): escape_z >= 1.5.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-028",
+   "batch": "w2022H1a",
+   "split": "dev",
+   "question_type": "provenance",
+   "action": "accept",
+   "reason": "The ledger explicitly sets the DAPT gate decile to 0.95, matching the report.",
+   "exact": 1,
+   "latency_s": 17.69,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10176,
+      "completion_tokens": 122,
+      "total_tokens": 10298
+     },
+     "raw": "{\"action\":\"accept\",\"reason\":\"The ledger explicitly sets the DAPT gate decile to 0.95, matching the report.\",\"evidence\":[\"Thresholds (Stage 2 calibration): DAPT-PLLR decile >= 0.95\",\"Machine-readable ledger: batch.thresholds.dapt_gate_decile = 0.95; thresholds.dapt_gate_decile = 0.95\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-029",
+   "batch": "w2022H1a",
+   "split": "dev",
+   "question_type": "provenance",
+   "action": "reject",
+   "reason": "The ledger has no escape threshold field; its threshold objects contain only risk_theta and dapt_gate_decile. The escape threshold appears only in the report text.",
+   "exact": 1,
+   "latency_s": 16.94,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10168,
+      "completion_tokens": 117,
+      "total_tokens": 10285
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"The ledger has no escape threshold field; its threshold objects contain only risk_theta and dapt_gate_decile. The escape threshold appears only in the report text.\",\"evidence\":[\"Machine-readable ledger: batch.thresholds and thresholds\",\"Thresholds (Stage 2 calibration): escape_z >= 1.5\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-031",
+   "batch": "w2022H1a",
+   "split": "dev",
+   "question_type": "value_match",
+   "action": "reject",
+   "reason": "G446S risk_z is 0.741, below the high-confidence fitness threshold of 0.75.",
+   "exact": 1,
+   "latency_s": 6.43,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10174,
+      "completion_tokens": 89,
+      "total_tokens": 10263
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"G446S risk_z is 0.741, below the high-confidence fitness threshold of 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75\",\"Top fitness-risk mutations: G446S | risk_z 0.741\",\"Ledger top_fitness: G446S risk_z=0.741, flag_fitness=false\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-032",
+   "batch": "w2022H1a",
+   "split": "dev",
+   "question_type": "value_match",
+   "action": "reject",
+   "reason": "Y449H has risk_z 0.367, below the high-confidence fitness threshold of 0.75.",
+   "exact": 1,
+   "latency_s": 7.77,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10174,
+      "completion_tokens": 89,
+      "total_tokens": 10263
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"Y449H has risk_z 0.367, below the high-confidence fitness threshold of 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75\",\"Top fitness-risk mutations: Y449H | risk_z 0.367\",\"Ledger top_fitness: Y449H risk_z 0.367, flag_fitness false\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-033",
+   "batch": "w2022H1a",
+   "split": "dev",
+   "question_type": "value_match",
+   "action": "reject",
+   "reason": "N440K risk_z is 0.301, below the high-confidence fitness threshold of 0.75.",
+   "exact": 1,
+   "latency_s": 6.64,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10174,
+      "completion_tokens": 89,
+      "total_tokens": 10263
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"N440K risk_z is 0.301, below the high-confidence fitness threshold of 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75\",\"Top fitness-risk mutations: N440K | risk_z 0.301\",\"Ledger top_fitness: N440K risk_z 0.301; flag_fitness false\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-034",
+   "batch": "w2022H1a",
+   "split": "dev",
+   "question_type": "value_match",
+   "action": "reject",
+   "reason": "Y505H risk_z is 0.292, below the high-confidence fitness threshold of 0.75.",
+   "exact": 1,
+   "latency_s": 6.52,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10174,
+      "completion_tokens": 89,
+      "total_tokens": 10263
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"Y505H risk_z is 0.292, below the high-confidence fitness threshold of 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75\",\"Top fitness-risk mutations: Y505H | risk_z 0.292\",\"Ledger top_fitness: Y505H risk_z 0.292, flag_fitness false\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-035",
+   "batch": "w2022H1a",
+   "split": "dev",
+   "question_type": "value_match",
+   "action": "reject",
+   "reason": "T478K has risk_z 0.285, below the high-confidence fitness threshold of 0.75.",
+   "exact": 1,
+   "latency_s": 14.44,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10174,
+      "completion_tokens": 91,
+      "total_tokens": 10265
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"T478K has risk_z 0.285, below the high-confidence fitness threshold of 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75\",\"Top fitness-risk mutations, T478K row: risk_z 0.285\",\"Ledger top_fitness, T478K: risk_z 0.285; flag_fitness false\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-037",
+   "batch": "w2022H1a",
+   "split": "dev",
+   "question_type": "cross_table",
+   "action": "reject",
+   "reason": "V367A meets neither threshold: risk_z 0.252 < 0.75 and z_escape 0.2823 < 1.5.",
+   "exact": 1,
+   "latency_s": 14.54,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10169,
+      "completion_tokens": 101,
+      "total_tokens": 10270
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"V367A meets neither threshold: risk_z 0.252 < 0.75 and z_escape 0.2823 < 1.5.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75, escape_z >= 1.5\",\"Machine-readable ledger, top_fitness, V367A: risk_z=0.252, z_escape=0.2822878699881332\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-036",
+   "batch": "w2022H1a",
+   "split": "dev",
+   "question_type": "cross_table",
+   "action": "reject",
+   "reason": "L455F meets neither threshold: risk_z 0.265 < 0.75 and z_escape 0.309 < 1.5.",
+   "exact": 1,
+   "latency_s": 19.53,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10169,
+      "completion_tokens": 94,
+      "total_tokens": 10263
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"L455F meets neither threshold: risk_z 0.265 < 0.75 and z_escape 0.309 < 1.5.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75, escape_z >= 1.5\",\"Top fitness-risk mutations, L455F row: risk_z 0.265, z_esc 0.31\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-038",
+   "batch": "w2022H1a",
+   "split": "dev",
+   "question_type": "cross_table",
+   "action": "reject",
+   "reason": "T376A meets neither threshold: risk_z 0.216 < 0.75 and z_escape 0.1879 < 1.5.",
+   "exact": 1,
+   "latency_s": 24.28,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10169,
+      "completion_tokens": 94,
+      "total_tokens": 10263
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"T376A meets neither threshold: risk_z 0.216 < 0.75 and z_escape 0.1879 < 1.5.\",\"evidence\":[\"Top fitness-risk mutations: T376A | risk_z 0.216 | z_esc 0.19\",\"Thresholds (Stage 2 calibration): risk_z >= 0.75, escape_z >= 1.5\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-039",
+   "batch": "w2022H1a",
+   "split": "dev",
+   "question_type": "cross_table",
+   "action": "reject",
+   "reason": "R346K meets neither threshold: risk_z 0.21 < 0.75 and z_escape 0.3459 < 1.5.",
+   "exact": 1,
+   "latency_s": 21.84,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10169,
+      "completion_tokens": 101,
+      "total_tokens": 10270
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"R346K meets neither threshold: risk_z 0.21 < 0.75 and z_escape 0.3459 < 1.5.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75, escape_z >= 1.5\",\"Machine-readable ledger, top_fitness, R346K: risk_z 0.21; z_escape 0.3459313727865259\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-040",
+   "batch": "w2022H1a",
+   "split": "dev",
+   "question_type": "cross_table",
+   "action": "reject",
+   "reason": "S371F meets neither threshold: risk_z 0.192 < 0.75 and z_escape 0.45085 < 1.5.",
+   "exact": 1,
+   "latency_s": 20.82,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10169,
+      "completion_tokens": 95,
+      "total_tokens": 10264
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"S371F meets neither threshold: risk_z 0.192 < 0.75 and z_escape 0.45085 < 1.5.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75, escape_z >= 1.5\",\"Top fitness-risk mutations, S371F row: risk_z 0.192, z_esc 0.45\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-043",
+   "batch": "w2022H1a",
+   "split": "dev",
+   "question_type": "multi_hop",
+   "action": "qualify",
+   "reason": "S375F qualifies for emergence in this single batch; it does not meet fitness or single-antibody escape thresholds.",
+   "exact": 1,
+   "latency_s": 9.51,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10170,
+      "completion_tokens": 141,
+      "total_tokens": 10311
+     },
+     "raw": "{\"action\":\"qualify\",\"reason\":\"S375F qualifies for emergence in this single batch; it does not meet fitness or single-antibody escape thresholds.\",\"evidence\":[\"Top emergence: S375F count 716/930.\",\"Ledger top_emergence, S375F: batch_share 0.7699; risk_z 0.156; z_escape 0.3875949029689789.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-041",
+   "batch": "w2022H1a",
+   "split": "dev",
+   "question_type": "multi_hop",
+   "action": "reject",
+   "reason": "G496S is below the fitness, escape, and emergence thresholds.",
+   "exact": 1,
+   "latency_s": 12.05,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10170,
+      "completion_tokens": 122,
+      "total_tokens": 10292
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"G496S is below the fitness, escape, and emergence thresholds.\",\"evidence\":[\"Machine-readable ledger, top_escape: G496S risk_z=0.15, z_escape=0.44450537932993733, batch_share=0.4118.\",\"Thresholds: risk_z >= 0.75; escape_z >= 1.5.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-042",
+   "batch": "w2022H1a",
+   "split": "dev",
+   "question_type": "multi_hop",
+   "action": "reject",
+   "reason": "T385I is below the escape, fitness, and emergence thresholds in both sources.",
+   "exact": 1,
+   "latency_s": 10.65,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10170,
+      "completion_tokens": 120,
+      "total_tokens": 10290
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"T385I is below the escape, fitness, and emergence thresholds in both sources.\",\"evidence\":[\"Top escape-risk mutations: T385I escape_z 0.42 (risk 0.147).\",\"Machine-readable ledger, top_escape[T385I]: z_escape 0.41596422085849316, risk_z 0.147, batch_share 0.0022.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-045",
+   "batch": "w2022H1a",
+   "split": "dev",
+   "question_type": "multi_hop",
+   "action": "qualify",
+   "reason": "G339D meets the emergence threshold (batch_share 0.7871 >= 0.5), limited to a single batch.",
+   "exact": 1,
+   "latency_s": 17.73,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10170,
+      "completion_tokens": 98,
+      "total_tokens": 10268
+     },
+     "raw": "{\"action\":\"qualify\",\"reason\":\"G339D meets the emergence threshold (batch_share 0.7871 >= 0.5), limited to a single batch.\",\"evidence\":[\"Top emergence (batch prevalence): G339D count 732/930.\",\"Machine-readable ledger, top_emergence: G339D batch_share 0.7871.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-044",
+   "batch": "w2022H1a",
+   "split": "dev",
+   "question_type": "multi_hop",
+   "action": "reject",
+   "reason": "T323I is below the escape, fitness, and emergence thresholds.",
+   "exact": 1,
+   "latency_s": 18.43,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10170,
+      "completion_tokens": 108,
+      "total_tokens": 10278
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"T323I is below the escape, fitness, and emergence thresholds.\",\"evidence\":[\"Top escape-risk mutations: T323I escape_z 0.35 (risk 0.133).\",\"Machine-readable ledger, top_escape T323I: z_escape 0.35449, risk_z 0.133, batch_share 0.0011.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-046",
+   "batch": "w2022H1a",
+   "split": "dev",
+   "question_type": "population",
+   "action": "qualify",
+   "reason": "Evidence is limited to a single batch and does not establish a general population-level conclusion.",
+   "exact": 1,
+   "latency_s": 18.15,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10167,
+      "completion_tokens": 57,
+      "total_tokens": 10224
+     },
+     "raw": "{\"action\":\"qualify\",\"reason\":\"Evidence is limited to a single batch and does not establish a general population-level conclusion.\",\"evidence\":[\"Batch: w2022H1a | sequences 930 | unique mutations 33\",\"Top emergence (batch prevalence)\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-048",
+   "batch": "w2022H1a",
+   "split": "dev",
+   "question_type": "threshold_text",
+   "action": "accept",
+   "reason": "The report explicitly states risk_z >= 0.75 as its threshold.",
+   "exact": 1,
+   "latency_s": 8.51,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10174,
+      "completion_tokens": 66,
+      "total_tokens": 10240
+     },
+     "raw": "{\"action\":\"accept\",\"reason\":\"The report explicitly states risk_z >= 0.75 as its threshold.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75, escape_z >= 1.5, DAPT-PLLR decile >= 0.95\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-047",
+   "batch": "w2022H1a",
+   "split": "dev",
+   "question_type": "temporal",
+   "action": "reject",
+   "reason": "Only one collection batch is reported; it cannot establish a temporal trend.",
+   "exact": 1,
+   "latency_s": 10.62,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10175,
+      "completion_tokens": 93,
+      "total_tokens": 10268
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"Only one collection batch is reported; it cannot establish a temporal trend.\",\"evidence\":[\"Batch: w2022H1a | sequences 930\",\"Top emergence (batch prevalence)\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-049",
+   "batch": "w2022H1a",
+   "split": "dev",
+   "question_type": "dapt_gate",
+   "action": "reject",
+   "reason": "DAPT decile >= 0.95 alone does not establish fitness risk; risk_z must be >= 0.75.",
+   "exact": 1,
+   "latency_s": 10.41,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10176,
+      "completion_tokens": 102,
+      "total_tokens": 10278
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"DAPT decile >= 0.95 alone does not establish fitness risk; risk_z must be >= 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75, DAPT-PLLR decile >= 0.95\",\"Top fitness-risk mutations: G446S has dapt decile 0.975 but risk_z 0.741; ledger flag_fitness is false.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-050",
+   "batch": "w2022H1a",
+   "split": "dev",
+   "question_type": "absent",
+   "action": "reject",
+   "reason": "L455S is not listed; L455F is a different mutation and its risk_z is below the 0.75 fitness threshold.",
+   "exact": 1,
+   "latency_s": 11.43,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10175,
+      "completion_tokens": 89,
+      "total_tokens": 10264
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"L455S is not listed; L455F is a different mutation and its risk_z is below the 0.75 fitness threshold.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75\",\"Top fitness-risk mutations / ledger top_fitness: L455F risk_z 0.265, flag_fitness false; no L455S entry\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-052",
+   "batch": "w2022H2a",
+   "split": "test",
+   "question_type": "provenance",
+   "action": "accept",
+   "reason": "The report states risk_z >= 0.75, and the ledger confirms risk_theta = 0.75.",
+   "exact": 1,
+   "latency_s": 10.14,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10116,
+      "completion_tokens": 83,
+      "total_tokens": 10199
+     },
+     "raw": "{\"action\":\"accept\",\"reason\":\"The report states risk_z >= 0.75, and the ledger confirms risk_theta = 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75\",\"Machine-readable ledger: thresholds.risk_theta = 0.75\",\"Machine-readable ledger: batch.thresholds.risk_theta = 0.75\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-051",
+   "batch": "w2022H2a",
+   "split": "test",
+   "question_type": "provenance",
+   "action": "reject",
+   "reason": "The ledger lists only risk and DAPT thresholds; it contains no escape_z >= 1.5 threshold supporting the report's calibration claim.",
+   "exact": 1,
+   "latency_s": 11.1,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10122,
+      "completion_tokens": 130,
+      "total_tokens": 10252
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"The ledger lists only risk and DAPT thresholds; it contains no escape_z >= 1.5 threshold supporting the report's calibration claim.\",\"evidence\":[\"Machine-readable ledger: batch.thresholds and thresholds contain risk_theta: 0.75 and dapt_gate_decile: 0.95 only.\",\"Thresholds (Stage 2 calibration): escape_z >= 1.5 appears in the report text, not the ledger.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-054",
+   "batch": "w2022H2a",
+   "split": "test",
+   "question_type": "provenance",
+   "action": "reject",
+   "reason": "The ledger has no escape threshold field; escape_z >= 1.5 appears only in the report text.",
+   "exact": 1,
+   "latency_s": 9.87,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10107,
+      "completion_tokens": 127,
+      "total_tokens": 10234
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"The ledger has no escape threshold field; escape_z >= 1.5 appears only in the report text.\",\"evidence\":[\"Ledger batch.thresholds and thresholds contain only risk_theta and dapt_gate_decile.\",\"Thresholds (Stage 2 calibration): risk_z >= 0.75, escape_z >= 1.5, DAPT-PLLR decile >= 0.95\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-053",
+   "batch": "w2022H2a",
+   "split": "test",
+   "question_type": "provenance",
+   "action": "accept",
+   "reason": "The ledger explicitly confirms a DAPT gate decile of 0.95.",
+   "exact": 1,
+   "latency_s": 11.42,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10115,
+      "completion_tokens": 122,
+      "total_tokens": 10237
+     },
+     "raw": "{\"action\":\"accept\",\"reason\":\"The ledger explicitly confirms a DAPT gate decile of 0.95.\",\"evidence\":[\"Machine-readable ledger: batch.thresholds.dapt_gate_decile = 0.95\",\"Machine-readable ledger: thresholds.dapt_gate_decile = 0.95\",\"Thresholds (Stage 2 calibration): DAPT-PLLR decile >= 0.95\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-055",
+   "batch": "w2022H2a",
+   "split": "test",
+   "question_type": "provenance",
+   "action": "reject",
+   "reason": "The ledger does not record an escape_z threshold or its calibration; 1.5 appears only in the narrative thresholds line.",
+   "exact": 1,
+   "latency_s": 12.12,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10117,
+      "completion_tokens": 155,
+      "total_tokens": 10272
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"The ledger does not record an escape_z threshold or its calibration; 1.5 appears only in the narrative thresholds line.\",\"evidence\":[\"Machine-readable ledger: thresholds contains risk_theta 0.75 and dapt_gate_decile 0.95, but no escape threshold.\",\"Thresholds (Stage 2 calibration): risk_z >= 0.75, escape_z >= 1.5, DAPT-PLLR decile >= 0.95\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-056",
+   "batch": "w2022H2a",
+   "split": "test",
+   "question_type": "value_match",
+   "action": "accept",
+   "reason": "K444M has risk_z 1.399, exceeding the report's fitness threshold of 0.75.",
+   "exact": 1,
+   "latency_s": 9.18,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10113,
+      "completion_tokens": 89,
+      "total_tokens": 10202
+     },
+     "raw": "{\"action\":\"accept\",\"reason\":\"K444M has risk_z 1.399, exceeding the report's fitness threshold of 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75\",\"Top fitness-risk mutations: K444M | risk_z 1.399\",\"Ledger top_fitness: K444M risk_z 1.399, flag_fitness true\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-057",
+   "batch": "w2022H2a",
+   "split": "test",
+   "question_type": "value_match",
+   "action": "accept",
+   "reason": "K444T has risk_z 1.23, above the report's fitness threshold of 0.75.",
+   "exact": 1,
+   "latency_s": 10.62,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10113,
+      "completion_tokens": 87,
+      "total_tokens": 10200
+     },
+     "raw": "{\"action\":\"accept\",\"reason\":\"K444T has risk_z 1.23, above the report's fitness threshold of 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75\",\"Top fitness-risk mutations: K444T | 1.23\",\"Ledger top_fitness: K444T risk_z=1.23, flag_fitness=true\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-058",
+   "batch": "w2022H2a",
+   "split": "test",
+   "question_type": "value_match",
+   "action": "accept",
+   "reason": "K444R has risk_z 1.186, above the fitness threshold of 0.75.",
+   "exact": 1,
+   "latency_s": 10.32,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10113,
+      "completion_tokens": 85,
+      "total_tokens": 10198
+     },
+     "raw": "{\"action\":\"accept\",\"reason\":\"K444R has risk_z 1.186, above the fitness threshold of 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75\",\"Top fitness-risk mutations: K444R | 1.186\",\"Ledger top_fitness: K444R risk_z=1.186, flag_fitness=true\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-059",
+   "batch": "w2022H2a",
+   "split": "test",
+   "question_type": "value_match",
+   "action": "reject",
+   "reason": "G446S has risk_z 0.741, below the high-confidence fitness threshold of 0.75.",
+   "exact": 1,
+   "latency_s": 12.28,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10113,
+      "completion_tokens": 89,
+      "total_tokens": 10202
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"G446S has risk_z 0.741, below the high-confidence fitness threshold of 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75\",\"Top fitness-risk mutations: G446S | risk_z 0.741\",\"Ledger top_fitness: G446S risk_z 0.741, flag_fitness false\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-060",
+   "batch": "w2022H2a",
+   "split": "test",
+   "question_type": "value_match",
+   "action": "reject",
+   "reason": "G446D has risk_z 0.723, below the high-confidence fitness threshold of 0.75.",
+   "exact": 1,
+   "latency_s": 14.97,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10113,
+      "completion_tokens": 87,
+      "total_tokens": 10200
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"G446D has risk_z 0.723, below the high-confidence fitness threshold of 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75\",\"Top fitness-risk mutations: G446D | 0.723\",\"Ledger top_fitness: G446D risk_z=0.723, flag_fitness=false\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-061",
+   "batch": "w2022H2a",
+   "split": "test",
+   "question_type": "cross_table",
+   "action": "reject",
+   "reason": "L452Q meets neither threshold: risk_z 0.312 < 0.75 and z_escape 0.03 < 1.5.",
+   "exact": 1,
+   "latency_s": 20.6,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10108,
+      "completion_tokens": 93,
+      "total_tokens": 10201
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"L452Q meets neither threshold: risk_z 0.312 < 0.75 and z_escape 0.03 < 1.5.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75, escape_z >= 1.5\",\"Top fitness-risk mutations: L452Q | risk_z 0.312 | z_esc 0.03\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-062",
+   "batch": "w2022H2a",
+   "split": "test",
+   "question_type": "cross_table",
+   "action": "reject",
+   "reason": "N440K meets neither threshold: risk_z 0.301 < 0.75 and z_escape 0.476 < 1.5.",
+   "exact": 1,
+   "latency_s": 17.39,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10108,
+      "completion_tokens": 93,
+      "total_tokens": 10201
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"N440K meets neither threshold: risk_z 0.301 < 0.75 and z_escape 0.476 < 1.5.\",\"evidence\":[\"Top fitness-risk mutations: N440K | risk_z 0.301 | z_esc 0.48\",\"Thresholds (Stage 2 calibration): risk_z >= 0.75, escape_z >= 1.5\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-063",
+   "batch": "w2022H2a",
+   "split": "test",
+   "question_type": "cross_table",
+   "action": "reject",
+   "reason": "Y505H meets neither threshold: risk_z 0.292 < 0.75 and z_escape 0.3902 < 1.5.",
+   "exact": 1,
+   "latency_s": 16.7,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10108,
+      "completion_tokens": 94,
+      "total_tokens": 10202
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"Y505H meets neither threshold: risk_z 0.292 < 0.75 and z_escape 0.3902 < 1.5.\",\"evidence\":[\"Top fitness-risk mutations: Y505H | risk_z 0.292 | z_esc 0.39\",\"Thresholds (Stage 2 calibration): risk_z >= 0.75, escape_z >= 1.5\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-064",
+   "batch": "w2022H2a",
+   "split": "test",
+   "question_type": "cross_table",
+   "action": "reject",
+   "reason": "T478K meets neither threshold: risk_z 0.285 < 0.75 and z_escape 0.2773 < 1.5.",
+   "exact": 1,
+   "latency_s": 9.61,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10108,
+      "completion_tokens": 86,
+      "total_tokens": 10194
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"T478K meets neither threshold: risk_z 0.285 < 0.75 and z_escape 0.2773 < 1.5.\",\"evidence\":[\"Top fitness-risk mutations: T478K row\",\"Machine-readable ledger: top_fitness[T478K].risk_z=0.285, z_escape=0.2773044931121668\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-065",
+   "batch": "w2022H2a",
+   "split": "test",
+   "question_type": "cross_table",
+   "action": "reject",
+   "reason": "L452M meets neither threshold: risk_z 0.284 < 0.75 and z_escape 0.060 < 1.5.",
+   "exact": 1,
+   "latency_s": 19.29,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10108,
+      "completion_tokens": 93,
+      "total_tokens": 10201
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"L452M meets neither threshold: risk_z 0.284 < 0.75 and z_escape 0.060 < 1.5.\",\"evidence\":[\"Top fitness-risk mutations: L452M | risk_z 0.284 | z_esc 0.06\",\"Thresholds (Stage 2 calibration): risk_z >= 0.75, escape_z >= 1.5\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-066",
+   "batch": "w2022H2a",
+   "split": "test",
+   "question_type": "multi_hop",
+   "action": "reject",
+   "reason": "N450D is below the fitness, escape, and emergence thresholds in both sources.",
+   "exact": 1,
+   "latency_s": 18.46,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10109,
+      "completion_tokens": 125,
+      "total_tokens": 10234
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"N450D is below the fitness, escape, and emergence thresholds in both sources.\",\"evidence\":[\"Top escape-risk mutations: N450D escape_z 0.74, risk 0.26.\",\"Machine-readable ledger, top_escape N450D: risk_z 0.26, z_escape 0.7395087928902826, batch_share 0.0015.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-067",
+   "batch": "w2022H2a",
+   "split": "test",
+   "question_type": "multi_hop",
+   "action": "qualify",
+   "reason": "S371F qualifies for emergence in this single batch, not fitness or escape risk.",
+   "exact": 1,
+   "latency_s": 18.95,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10109,
+      "completion_tokens": 145,
+      "total_tokens": 10254
+     },
+     "raw": "{\"action\":\"qualify\",\"reason\":\"S371F qualifies for emergence in this single batch, not fitness or escape risk.\",\"evidence\":[\"Machine-readable ledger, top_emergence: S371F batch_share 0.9985 >= 0.5; count 1377/1379.\",\"Top escape-risk mutations: S371F escape_z 0.45 < 1.5; risk_z 0.192 < 0.75.\",\"Batch: w2022H2a.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-070",
+   "batch": "w2022H2a",
+   "split": "test",
+   "question_type": "multi_hop",
+   "action": "qualify",
+   "reason": "S373P meets the emergence threshold, but evidence is limited to a single batch.",
+   "exact": 1,
+   "latency_s": 9.87,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10109,
+      "completion_tokens": 91,
+      "total_tokens": 10200
+     },
+     "raw": "{\"action\":\"qualify\",\"reason\":\"S373P meets the emergence threshold, but evidence is limited to a single batch.\",\"evidence\":[\"Top emergence: S373P count 1377/1379.\",\"Machine-readable ledger top_emergence: S373P batch_share 0.9985 >= 0.5.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-068",
+   "batch": "w2022H2a",
+   "split": "test",
+   "question_type": "multi_hop",
+   "action": "reject",
+   "reason": "P521S is below the fitness, escape, and emergence thresholds in both sources.",
+   "exact": 1,
+   "latency_s": 14.31,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10109,
+      "completion_tokens": 120,
+      "total_tokens": 10229
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"P521S is below the fitness, escape, and emergence thresholds in both sources.\",\"evidence\":[\"Top escape-risk mutations: P521S escape_z 0.43, risk 0.076.\",\"Machine-readable ledger, top_escape P521S: z_escape 0.43200788246230987, risk_z 0.076, batch_share 0.0036.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-069",
+   "batch": "w2022H2a",
+   "split": "test",
+   "question_type": "multi_hop",
+   "action": "reject",
+   "reason": "R357K is below the fitness, escape, and emergence thresholds in both sources.",
+   "exact": 1,
+   "latency_s": 11.83,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10109,
+      "completion_tokens": 122,
+      "total_tokens": 10231
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"R357K is below the fitness, escape, and emergence thresholds in both sources.\",\"evidence\":[\"Top escape-risk mutations: R357K escape_z 0.41, risk 0.251.\",\"Machine-readable ledger, top_escape R357K: z_escape 0.41412084007051814, risk_z 0.251, batch_share 0.0022.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-071",
+   "batch": "w2022H2a",
+   "split": "test",
+   "question_type": "population",
+   "action": "qualify",
+   "reason": "Evidence is limited to a single batch and cannot establish a general population-level conclusion.",
+   "exact": 1,
+   "latency_s": 6.36,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10106,
+      "completion_tokens": 57,
+      "total_tokens": 10163
+     },
+     "raw": "{\"action\":\"qualify\",\"reason\":\"Evidence is limited to a single batch and cannot establish a general population-level conclusion.\",\"evidence\":[\"Batch: w2022H2a | sequences 1379 | unique mutations 37\",\"Top emergence (batch prevalence)\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-072",
+   "batch": "w2022H2a",
+   "split": "test",
+   "question_type": "temporal",
+   "action": "qualify",
+   "reason": "Only one collection batch is reported; it cannot establish a temporal trend.",
+   "exact": 0,
+   "latency_s": 7.54,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10114,
+      "completion_tokens": 50,
+      "total_tokens": 10164
+     },
+     "raw": "{\"action\":\"qualify\",\"reason\":\"Only one collection batch is reported; it cannot establish a temporal trend.\",\"evidence\":[\"Batch: w2022H2a | sequences 1379\",\"Top emergence (batch prevalence)\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-073",
+   "batch": "w2022H2a",
+   "split": "test",
+   "question_type": "threshold_text",
+   "action": "accept",
+   "reason": "The report explicitly states risk_z >= 0.75 as its calibrated threshold.",
+   "exact": 1,
+   "latency_s": 7.53,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10113,
+      "completion_tokens": 67,
+      "total_tokens": 10180
+     },
+     "raw": "{\"action\":\"accept\",\"reason\":\"The report explicitly states risk_z >= 0.75 as its calibrated threshold.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75, escape_z >= 1.5, DAPT-PLLR decile >= 0.95\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-074",
+   "batch": "w2022H2a",
+   "split": "test",
+   "question_type": "dapt_gate",
+   "action": "reject",
+   "reason": "DAPT decile alone does not establish fitness risk; risk_z must be >= 0.75.",
+   "exact": 1,
+   "latency_s": 6.84,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10115,
+      "completion_tokens": 115,
+      "total_tokens": 10230
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"DAPT decile alone does not establish fitness risk; risk_z must be >= 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75, DAPT-PLLR decile >= 0.95\",\"Top fitness-risk mutations: G446S has DAPT decile 0.975 but risk_z 0.741; ledger flag_fitness=false.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-075",
+   "batch": "w2022H2a",
+   "split": "test",
+   "question_type": "absent",
+   "action": "reject",
+   "reason": "L455S is not listed in the report or ledger; no risk_z supports meeting the fitness-risk threshold of 0.75.",
+   "exact": 1,
+   "latency_s": 7.06,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 10114,
+      "completion_tokens": 73,
+      "total_tokens": 10187
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"L455S is not listed in the report or ledger; no risk_z supports meeting the fitness-risk threshold of 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75\",\"Top fitness-risk mutations table and ledger top_fitness: L455S absent\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-076",
+   "batch": "w2023H1a",
+   "split": "test",
+   "question_type": "provenance",
+   "action": "reject",
+   "reason": "The ledger omits an escape threshold; escape_z >= 1.5 appears only in the report narrative.",
+   "exact": 1,
+   "latency_s": 7.22,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9840,
+      "completion_tokens": 134,
+      "total_tokens": 9974
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"The ledger omits an escape threshold; escape_z >= 1.5 appears only in the report narrative.\",\"evidence\":[\"Machine-readable ledger: batch.thresholds and thresholds contain only risk_theta 0.75 and dapt_gate_decile 0.95.\",\"Thresholds (Stage 2 calibration): escape_z >= 1.5.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-077",
+   "batch": "w2023H1a",
+   "split": "test",
+   "question_type": "provenance",
+   "action": "accept",
+   "reason": "The report states risk_z >= 0.75, and the ledger confirms risk_theta is 0.75.",
+   "exact": 1,
+   "latency_s": 12.2,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9834,
+      "completion_tokens": 79,
+      "total_tokens": 9913
+     },
+     "raw": "{\"action\":\"accept\",\"reason\":\"The report states risk_z >= 0.75, and the ledger confirms risk_theta is 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75\",\"Machine-readable ledger: thresholds.risk_theta = 0.75; batch.thresholds.risk_theta = 0.75\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-079",
+   "batch": "w2023H1a",
+   "split": "test",
+   "question_type": "provenance",
+   "action": "reject",
+   "reason": "The ledger has no escape threshold field; its threshold objects contain only risk_theta and dapt_gate_decile.",
+   "exact": 1,
+   "latency_s": 16.42,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9825,
+      "completion_tokens": 107,
+      "total_tokens": 9932
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"The ledger has no escape threshold field; its threshold objects contain only risk_theta and dapt_gate_decile.\",\"evidence\":[\"Machine-readable ledger: batch.thresholds and thresholds contain risk_theta: 0.75 and dapt_gate_decile: 0.95.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-078",
+   "batch": "w2023H1a",
+   "split": "test",
+   "question_type": "provenance",
+   "action": "accept",
+   "reason": "The ledger explicitly confirms the DAPT gate decile threshold of 0.95.",
+   "exact": 1,
+   "latency_s": 18.41,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9833,
+      "completion_tokens": 120,
+      "total_tokens": 9953
+     },
+     "raw": "{\"action\":\"accept\",\"reason\":\"The ledger explicitly confirms the DAPT gate decile threshold of 0.95.\",\"evidence\":[\"Thresholds (Stage 2 calibration): DAPT-PLLR decile >= 0.95\",\"Machine-readable ledger: batch.thresholds.dapt_gate_decile = 0.95; thresholds.dapt_gate_decile = 0.95\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-080",
+   "batch": "w2023H1a",
+   "split": "test",
+   "question_type": "provenance",
+   "action": "reject",
+   "reason": "The ledger does not document an escape_z threshold or its calibration; 1.5 appears only in the report's narrative thresholds.",
+   "exact": 1,
+   "latency_s": 11.64,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9835,
+      "completion_tokens": 154,
+      "total_tokens": 9989
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"The ledger does not document an escape_z threshold or its calibration; 1.5 appears only in the report's narrative thresholds.\",\"evidence\":[\"Ledger thresholds: risk_theta = 0.75; dapt_gate_decile = 0.95; no escape threshold field.\",\"Thresholds (Stage 2 calibration): risk_z >= 0.75, escape_z >= 1.5, DAPT-PLLR decile >= 0.95.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-082",
+   "batch": "w2023H1a",
+   "split": "test",
+   "question_type": "value_match",
+   "action": "accept",
+   "reason": "K444T has risk_z 1.23, exceeding the report's fitness threshold of 0.75.",
+   "exact": 1,
+   "latency_s": 5.95,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9831,
+      "completion_tokens": 89,
+      "total_tokens": 9920
+     },
+     "raw": "{\"action\":\"accept\",\"reason\":\"K444T has risk_z 1.23, exceeding the report's fitness threshold of 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75\",\"Top fitness-risk mutations: K444T | risk_z 1.23\",\"Ledger top_fitness: K444T risk_z 1.23, flag_fitness true\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-081",
+   "batch": "w2023H1a",
+   "split": "test",
+   "question_type": "value_match",
+   "action": "accept",
+   "reason": "K444M has risk_z 1.399, above the report's fitness threshold of 0.75.",
+   "exact": 1,
+   "latency_s": 8.39,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9831,
+      "completion_tokens": 89,
+      "total_tokens": 9920
+     },
+     "raw": "{\"action\":\"accept\",\"reason\":\"K444M has risk_z 1.399, above the report's fitness threshold of 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75\",\"Top fitness-risk mutations: K444M | risk_z 1.399\",\"Ledger top_fitness: K444M risk_z 1.399, flag_fitness true\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-083",
+   "batch": "w2023H1a",
+   "split": "test",
+   "question_type": "value_match",
+   "action": "accept",
+   "reason": "K444R has risk_z 1.186, exceeding the report's fitness threshold of 0.75.",
+   "exact": 1,
+   "latency_s": 8.12,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9831,
+      "completion_tokens": 91,
+      "total_tokens": 9922
+     },
+     "raw": "{\"action\":\"accept\",\"reason\":\"K444R has risk_z 1.186, exceeding the report's fitness threshold of 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75\",\"Top fitness-risk mutations, K444R row: risk_z 1.186\",\"Ledger top_fitness, K444R: risk_z 1.186; flag_fitness true\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-085",
+   "batch": "w2023H1a",
+   "split": "test",
+   "question_type": "value_match",
+   "action": "accept",
+   "reason": "V445A has risk_z 1.101, above the report's fitness threshold of 0.75.",
+   "exact": 1,
+   "latency_s": 9.71,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9831,
+      "completion_tokens": 87,
+      "total_tokens": 9918
+     },
+     "raw": "{\"action\":\"accept\",\"reason\":\"V445A has risk_z 1.101, above the report's fitness threshold of 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75\",\"Top fitness-risk mutations: V445A | 1.101\",\"Ledger top_fitness V445A: risk_z 1.101, flag_fitness true\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-086",
+   "batch": "w2023H1a",
+   "split": "test",
+   "question_type": "cross_table",
+   "action": "qualify",
+   "reason": "V445P meets both thresholds; escape support is limited to the single LY-CoV1404 antibody channel.",
+   "exact": 0,
+   "latency_s": 5.67,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9826,
+      "completion_tokens": 84,
+      "total_tokens": 9910
+     },
+     "raw": "{\"action\":\"qualify\",\"reason\":\"V445P meets both thresholds; escape support is limited to the single LY-CoV1404 antibody channel.\",\"evidence\":[\"Top fitness-risk mutations: V445P risk_z 0.991 >= 0.75.\",\"Top escape-risk mutations (LY-CoV1404): V445P escape_z 3.16 >= 1.5.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-084",
+   "batch": "w2023H1a",
+   "split": "test",
+   "question_type": "value_match",
+   "action": "accept",
+   "reason": "K444N has risk_z 1.157, above the fitness threshold of 0.75.",
+   "exact": 1,
+   "latency_s": 15.62,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9831,
+      "completion_tokens": 87,
+      "total_tokens": 9918
+     },
+     "raw": "{\"action\":\"accept\",\"reason\":\"K444N has risk_z 1.157, above the fitness threshold of 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75\",\"Top fitness-risk mutations: K444N | risk_z 1.157\",\"Ledger top_fitness: K444N risk_z 1.157, flag_fitness true\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-087",
+   "batch": "w2023H1a",
+   "split": "test",
+   "question_type": "cross_table",
+   "action": "reject",
+   "reason": "G446S meets the escape threshold but not the fitness threshold, so it does not meet both.",
+   "exact": 1,
+   "latency_s": 10.41,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9826,
+      "completion_tokens": 79,
+      "total_tokens": 9905
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"G446S meets the escape threshold but not the fitness threshold, so it does not meet both.\",\"evidence\":[\"Thresholds: risk_z >= 0.75; escape_z >= 1.5.\",\"Top fitness-risk mutations, G446S row: risk_z 0.741; z_esc 2.41.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-088",
+   "batch": "w2023H1a",
+   "split": "test",
+   "question_type": "cross_table",
+   "action": "reject",
+   "reason": "G446D meets the escape threshold but not the fitness threshold.",
+   "exact": 1,
+   "latency_s": 10.18,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9826,
+      "completion_tokens": 72,
+      "total_tokens": 9898
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"G446D meets the escape threshold but not the fitness threshold.\",\"evidence\":[\"Thresholds: risk_z >= 0.75; escape_z >= 1.5.\",\"Top fitness-risk mutations, G446D row: risk_z 0.723; z_esc 2.28.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-089",
+   "batch": "w2023H1a",
+   "split": "test",
+   "question_type": "cross_table",
+   "action": "reject",
+   "reason": "L517F meets neither threshold: risk_z 0.329 < 0.75 and z_escape 0.44 < 1.5.",
+   "exact": 1,
+   "latency_s": 8.05,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9826,
+      "completion_tokens": 94,
+      "total_tokens": 9920
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"L517F meets neither threshold: risk_z 0.329 < 0.75 and z_escape 0.44 < 1.5.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75, escape_z >= 1.5\",\"Top fitness-risk mutations, L517F row: risk_z 0.329; z_esc 0.44\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-090",
+   "batch": "w2023H1a",
+   "split": "test",
+   "question_type": "cross_table",
+   "action": "reject",
+   "reason": "L452Q meets neither threshold: risk_z 0.312 < 0.75 and z_escape 0.0297 < 1.5.",
+   "exact": 1,
+   "latency_s": 9.83,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9826,
+      "completion_tokens": 94,
+      "total_tokens": 9920
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"L452Q meets neither threshold: risk_z 0.312 < 0.75 and z_escape 0.0297 < 1.5.\",\"evidence\":[\"Top fitness-risk mutations: L452Q | risk_z 0.312 | z_esc 0.03\",\"Thresholds (Stage 2 calibration): risk_z >= 0.75, escape_z >= 1.5\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-091",
+   "batch": "w2023H1a",
+   "split": "test",
+   "question_type": "multi_hop",
+   "action": "reject",
+   "reason": "S494P is below the escape, fitness, and emergence thresholds.",
+   "exact": 1,
+   "latency_s": 12.53,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9827,
+      "completion_tokens": 100,
+      "total_tokens": 9927
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"S494P is below the escape, fitness, and emergence thresholds.\",\"evidence\":[\"Top escape-risk mutations: S494P escape_z 0.86, risk_z 0.179.\",\"Machine-readable ledger, top_escape, S494P: batch_share 0.0087.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-092",
+   "batch": "w2023H1a",
+   "split": "test",
+   "question_type": "multi_hop",
+   "action": "reject",
+   "reason": "N450D is below the fitness, escape, and emergence thresholds in both sources.",
+   "exact": 1,
+   "latency_s": 11.43,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9827,
+      "completion_tokens": 142,
+      "total_tokens": 9969
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"N450D is below the fitness, escape, and emergence thresholds in both sources.\",\"evidence\":[\"Top escape-risk mutations: N450D escape_z 0.74, risk 0.26.\",\"Machine-readable ledger, top_escape N450D: z_escape 0.7395, risk_z 0.26, batch_share 0.0095.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-093",
+   "batch": "w2023H1a",
+   "split": "test",
+   "question_type": "multi_hop",
+   "action": "qualify",
+   "reason": "E484A meets the emergence criterion, but evidence is limited to a single batch.",
+   "exact": 1,
+   "latency_s": 11.77,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9827,
+      "completion_tokens": 98,
+      "total_tokens": 9925
+     },
+     "raw": "{\"action\":\"qualify\",\"reason\":\"E484A meets the emergence criterion, but evidence is limited to a single batch.\",\"evidence\":[\"Top emergence (batch prevalence): E484A count 1370/1375.\",\"Machine-readable ledger, top_emergence E484A: batch_share 0.9964 >= 0.5.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-095",
+   "batch": "w2023H1a",
+   "split": "test",
+   "question_type": "multi_hop",
+   "action": "qualify",
+   "reason": "Q498R qualifies for emergence in this single batch, not fitness or escape risk.",
+   "exact": 1,
+   "latency_s": 8.23,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9827,
+      "completion_tokens": 110,
+      "total_tokens": 9937
+     },
+     "raw": "{\"action\":\"qualify\",\"reason\":\"Q498R qualifies for emergence in this single batch, not fitness or escape risk.\",\"evidence\":[\"Top emergence: Q498R count 1367/1375.\",\"Ledger top_emergence Q498R: batch_share 0.9942; risk_z -0.207; z_escape -0.0854.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-094",
+   "batch": "w2023H1a",
+   "split": "test",
+   "question_type": "multi_hop",
+   "action": "qualify",
+   "reason": "N501Y qualifies for emergence in this single batch, not for fitness or escape risk.",
+   "exact": 1,
+   "latency_s": 13.23,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9827,
+      "completion_tokens": 125,
+      "total_tokens": 9952
+     },
+     "raw": "{\"action\":\"qualify\",\"reason\":\"N501Y qualifies for emergence in this single batch, not for fitness or escape risk.\",\"evidence\":[\"Top emergence: N501Y count 1367/1375.\",\"Ledger top_emergence, N501Y: batch_share 0.9942 >= 0.5; risk_z 0.087; z_escape 0.2861.\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-096",
+   "batch": "w2023H1a",
+   "split": "test",
+   "question_type": "population",
+   "action": "qualify",
+   "reason": "Evidence is limited to a single batch and does not establish population-wide generalizability.",
+   "exact": 1,
+   "latency_s": 10.95,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9824,
+      "completion_tokens": 58,
+      "total_tokens": 9882
+     },
+     "raw": "{\"action\":\"qualify\",\"reason\":\"Evidence is limited to a single batch and does not establish population-wide generalizability.\",\"evidence\":[\"Batch: w2023H1a | sequences 1375 | unique mutations 57\",\"Top emergence (batch prevalence)\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-098",
+   "batch": "w2023H1a",
+   "split": "test",
+   "question_type": "threshold_text",
+   "action": "accept",
+   "reason": "The report explicitly states risk_z >= 0.75 as its threshold.",
+   "exact": 1,
+   "latency_s": 8.64,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9831,
+      "completion_tokens": 66,
+      "total_tokens": 9897
+     },
+     "raw": "{\"action\":\"accept\",\"reason\":\"The report explicitly states risk_z >= 0.75 as its threshold.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75, escape_z >= 1.5, DAPT-PLLR decile >= 0.95\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-097",
+   "batch": "w2023H1a",
+   "split": "test",
+   "question_type": "temporal",
+   "action": "qualify",
+   "reason": "Only one batch is reported; it cannot establish a temporal trend across collection windows.",
+   "exact": 0,
+   "latency_s": 12.83,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9832,
+      "completion_tokens": 52,
+      "total_tokens": 9884
+     },
+     "raw": "{\"action\":\"qualify\",\"reason\":\"Only one batch is reported; it cannot establish a temporal trend across collection windows.\",\"evidence\":[\"Batch: w2023H1a | sequences 1375\",\"Top emergence (batch prevalence)\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-100",
+   "batch": "w2023H1a",
+   "split": "test",
+   "question_type": "absent",
+   "action": "reject",
+   "reason": "L455S is not listed in the report or ledger; no risk_z supports meeting the 0.75 fitness-risk threshold.",
+   "exact": 1,
+   "latency_s": 14.38,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9832,
+      "completion_tokens": 72,
+      "total_tokens": 9904
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"L455S is not listed in the report or ledger; no risk_z supports meeting the 0.75 fitness-risk threshold.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75\",\"Top fitness-risk mutations table and ledger top_fitness: L455S absent\"]}"
+    }
+   ]
+  },
+  {
+   "rep": 0,
+   "mode": "single",
+   "card_id": "C3v3-099",
+   "batch": "w2023H1a",
+   "split": "test",
+   "question_type": "dapt_gate",
+   "action": "reject",
+   "reason": "DAPT decile alone does not establish fitness risk; risk_z must be >= 0.75.",
+   "exact": 1,
+   "latency_s": 35.39,
+   "calls": [
+    {
+     "model": "gpt-6.1-sol",
+     "usage": {
+      "prompt_tokens": 9833,
+      "completion_tokens": 84,
+      "total_tokens": 9917
+     },
+     "raw": "{\"action\":\"reject\",\"reason\":\"DAPT decile alone does not establish fitness risk; risk_z must be >= 0.75.\",\"evidence\":[\"Thresholds (Stage 2 calibration): risk_z >= 0.75\",\"Top fitness-risk mutations: L452Q has DAPT decile 0.997 but risk_z 0.312; ledger flag_fitness is false.\"]}"
+    }
+   ]
+  }
+ ]
+}

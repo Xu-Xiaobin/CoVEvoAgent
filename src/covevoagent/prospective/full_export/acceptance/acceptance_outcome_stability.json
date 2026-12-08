@@ -1,0 +1,50 @@
+{
+ "n_thin": 3145,
+ "n_full": 131381,
+ "outcome_stability_spearman": 0.6605041400711068,
+ "hits": {
+  "thin": 58,
+  "full": 59,
+  "both": 58,
+  "only_thin": 0,
+  "only_full": 1
+ },
+ "zeros": {
+  "thin": 449,
+  "full": 211
+ },
+ "distinct_obs": {
+  "thin": 58,
+  "full": 106
+ },
+ "segments": {
+  "head_top100_prevalence": {
+   "n": 100,
+   "hits_thin": 35,
+   "hits_full": 35,
+   "outcome_stability_spearman": 0.8868248175152947,
+   "prevalence_rho": {
+    "thin": 0.6349656792400781,
+    "full": 0.6509777935719414
+   },
+   "dapt_rho": {
+    "thin": 0.28767294878195493,
+    "full": 0.4030756633255936
+   }
+  },
+  "tail_other452": {
+   "n": 452,
+   "hits_thin": 23,
+   "hits_full": 24,
+   "outcome_stability_spearman": 0.5705234285552655,
+   "prevalence_rho": {
+    "thin": -0.03130025953363576,
+    "full": -0.09395400328571162
+   },
+   "dapt_rho": {
+    "thin": 0.1704904542622783,
+    "full": 0.21756632425206204
+   }
+  }
+ }
+}

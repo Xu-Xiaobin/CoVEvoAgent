@@ -1,0 +1,57 @@
+experiment:
+  name: covevo_le2021_06
+  seed: 42
+  output_dir: ${OUT}/covevo/le2021_06
+  report_to: tensorboard
+model:
+  model_name_or_path: "${ESM2}"
+  bf16: true
+  gradient_checkpointing: true
+data:
+  rbd_start_1based: 319
+dms:
+  train_file: ${DATA}/prepared/le2021_06/dms_v3_le2021_06_train.dapt_final.tsv
+  valid_file: ${DATA}/prepared/le2021_06/dms_v3_le2021_06_valid.dapt_final.tsv
+  test_file: ${DATA}/prepared/le2021_06/dms_v3_le2021_06_test.dapt_final.tsv
+  wt_sequence_column: augmented_wt_sequence
+  mutant_sequence_column: sequence
+  score_column: score
+  assay_name_column: assay_name
+  target_column: target
+  position_column: position
+  normalize_labels_by_assay: true
+  max_length: 225
+lora:
+  enabled: true
+  init_adapter_path: ${MODELS}/checkpoints/dapt_rbd_2022
+covevo:
+  local_window: 8
+  assay_embedding_dim: 16
+  target_embedding_dim: 16
+  fusion_hidden_dim: 512
+  head_dropout: 0.1
+  feature_columns: [dapt_pllr, raw_esm_pllr, delta_pllr_dapt_minus_raw, delta_charge, delta_hydrophobicity, delta_volume, delta_polarity, is_to_proline, is_to_glycine, is_to_cysteine, is_rbm]
+  regression_weight: 1.0
+  focal_weight: 0.2
+  focal_gamma: 2.0
+  top_quantile: 0.10
+  ranking_weight: 0.1
+  ranking_margin: 0.1
+training:
+  num_train_epochs: 10
+  learning_rate: 1.0e-4
+  per_device_train_batch_size: 8
+  per_device_eval_batch_size: 16
+  gradient_accumulation_steps: 4
+  logging_steps: 10
+  eval_steps: 100
+  save_steps: 100
+  save_total_limit: 3
+  dataloader_num_workers: 8
+validation:
+  early_stopping_metric: loss
+  early_stopping_patience: 5
+  greater_is_better: false
+distributed:
+  use_deepspeed: false
+  ddp_find_unused_parameters: true

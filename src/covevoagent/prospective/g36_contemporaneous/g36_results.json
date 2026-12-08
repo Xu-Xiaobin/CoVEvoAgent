@@ -1,0 +1,599 @@
+{
+ "design": {
+  "question": "does the frozen ranking add anything to carry-forward prevalence when the candidate universe is defined by contemporaneous observations (so the 2026 risers are in-universe)?",
+  "rung": 3,
+  "windows": {
+   "W1": [
+    "2025-07-10",
+    "2025-12-31"
+   ],
+   "W2_primary": [
+    "2026-01-01",
+    "2026-07-31"
+   ],
+   "W2_full": [
+    "2026-01-01",
+    "2026-09-01"
+   ],
+   "W1_secondary": [
+    "2025-07-10",
+    "2025-09-30"
+   ],
+   "W2_secondary": [
+    "2025-10-01",
+    "2026-07-31"
+   ]
+  },
+  "n_sequences": {
+   "W1": 94898,
+   "W2_primary": 34765,
+   "W2_full": 36483
+  },
+  "n_mutations": {
+   "W1": 952,
+   "rare_cohort": 856
+  },
+  "availability": "week-marginal expected visibility P(lag <= wk(T)-c | c) from the G29 lag table",
+  "effective_W1_sample_size": 75347.6,
+  "rare_rule": "weighted W1 frequency < 0.01",
+  "growth_rule": "logit slope over the last 8 weeks of W1, clamped to \u00b11.5",
+  "blocks": {
+   "rule": "phi >= 0.9 co-occurrence over W1 sequences (union-find)",
+   "n_blocks": 467,
+   "largest": 84,
+   "sizes_top10": [
+    84,
+    53,
+    52,
+    37,
+    35,
+    29,
+    27,
+    25,
+    23,
+    21
+   ]
+  }
+ },
+ "strata": {
+  "universe_952": {
+   "n": 952,
+   "base_rate_ge1pct": 0.11764705882352941,
+   "base_rate_ge10pct": 0.09033613445378151,
+   "spearman": {
+    "dapt_pllr": 0.1948,
+    "v3_fitness_z": 0.0671,
+    "v3_composite_z": 0.1188,
+    "raw_pllr": 0.0331,
+    "freq_w1": 0.6989,
+    "growth": -0.4683,
+    "max_weekly_w1": 0.6026
+   },
+   "p_at_k_ge1pct": {
+    "dapt_pllr": {
+     "10": 0.7,
+     "20": 0.35,
+     "50": 0.24
+    },
+    "v3_fitness_z": {
+     "10": 0.3,
+     "20": 0.3,
+     "50": 0.18
+    },
+    "v3_composite_z": {
+     "10": 0.2,
+     "20": 0.4,
+     "50": 0.26
+    },
+    "raw_pllr": {
+     "10": 0.1,
+     "20": 0.05,
+     "50": 0.12
+    },
+    "freq_w1": {
+     "10": 1.0,
+     "20": 1.0,
+     "50": 1.0
+    },
+    "growth": {
+     "10": 0.0,
+     "20": 0.0,
+     "50": 0.0
+    },
+    "max_weekly_w1": {
+     "10": 1.0,
+     "20": 1.0,
+     "50": 1.0
+    }
+   },
+   "p_at_k_ge10pct": {
+    "dapt_pllr": {
+     "10": 0.7,
+     "20": 0.35,
+     "50": 0.16
+    },
+    "v3_fitness_z": {
+     "10": 0.3,
+     "20": 0.25,
+     "50": 0.14
+    },
+    "v3_composite_z": {
+     "10": 0.1,
+     "20": 0.3,
+     "50": 0.22
+    },
+    "raw_pllr": {
+     "10": 0.1,
+     "20": 0.05,
+     "50": 0.1
+    },
+    "freq_w1": {
+     "10": 1.0,
+     "20": 1.0,
+     "50": 1.0
+    },
+    "growth": {
+     "10": 0.0,
+     "20": 0.0,
+     "50": 0.0
+    },
+    "max_weekly_w1": {
+     "10": 1.0,
+     "20": 1.0,
+     "50": 1.0
+    }
+   }
+  },
+  "rare_cohort": {
+   "n": 856,
+   "base_rate_ge1pct": 0.01985981308411215,
+   "base_rate_ge10pct": 0.0011682242990654205,
+   "spearman": {
+    "dapt_pllr": 0.2063,
+    "v3_fitness_z": 0.0647,
+    "v3_composite_z": 0.124,
+    "raw_pllr": 0.0353,
+    "freq_w1": 0.5748,
+    "growth": -0.1165,
+    "max_weekly_w1": 0.4378
+   },
+   "p_at_k_ge1pct": {
+    "dapt_pllr": {
+     "10": 0.1,
+     "20": 0.15,
+     "50": 0.06
+    },
+    "v3_fitness_z": {
+     "10": 0.0,
+     "20": 0.0,
+     "50": 0.0
+    },
+    "v3_composite_z": {
+     "10": 0.1,
+     "20": 0.05,
+     "50": 0.02
+    },
+    "raw_pllr": {
+     "10": 0.0,
+     "20": 0.0,
+     "50": 0.02
+    },
+    "freq_w1": {
+     "10": 0.8,
+     "20": 0.75,
+     "50": 0.32
+    },
+    "growth": {
+     "10": 0.0,
+     "20": 0.0,
+     "50": 0.0
+    },
+    "max_weekly_w1": {
+     "10": 1.0,
+     "20": 0.7,
+     "50": 0.34
+    }
+   },
+   "p_at_k_ge10pct": {
+    "dapt_pllr": {
+     "10": 0.1,
+     "20": 0.05,
+     "50": 0.02
+    },
+    "v3_fitness_z": {
+     "10": 0.0,
+     "20": 0.0,
+     "50": 0.0
+    },
+    "v3_composite_z": {
+     "10": 0.0,
+     "20": 0.0,
+     "50": 0.0
+    },
+    "raw_pllr": {
+     "10": 0.0,
+     "20": 0.0,
+     "50": 0.0
+    },
+    "freq_w1": {
+     "10": 0.1,
+     "20": 0.05,
+     "50": 0.02
+    },
+    "growth": {
+     "10": 0.0,
+     "20": 0.0,
+     "50": 0.0
+    },
+    "max_weekly_w1": {
+     "10": 0.1,
+     "20": 0.05,
+     "50": 0.02
+    }
+   }
+  },
+  "already_common": {
+   "n": 96,
+   "base_rate_ge1pct": 0.9895833333333334,
+   "base_rate_ge10pct": 0.8854166666666666,
+   "spearman": {
+    "dapt_pllr": 0.1156,
+    "v3_fitness_z": 0.0517,
+    "v3_composite_z": -0.0524,
+    "raw_pllr": -0.0218,
+    "freq_w1": 0.9528,
+    "growth": -0.9034,
+    "max_weekly_w1": 0.9491
+   },
+   "p_at_k_ge1pct": {
+    "dapt_pllr": {
+     "10": 1.0,
+     "20": 1.0,
+     "50": 0.98
+    },
+    "v3_fitness_z": {
+     "10": 1.0,
+     "20": 1.0,
+     "50": 0.98
+    },
+    "v3_composite_z": {
+     "10": 1.0,
+     "20": 1.0,
+     "50": 1.0
+    },
+    "raw_pllr": {
+     "10": 1.0,
+     "20": 1.0,
+     "50": 0.98
+    },
+    "freq_w1": {
+     "10": 1.0,
+     "20": 1.0,
+     "50": 1.0
+    },
+    "growth": {
+     "10": 0.9,
+     "20": 0.95,
+     "50": 0.98
+    },
+    "max_weekly_w1": {
+     "10": 1.0,
+     "20": 1.0,
+     "50": 1.0
+    }
+   },
+   "p_at_k_ge10pct": {
+    "dapt_pllr": {
+     "10": 0.8,
+     "20": 0.9,
+     "50": 0.8
+    },
+    "v3_fitness_z": {
+     "10": 0.8,
+     "20": 0.85,
+     "50": 0.84
+    },
+    "v3_composite_z": {
+     "10": 0.9,
+     "20": 0.85,
+     "50": 0.86
+    },
+    "raw_pllr": {
+     "10": 1.0,
+     "20": 0.95,
+     "50": 0.9
+    },
+    "freq_w1": {
+     "10": 1.0,
+     "20": 1.0,
+     "50": 1.0
+    },
+    "growth": {
+     "10": 0.3,
+     "20": 0.45,
+     "50": 0.78
+    },
+    "max_weekly_w1": {
+     "10": 1.0,
+     "20": 1.0,
+     "50": 1.0
+    }
+   }
+  }
+ },
+ "primary_P1": {
+  "definition": "rare cohort: Spearman(dapt_pllr, W2 freq) - Spearman(carry-forward, W2 freq)",
+  "primary": {
+   "mean": -0.35785944385336427,
+   "ci95": [
+    -0.49762970419743485,
+    -0.12234094946987151
+   ],
+   "n_resamples": 2000,
+   "point": -0.3685,
+   "significant_positive": false,
+   "model_rho": 0.2063,
+   "carry_rho": 0.5748
+  },
+  "secondary_rankings": {
+   "v3_fitness_z": {
+    "mean": -0.5038440525070506,
+    "ci95": [
+     -0.6225071593780818,
+     -0.33445748364807093
+    ],
+    "n_resamples": 2000,
+    "point": -0.5101,
+    "significant_positive": false,
+    "model_rho": 0.0647,
+    "carry_rho": 0.5748
+   },
+   "v3_composite_z": {
+    "mean": -0.4440587897086871,
+    "ci95": [
+     -0.5588432845879944,
+     -0.275177299817477
+    ],
+    "n_resamples": 2000,
+    "point": -0.4508,
+    "significant_positive": false,
+    "model_rho": 0.124,
+    "carry_rho": 0.5748
+   },
+   "raw_pllr": {
+    "mean": -0.5324893294221683,
+    "ci95": [
+     -0.6412869859846914,
+     -0.3793651983219921
+    ],
+    "n_resamples": 2000,
+    "point": -0.5395,
+    "significant_positive": false,
+    "model_rho": 0.0353,
+    "carry_rho": 0.5748
+   }
+  },
+  "universe_stratum": {
+   "mean": -0.495719708653674,
+   "ci95": [
+    -0.6545818526280501,
+    -0.2299434342701287
+   ],
+   "n_resamples": 2000,
+   "point": -0.5041,
+   "significant_positive": false,
+   "model_rho": 0.1948,
+   "carry_rho": 0.6989
+  }
+ },
+ "sensitivities": {
+  "unweighted_carry_forward": {
+   "mean": -0.3742234357043326,
+   "ci95": [
+    -0.5189611796205722,
+    -0.15297872000454574
+   ],
+   "n_resamples": 2000,
+   "point": -0.3833,
+   "significant_positive": false,
+   "model_rho": 0.2063,
+   "carry_rho": 0.5895
+  },
+  "full_W2_window": {
+   "mean": -0.35442829086003313,
+   "ci95": [
+    -0.494190763277386,
+    -0.11944721320036504
+   ],
+   "n_resamples": 2000,
+   "point": -0.365,
+   "significant_positive": false,
+   "model_rho": 0.2076,
+   "carry_rho": 0.5727
+  },
+  "gain_outcome": {
+   "mean": -0.028219520058575986,
+   "ci95": [
+    -0.23288463314841545,
+    0.27099818380034074
+   ],
+   "n_resamples": 2000,
+   "point": -0.0343,
+   "significant_positive": false,
+   "model_rho": 0.1852,
+   "carry_rho": 0.2195
+  }
+ },
+ "stratified_outcomes_rare_cohort": {
+  "appearance_ge1_sequence": 377,
+  "ge1pct": 17,
+  "ge10pct": 1,
+  "dominance_ge50pct_in_a_month": 0
+ },
+ "ceiling_diagnostic": {
+  "n_mutations_observed_W2": 579,
+  "n_risers_ge1pct_in_W2": 112,
+  "n_risers_already_observed_in_W1": 112,
+  "share_risers_in_universe": 1.0,
+  "risers_out_of_universe": []
+ },
+ "secondary_origin": {
+  "T": "2025-09-30",
+  "n_rare": 737,
+  "P1_dapt_pllr": {
+   "mean": -0.41434562041469514,
+   "ci95": [
+    -0.506367038317719,
+    -0.29005539005467695
+   ],
+   "n_resamples": 2000,
+   "significant_positive": false,
+   "point": -0.4265,
+   "model_rho": 0.2281,
+   "carry_rho": 0.6546,
+   "n": 737
+  },
+  "P1_v3_composite_z": {
+   "mean": -0.5469937764314593,
+   "ci95": [
+    -0.6334279133629765,
+    -0.43879044765647474
+   ],
+   "n_resamples": 2000,
+   "significant_positive": false,
+   "point": -0.5561,
+   "model_rho": 0.0985,
+   "carry_rho": 0.6546,
+   "n": 737
+  }
+ },
+ "stop_loss": {
+  "L1_primary_increment_le0_or_ci_includes_0": true,
+  "L2_no_model_p_at_10_above_carry_forward": true,
+  "L3_ceiling_diagnostic_below_50pct": false,
+  "p_at_10": {
+   "dapt_pllr": 0.1,
+   "v3_fitness_z": 0.0,
+   "v3_composite_z": 0.1,
+   "raw_pllr": 0.0,
+   "carry_forward": 0.8
+  }
+ },
+ "verdict": "stop-loss: the frozen ranking does NOT add information beyond carry-forward prevalence on a contemporaneous universe",
+ "top10": {
+  "model_dapt_pllr": [
+   {
+    "mutation": "L452R",
+    "score": -2.90625,
+    "freq_w1": 0.006987,
+    "freq_w2": 0.113821
+   },
+   {
+    "mutation": "N439K",
+    "score": -3.3125,
+    "freq_w1": 7e-05,
+    "freq_w2": 0.000805
+   },
+   {
+    "mutation": "S494P",
+    "score": -4.84375,
+    "freq_w1": 2.7e-05,
+    "freq_w2": 2.9e-05
+   },
+   {
+    "mutation": "A520S",
+    "score": -6.03125,
+    "freq_w1": 0.000109,
+    "freq_w2": 0.000115
+   },
+   {
+    "mutation": "V382L",
+    "score": -6.28125,
+    "freq_w1": 7.1e-05,
+    "freq_w2": 2.9e-05
+   },
+   {
+    "mutation": "P384L",
+    "score": -6.875,
+    "freq_w1": 7.2e-05,
+    "freq_w2": 2.9e-05
+   },
+   {
+    "mutation": "V367F",
+    "score": -7.15625,
+    "freq_w1": 1.2e-05,
+    "freq_w2": 5.8e-05
+   },
+   {
+    "mutation": "T323I",
+    "score": -7.25,
+    "freq_w1": 0.000514,
+    "freq_w2": 0.000805
+   },
+   {
+    "mutation": "R357K",
+    "score": -7.3125,
+    "freq_w1": 3.9e-05,
+    "freq_w2": 8.6e-05
+   },
+   {
+    "mutation": "A411S",
+    "score": -7.34375,
+    "freq_w1": 1.2e-05,
+    "freq_w2": 0.0
+   }
+  ],
+  "carry_forward": [
+   {
+    "mutation": "T376N",
+    "freq_w1": 0.009223,
+    "freq_w2": 0.010873
+   },
+   {
+    "mutation": "T478E",
+    "freq_w1": 0.008191,
+    "freq_w2": 0.016194
+   },
+   {
+    "mutation": "L452R",
+    "freq_w1": 0.006987,
+    "freq_w2": 0.113821
+   },
+   {
+    "mutation": "V483E",
+    "freq_w1": 0.006869,
+    "freq_w2": 0.013634
+   },
+   {
+    "mutation": "N440R",
+    "freq_w1": 0.004897,
+    "freq_w2": 0.095498
+   },
+   {
+    "mutation": "T376S",
+    "freq_w1": 0.004154,
+    "freq_w2": 0.001927
+   },
+   {
+    "mutation": "G504Y",
+    "freq_w1": 0.003166,
+    "freq_w2": 0.002042
+   },
+   {
+    "mutation": "I326V",
+    "freq_w1": 0.002895,
+    "freq_w2": 0.093888
+   },
+   {
+    "mutation": "G339Y",
+    "freq_w1": 0.002299,
+    "freq_w2": 0.090436
+   },
+   {
+    "mutation": "V445A",
+    "freq_w1": 0.002167,
+    "freq_w2": 0.090608
+   }
+  ]
+ }
+}

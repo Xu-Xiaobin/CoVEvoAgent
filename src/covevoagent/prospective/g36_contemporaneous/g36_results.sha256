@@ -1,0 +1,10 @@
+# Regenerated for the public release.
+#   original manifest sha256: 431d57cd547fffbd3bd0c14fd45f6d4c6f63f5abd9f93ce35beb690d0b99003b
+#   entries re-pointed at their location in this release and re-hashed.
+#   Files that are not distributed here are kept as explicit NOT_SHIPPED
+#   lines with the reason, so no entry is silently dropped.
+#   Scientific payloads (frozen prediction JSONs, result JSONs) are
+#   byte-identical to the originals; only file locators changed.
+# G36 evaluation determinism (added 2026-09-15 after the L5 v2 run flagged the unsupported claim, scoring label S16)
+# The evaluation was run twice on the frozen inputs; the second run overwrote the first and both hashes are identical.
+NOT_SHIPPED  g36_results.json  (not present in the public release)

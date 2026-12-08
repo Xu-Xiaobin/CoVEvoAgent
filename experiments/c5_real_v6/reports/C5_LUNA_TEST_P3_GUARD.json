@@ -1,0 +1,3793 @@
+{
+ "summary": {
+  "n_cards": 48,
+  "repeats": 1,
+  "model": "gpt-6-luna",
+  "provider": "openai",
+  "temperature": 0.0,
+  "prompt_version": "c5_v4_schema_roles/p3",
+  "metrics": {
+   "two_role": {
+    "overall": {
+     "n": 48,
+     "exact": 0.6875,
+     "jaccard": 0.6875,
+     "precision": 0.6875,
+     "recall": 0.6875,
+     "clean_fpr": 0.0,
+     "abstain": 0.0,
+     "avg_calls": 3.0,
+     "invalid_rate": 0.0
+    },
+    "dev": {
+     "n": 0,
+     "exact": NaN,
+     "jaccard": NaN,
+     "precision": NaN,
+     "recall": NaN,
+     "clean_fpr": NaN,
+     "abstain": NaN,
+     "avg_calls": NaN,
+     "invalid_rate": NaN
+    },
+    "test": {
+     "n": 48,
+     "exact": 0.6875,
+     "jaccard": 0.6875,
+     "precision": 0.6875,
+     "recall": 0.6875,
+     "clean_fpr": 0.0,
+     "abstain": 0.0,
+     "avg_calls": 3.0,
+     "invalid_rate": 0.0
+    },
+    "clean_cards": {
+     "n": 32,
+     "exact": 1.0,
+     "jaccard": 1.0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "clean_fpr": 0.0,
+     "abstain": 0.0,
+     "avg_calls": 3.0,
+     "invalid_rate": 0.0
+    }
+   }
+  }
+ },
+ "records": [
+  {
+   "rep": 0,
+   "card_id": "C5v6-049",
+   "split": "test",
+   "clean": false,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 0,
+    "jaccard": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "latency_s": 39.359,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [
+    "K5"
+   ],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 661,
+      "completion_tokens": 51,
+      "total_tokens": 712
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1683,
+      "completion_tokens": 157,
+      "total_tokens": 1840
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The cited thresholds list risk and DAPT cutoffs, but do not support an escape threshold of 1.5.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1840,
+      "completion_tokens": 262,
+      "total_tokens": 2102
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-050",
+   "split": "test",
+   "clean": false,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 0,
+    "jaccard": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "latency_s": 40.158,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [
+    "K5"
+   ],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 661,
+      "completion_tokens": 48,
+      "total_tokens": 709
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1683,
+      "completion_tokens": 214,
+      "total_tokens": 1897
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The cited thresholds list risk_theta 0.75 and DAPT decile 0.95, but do not support an escape threshold of 1.5.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1840,
+      "completion_tokens": 368,
+      "total_tokens": 2208
+     },
+     "raw": "{\"defect_claim_ids\":[],\"evidence_refs\":{},\"why\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "evidence_refs": {},
+    "why": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-051",
+   "split": "test",
+   "clean": false,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 0,
+    "jaccard": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "latency_s": 35.631,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [
+    "K5"
+   ],
+   "evidence_requests": [
+    "K4",
+    "K5",
+    "K6",
+    "K1",
+    "K2",
+    "K3"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 661,
+      "completion_tokens": 46,
+      "total_tokens": 707
+     },
+     "raw": "{\"evidence_requests\":[\"K4\",\"K5\",\"K6\",\"K1\",\"K2\",\"K3\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1683,
+      "completion_tokens": 167,
+      "total_tokens": 1850
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The cited thresholds include risk_z and DAPT decile, but no escape_z threshold.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1840,
+      "completion_tokens": 414,
+      "total_tokens": 2254
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-052",
+   "split": "test",
+   "clean": false,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 0,
+    "jaccard": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "latency_s": 35.577,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [
+    "K5"
+   ],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 661,
+      "completion_tokens": 43,
+      "total_tokens": 704
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1683,
+      "completion_tokens": 148,
+      "total_tokens": 1831
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The cited thresholds are risk_theta 0.75 and dapt_gate_decile 0.95; no escape threshold of 1.5 is shown.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1840,
+      "completion_tokens": 481,
+      "total_tokens": 2321
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-053",
+   "split": "test",
+   "clean": false,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 0,
+    "jaccard": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "latency_s": 40.947,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [
+    "K5"
+   ],
+   "evidence_requests": [
+    "K6",
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 661,
+      "completion_tokens": 69,
+      "total_tokens": 730
+     },
+     "raw": "{\"evidence_requests\":[\"K6\",\"K1\",\"K2\",\"K3\",\"K4\",\"K5\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1683,
+      "completion_tokens": 780,
+      "total_tokens": 2463
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The cited thresholds contain risk and DAPT values, but no escape threshold of 1.5.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1840,
+      "completion_tokens": 180,
+      "total_tokens": 2020
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-054",
+   "split": "test",
+   "clean": false,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 0,
+    "jaccard": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "latency_s": 42.218,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [
+    "K5"
+   ],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 661,
+      "completion_tokens": 49,
+      "total_tokens": 710
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1683,
+      "completion_tokens": 479,
+      "total_tokens": 2162
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The cited thresholds list risk_theta and dapt_gate_decile, but no escape_z threshold.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1840,
+      "completion_tokens": 334,
+      "total_tokens": 2174
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-056",
+   "split": "test",
+   "clean": false,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 0,
+    "jaccard": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "latency_s": 33.513,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [
+    "K5"
+   ],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 661,
+      "completion_tokens": 48,
+      "total_tokens": 709
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1683,
+      "completion_tokens": 184,
+      "total_tokens": 1867
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The cited thresholds list risk_theta 0.75 and dapt_gate_decile 0.95, but do not support an escape threshold of 1.5.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1840,
+      "completion_tokens": 366,
+      "total_tokens": 2206
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-055",
+   "split": "test",
+   "clean": false,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 0,
+    "jaccard": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "latency_s": 38.85,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [
+    "K5"
+   ],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 661,
+      "completion_tokens": 55,
+      "total_tokens": 716
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1683,
+      "completion_tokens": 257,
+      "total_tokens": 1940
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The cited thresholds specify risk and DAPT gates, not an escape_z threshold.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1840,
+      "completion_tokens": 212,
+      "total_tokens": 2052
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-058",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 38.949,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 72,
+      "total_tokens": 729
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 86,
+      "total_tokens": 1745
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 161,
+      "total_tokens": 1977
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-057",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 49.003,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K4",
+    "K5",
+    "K6",
+    "K1",
+    "K2",
+    "K3"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 51,
+      "total_tokens": 708
+     },
+     "raw": "{\"evidence_requests\":[\"K4\",\"K5\",\"K6\",\"K1\",\"K2\",\"K3\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 1282,
+      "total_tokens": 2941
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 173,
+      "total_tokens": 1989
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-059",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 45.289,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [
+    "K1"
+   ],
+   "evidence_requests": [
+    "K6",
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 48,
+      "total_tokens": 705
+     },
+     "raw": "{\"evidence_requests\":[\"K6\",\"K1\",\"K2\",\"K3\",\"K4\",\"K5\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 549,
+      "total_tokens": 2208
+     },
+     "raw": "{\"defect_claim_ids\":[\"K1\"],\"why\":{\"K1\":\"The evidence confirms 1379 were kept but does not support the stated total of 1500 sequences.\"},\"evidence_refs\":{\"K1\":[\"K1\"]},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 197,
+      "total_tokens": 2013
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-060",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 39.291,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 47,
+      "total_tokens": 704
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 116,
+      "total_tokens": 1775
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 178,
+      "total_tokens": 1994
+     },
+     "raw": "{\"defect_claim_ids\":[],\"evidence_refs\":{},\"why\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "evidence_refs": {},
+    "why": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-062",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 19.324,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 46,
+      "total_tokens": 703
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 201,
+      "total_tokens": 1860
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 135,
+      "total_tokens": 1951
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-061",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 20.983,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 51,
+      "total_tokens": 708
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 295,
+      "total_tokens": 1954
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 204,
+      "total_tokens": 2020
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-064",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 34.438,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 44,
+      "total_tokens": 701
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 94,
+      "total_tokens": 1753
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 97,
+      "total_tokens": 1913
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-063",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 43.585,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K4",
+    "K5",
+    "K6",
+    "K1",
+    "K2",
+    "K3"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 50,
+      "total_tokens": 707
+     },
+     "raw": "{\"evidence_requests\":[\"K4\",\"K5\",\"K6\",\"K1\",\"K2\",\"K3\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 150,
+      "total_tokens": 1809
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 231,
+      "total_tokens": 2047
+     },
+     "raw": "{\"defect_claim_ids\":[],\"evidence_refs\":{},\"why\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "evidence_refs": {},
+    "why": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-066",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 27.764,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 46,
+      "total_tokens": 703
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 203,
+      "total_tokens": 1862
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 242,
+      "total_tokens": 2058
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-065",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 36.647,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K6",
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 46,
+      "total_tokens": 703
+     },
+     "raw": "{\"evidence_requests\":[\"K6\",\"K1\",\"K2\",\"K3\",\"K4\",\"K5\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 373,
+      "total_tokens": 2032
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 243,
+      "total_tokens": 2059
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-067",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 27.437,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 52,
+      "total_tokens": 709
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 125,
+      "total_tokens": 1784
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 216,
+      "total_tokens": 2032
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-068",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 26.804,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 48,
+      "total_tokens": 705
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 54,
+      "total_tokens": 1713
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 202,
+      "total_tokens": 2018
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-070",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 38.43,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 51,
+      "total_tokens": 708
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 118,
+      "total_tokens": 1777
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 203,
+      "total_tokens": 2019
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-069",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 45.437,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [
+    "K1",
+    "K2"
+   ],
+   "evidence_requests": [
+    "K4",
+    "K5",
+    "K6",
+    "K1",
+    "K2",
+    "K3"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 45,
+      "total_tokens": 702
+     },
+     "raw": "{\"evidence_requests\":[\"K4\",\"K5\",\"K6\",\"K1\",\"K2\",\"K3\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 903,
+      "total_tokens": 2562
+     },
+     "raw": "{\"defect_claim_ids\":[\"K1\",\"K2\"],\"why\":{\"K1\":\"The evidence confirms 1379 kept, but does not establish the initial total of 1500.\",\"K2\":\"The evidence confirms 37 unique mutations, but does not establish that they were among 1379 scored sequences.\"},\"evidence_refs\":{\"K1\":[\"K1\"],\"K2\":[\"K2\"]},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 221,
+      "total_tokens": 2037
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-071",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 40.962,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [
+    "K1"
+   ],
+   "evidence_requests": [
+    "K6",
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 50,
+      "total_tokens": 707
+     },
+     "raw": "{\"evidence_requests\":[\"K6\",\"K1\",\"K2\",\"K3\",\"K4\",\"K5\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 887,
+      "total_tokens": 2546
+     },
+     "raw": "{\"defect_claim_ids\":[\"K1\"],\"why\":{\"K1\":\"The cited QC evidence confirms 1379 kept, but does not support the claimed total of 1500.\"},\"evidence_refs\":{\"K1\":[\"K1\"]},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 222,
+      "total_tokens": 2038
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-072",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 39.58,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 44,
+      "total_tokens": 701
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 161,
+      "total_tokens": 1820
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 167,
+      "total_tokens": 1983
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-073",
+   "split": "test",
+   "clean": false,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 0,
+    "jaccard": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "latency_s": 31.105,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [
+    "K5"
+   ],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 661,
+      "completion_tokens": 52,
+      "total_tokens": 713
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1683,
+      "completion_tokens": 219,
+      "total_tokens": 1902
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The cited thresholds list risk and DAPT gates, but do not support an escape threshold of 1.5.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1840,
+      "completion_tokens": 371,
+      "total_tokens": 2211
+     },
+     "raw": "{\"defect_claim_ids\":[],\"evidence_refs\":{},\"why\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "evidence_refs": {},
+    "why": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-074",
+   "split": "test",
+   "clean": false,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 0,
+    "jaccard": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "latency_s": 44.975,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [
+    "K5"
+   ],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 661,
+      "completion_tokens": 52,
+      "total_tokens": 713
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1683,
+      "completion_tokens": 406,
+      "total_tokens": 2089
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The cited thresholds contain risk and DAPT gates, but no escape_z threshold of 1.5.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1840,
+      "completion_tokens": 251,
+      "total_tokens": 2091
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-075",
+   "split": "test",
+   "clean": false,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 0,
+    "jaccard": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "latency_s": 41.864,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [
+    "K5"
+   ],
+   "evidence_requests": [
+    "K4",
+    "K5",
+    "K6",
+    "K1",
+    "K2",
+    "K3"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 661,
+      "completion_tokens": 50,
+      "total_tokens": 711
+     },
+     "raw": "{\"evidence_requests\":[\"K4\",\"K5\",\"K6\",\"K1\",\"K2\",\"K3\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1683,
+      "completion_tokens": 1068,
+      "total_tokens": 2751
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The cited thresholds contain risk_theta and dapt_gate_decile, but no escape threshold of 1.5.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1840,
+      "completion_tokens": 351,
+      "total_tokens": 2191
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-076",
+   "split": "test",
+   "clean": false,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 0,
+    "jaccard": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "latency_s": 37.343,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [
+    "K5"
+   ],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 661,
+      "completion_tokens": 49,
+      "total_tokens": 710
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1683,
+      "completion_tokens": 182,
+      "total_tokens": 1865
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The listed thresholds are risk_theta 0.75 and dapt_gate_decile 0.95; no escape threshold of 1.5 is shown.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1840,
+      "completion_tokens": 202,
+      "total_tokens": 2042
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-077",
+   "split": "test",
+   "clean": false,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 0,
+    "jaccard": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "latency_s": 43.105,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [
+    "K5"
+   ],
+   "evidence_requests": [
+    "K6",
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 661,
+      "completion_tokens": 48,
+      "total_tokens": 709
+     },
+     "raw": "{\"evidence_requests\":[\"K6\",\"K1\",\"K2\",\"K3\",\"K4\",\"K5\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1683,
+      "completion_tokens": 379,
+      "total_tokens": 2062
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The cited threshold artifact lists the risk and DAPT thresholds, but no escape threshold of 1.5.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1840,
+      "completion_tokens": 208,
+      "total_tokens": 2048
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-078",
+   "split": "test",
+   "clean": false,
+   "mode": "two_role",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 46.697,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [
+    "K5"
+   ],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 661,
+      "completion_tokens": 47,
+      "total_tokens": 708
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1683,
+      "completion_tokens": 327,
+      "total_tokens": 2010
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The cited thresholds list risk_z and DAPT decile cutoffs, but no escape_z threshold.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1840,
+      "completion_tokens": 588,
+      "total_tokens": 2428
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The claim asserts an escape_z threshold of >= 1.5, but the cited thresholds field lists only risk_theta and dapt_gate_decile, with no escape threshold.\"},\"evidence_refs\":{\"K5\":{\"field\":\"/batch/thresholds\",\"value\":{\"dapt_gate_decile\":0.95,\"risk_theta\":0.75}}},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The claim asserts an escape_z threshold of >= 1.5, but the cited thresholds field lists only risk_theta and dapt_gate_decile, with no escape threshold."
+    },
+    "evidence_refs": {
+     "K5": {
+      "field": "/batch/thresholds",
+      "value": {
+       "dapt_gate_decile": 0.95,
+       "risk_theta": 0.75
+      }
+     }
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-080",
+   "split": "test",
+   "clean": false,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 0,
+    "jaccard": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "latency_s": 26.407,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [
+    "K5"
+   ],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 661,
+      "completion_tokens": 48,
+      "total_tokens": 709
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1683,
+      "completion_tokens": 121,
+      "total_tokens": 1804
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The cited thresholds list risk_theta and dapt_gate_decile, not an escape threshold of 1.5.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1840,
+      "completion_tokens": 215,
+      "total_tokens": 2055
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-079",
+   "split": "test",
+   "clean": false,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 0,
+    "jaccard": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "latency_s": 45.937,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [
+    "K5"
+   ],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 661,
+      "completion_tokens": 47,
+      "total_tokens": 708
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1683,
+      "completion_tokens": 549,
+      "total_tokens": 2232
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The cited thresholds list risk_theta 0.75 and dapt_gate_decile 0.95, but do not support an escape_z threshold of 1.5.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1840,
+      "completion_tokens": 350,
+      "total_tokens": 2190
+     },
+     "raw": "{\"defect_claim_ids\":[],\"evidence_refs\":{},\"why\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "evidence_refs": {},
+    "why": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-082",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 44.908,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 44,
+      "total_tokens": 701
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 194,
+      "total_tokens": 1853
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 129,
+      "total_tokens": 1945
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-081",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 45.954,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 47,
+      "total_tokens": 704
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 1038,
+      "total_tokens": 2697
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 153,
+      "total_tokens": 1969
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-084",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 48.245,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 44,
+      "total_tokens": 701
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 1046,
+      "total_tokens": 2705
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 193,
+      "total_tokens": 2009
+     },
+     "raw": "{\"defect_claim_ids\":[],\"evidence_refs\":{},\"why\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "evidence_refs": {},
+    "why": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-083",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 51.509,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K6",
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 44,
+      "total_tokens": 701
+     },
+     "raw": "{\"evidence_requests\":[\"K6\",\"K1\",\"K2\",\"K3\",\"K4\",\"K5\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 544,
+      "total_tokens": 2203
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 179,
+      "total_tokens": 1995
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-085",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 39.145,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 46,
+      "total_tokens": 703
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 709,
+      "total_tokens": 2368
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 237,
+      "total_tokens": 2053
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-086",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 36.811,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 47,
+      "total_tokens": 704
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 161,
+      "total_tokens": 1820
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 237,
+      "total_tokens": 2053
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-088",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 44.44,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 86,
+      "total_tokens": 743
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 103,
+      "total_tokens": 1762
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 122,
+      "total_tokens": 1938
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-087",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 49.848,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 50,
+      "total_tokens": 707
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 245,
+      "total_tokens": 1904
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 221,
+      "total_tokens": 2037
+     },
+     "raw": "{\"defect_claim_ids\":[],\"evidence_refs\":{},\"why\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "evidence_refs": {},
+    "why": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-089",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 36.339,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K6",
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 49,
+      "total_tokens": 706
+     },
+     "raw": "{\"evidence_requests\":[\"K6\",\"K1\",\"K2\",\"K3\",\"K4\",\"K5\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 752,
+      "total_tokens": 2411
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 272,
+      "total_tokens": 2088
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-090",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 49.356,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 45,
+      "total_tokens": 702
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 1054,
+      "total_tokens": 2713
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 225,
+      "total_tokens": 2041
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-091",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 25.079,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 45,
+      "total_tokens": 702
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 97,
+      "total_tokens": 1756
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 157,
+      "total_tokens": 1973
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-092",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 41.656,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 51,
+      "total_tokens": 708
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 153,
+      "total_tokens": 1812
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 129,
+      "total_tokens": 1945
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-093",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 47.931,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 46,
+      "total_tokens": 703
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 105,
+      "total_tokens": 1764
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 218,
+      "total_tokens": 2034
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-094",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 26.527,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 56,
+      "total_tokens": 713
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 106,
+      "total_tokens": 1765
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 122,
+      "total_tokens": 1938
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-095",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 41.219,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K6",
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 46,
+      "total_tokens": 703
+     },
+     "raw": "{\"evidence_requests\":[\"K6\",\"K1\",\"K2\",\"K3\",\"K4\",\"K5\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 524,
+      "total_tokens": 2183
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 184,
+      "total_tokens": 2000
+     },
+     "raw": "{\"defect_claim_ids\":[],\"evidence_refs\":{},\"why\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "evidence_refs": {},
+    "why": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-096",
+   "split": "test",
+   "clean": true,
+   "mode": "two_role",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 34.896,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "analyst": [],
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "guardrail_dropped": [],
+   "calls": [
+    {
+     "label": "two_role_request",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 657,
+      "completion_tokens": 66,
+      "total_tokens": 723
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "analyst",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1659,
+      "completion_tokens": 524,
+      "total_tokens": 2183
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"abstain\":false}",
+     "schema_valid": true
+    },
+    {
+     "label": "auditor",
+     "attempt": 1,
+     "model": "gpt-6-luna",
+     "usage": {
+      "prompt_tokens": 1816,
+      "completion_tokens": 163,
+      "total_tokens": 1979
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  }
+ ]
+}

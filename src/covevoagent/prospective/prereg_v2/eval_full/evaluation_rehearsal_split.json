@@ -1,0 +1,992 @@
+{
+ "result": {
+  "label": "rehearsal_split",
+  "evaluated_utc": "2026-09-15T05:15:11Z",
+  "payload_sha256_verified": true,
+  "manifest": "agent/prospective_leg/full_export/g16/batch_manifest.tsv",
+  "outcome_window": {
+   "start": "2026-01-01",
+   "end": "2026-09-01",
+   "n_sequences": 36483
+  },
+  "baseline_window": {
+   "start": "2025-07-10",
+   "end": "2025-12-31",
+   "n_sequences": 94898
+  },
+  "evaluable": true,
+  "min_evaluable_sequences": 500,
+  "strata": {
+   "stratum_a_cohort": {
+    "n": 552,
+    "n_blocks": 529,
+    "n_with_any_outcome": 223,
+    "hit_rates": {
+     "appearance_ge1": {
+      "n_hits": 223,
+      "rate": 0.403986
+     },
+     "ge_0.01": {
+      "n_hits": 58,
+      "rate": 0.105072
+     },
+     "ge_0.1": {
+      "n_hits": 37,
+      "rate": 0.067029
+     },
+     "dominance_maxmonthly": {
+      "n_hits": 35,
+      "rate": 0.063406
+     }
+    },
+    "rankings": {
+     "dapt_pllr": {
+      "spearman": 0.271099,
+      "p_at_k": {
+       "p@10": 0.6,
+       "p@20": 0.35,
+       "p@50": 0.22
+      },
+      "extended_not_predeclared": {
+       "p@100": 0.22,
+       "p@200": 0.17
+      },
+      "top10": [
+       {
+        "mutation": "N501Y",
+        "score": -1.898438,
+        "outcome_freq": 0.115588,
+        "hit": true
+       },
+       {
+        "mutation": "E484K",
+        "score": -2.5625,
+        "outcome_freq": 0.102925,
+        "hit": true
+       },
+       {
+        "mutation": "S477N",
+        "score": -2.6875,
+        "outcome_freq": 0.99778,
+        "hit": true
+       },
+       {
+        "mutation": "L452R",
+        "score": -2.90625,
+        "outcome_freq": 0.110106,
+        "hit": true
+       },
+       {
+        "mutation": "N439K",
+        "score": -3.28125,
+        "outcome_freq": 0.001288,
+        "hit": false
+       },
+       {
+        "mutation": "T478K",
+        "score": -3.5625,
+        "outcome_freq": 0.556972,
+        "hit": true
+       },
+       {
+        "mutation": "N440K",
+        "score": -4.65625,
+        "outcome_freq": 0.903846,
+        "hit": true
+       },
+       {
+        "mutation": "N501T",
+        "score": -4.90625,
+        "outcome_freq": 0.0,
+        "hit": false
+       },
+       {
+        "mutation": "S494P",
+        "score": -4.90625,
+        "outcome_freq": 2.7e-05,
+        "hit": false
+       },
+       {
+        "mutation": "A520S",
+        "score": -5.96875,
+        "outcome_freq": 0.00011,
+        "hit": false
+       }
+      ],
+      "stratified_p_at_k": {
+       "appearance_ge1": {
+        "p@10": 0.9,
+        "p@20": 0.7,
+        "p@50": 0.56
+       },
+       "ge_0.01": {
+        "p@10": 0.6,
+        "p@20": 0.35,
+        "p@50": 0.22
+       },
+       "ge_0.1": {
+        "p@10": 0.6,
+        "p@20": 0.35,
+        "p@50": 0.14
+       },
+       "dominance_maxmonthly": {
+        "p@10": 0.4,
+        "p@20": 0.25,
+        "p@50": 0.1
+       }
+      }
+     },
+     "v3_composite": {
+      "spearman": 0.181578,
+      "p_at_k": {
+       "p@10": 0.3,
+       "p@20": 0.3,
+       "p@50": 0.2
+      },
+      "extended_not_predeclared": {
+       "p@100": 0.2,
+       "p@200": 0.16
+      },
+      "top10": [
+       {
+        "mutation": "K444M",
+        "score": 6.025114,
+        "outcome_freq": 8.2e-05,
+        "hit": false
+       },
+       {
+        "mutation": "K444Q",
+        "score": 5.764516,
+        "outcome_freq": 2.7e-05,
+        "hit": false
+       },
+       {
+        "mutation": "V445A",
+        "score": 5.602961,
+        "outcome_freq": 0.087931,
+        "hit": true
+       },
+       {
+        "mutation": "K444E",
+        "score": 5.591094,
+        "outcome_freq": 0.0,
+        "hit": false
+       },
+       {
+        "mutation": "V445F",
+        "score": 5.400294,
+        "outcome_freq": 0.0,
+        "hit": false
+       },
+       {
+        "mutation": "L452Q",
+        "score": 5.129462,
+        "outcome_freq": 0.0,
+        "hit": false
+       },
+       {
+        "mutation": "V445H",
+        "score": 5.120919,
+        "outcome_freq": 0.169805,
+        "hit": true
+       },
+       {
+        "mutation": "T478K",
+        "score": 4.548686,
+        "outcome_freq": 0.556972,
+        "hit": true
+       },
+       {
+        "mutation": "N439K",
+        "score": 4.453198,
+        "outcome_freq": 0.001288,
+        "hit": false
+       },
+       {
+        "mutation": "L455M",
+        "score": 4.27902,
+        "outcome_freq": 0.0,
+        "hit": false
+       }
+      ],
+      "stratified_p_at_k": {
+       "appearance_ge1": {
+        "p@10": 0.6,
+        "p@20": 0.65,
+        "p@50": 0.66
+       },
+       "ge_0.01": {
+        "p@10": 0.3,
+        "p@20": 0.3,
+        "p@50": 0.2
+       },
+       "ge_0.1": {
+        "p@10": 0.2,
+        "p@20": 0.25,
+        "p@50": 0.14
+       },
+       "dominance_maxmonthly": {
+        "p@10": 0.1,
+        "p@20": 0.15,
+        "p@50": 0.08
+       }
+      }
+     },
+     "v3_fitness": {
+      "spearman": 0.123604,
+      "p_at_k": {
+       "p@10": 0.3,
+       "p@20": 0.3,
+       "p@50": 0.22
+      },
+      "extended_not_predeclared": {
+       "p@100": 0.16,
+       "p@200": 0.14
+      },
+      "top10": [
+       {
+        "mutation": "L452Q",
+        "score": 5.833708,
+        "outcome_freq": 0.0,
+        "hit": false
+       },
+       {
+        "mutation": "T478K",
+        "score": 4.951437,
+        "outcome_freq": 0.556972,
+        "hit": true
+       },
+       {
+        "mutation": "L452M",
+        "score": 4.858342,
+        "outcome_freq": 5.5e-05,
+        "hit": false
+       },
+       {
+        "mutation": "L455M",
+        "score": 4.667916,
+        "outcome_freq": 0.0,
+        "hit": false
+       },
+       {
+        "mutation": "L518Q",
+        "score": 4.110814,
+        "outcome_freq": 2.7e-05,
+        "hit": false
+       },
+       {
+        "mutation": "E484Q",
+        "score": 4.079723,
+        "outcome_freq": 0.0,
+        "hit": false
+       },
+       {
+        "mutation": "E484K",
+        "score": 3.973225,
+        "outcome_freq": 0.102925,
+        "hit": true
+       },
+       {
+        "mutation": "N440K",
+        "score": 3.91879,
+        "outcome_freq": 0.903846,
+        "hit": true
+       },
+       {
+        "mutation": "D428H",
+        "score": 3.613723,
+        "outcome_freq": 0.0,
+        "hit": false
+       },
+       {
+        "mutation": "S477K",
+        "score": 3.395857,
+        "outcome_freq": 0.000329,
+        "hit": false
+       }
+      ],
+      "stratified_p_at_k": {
+       "appearance_ge1": {
+        "p@10": 0.6,
+        "p@20": 0.75,
+        "p@50": 0.58
+       },
+       "ge_0.01": {
+        "p@10": 0.3,
+        "p@20": 0.3,
+        "p@50": 0.22
+       },
+       "ge_0.1": {
+        "p@10": 0.3,
+        "p@20": 0.25,
+        "p@50": 0.18
+       },
+       "dominance_maxmonthly": {
+        "p@10": 0.2,
+        "p@20": 0.15,
+        "p@50": 0.16
+       }
+      }
+     },
+     "baseline_last_train_freq": {
+      "spearman": 0.173766,
+      "p_at_k": {
+       "p@10": 0.9,
+       "p@20": 0.9,
+       "p@50": 0.64
+      },
+      "extended_not_predeclared": {
+       "p@100": 0.35,
+       "p@200": 0.21
+      },
+      "top10": [
+       {
+        "mutation": "N501Y",
+        "score": 0.049249,
+        "outcome_freq": 0.115588,
+        "hit": true
+       },
+       {
+        "mutation": "Y505H",
+        "score": 0.049226,
+        "outcome_freq": 0.028068,
+        "hit": true
+       },
+       {
+        "mutation": "Q498R",
+        "score": 0.049201,
+        "outcome_freq": 0.115533,
+        "hit": true
+       },
+       {
+        "mutation": "S477N",
+        "score": 0.049132,
+        "outcome_freq": 0.99778,
+        "hit": true
+       },
+       {
+        "mutation": "D405N",
+        "score": 0.049084,
+        "outcome_freq": 0.998547,
+        "hit": true
+       },
+       {
+        "mutation": "S373P",
+        "score": 0.048981,
+        "outcome_freq": 0.999123,
+        "hit": true
+       },
+       {
+        "mutation": "S375F",
+        "score": 0.048855,
+        "outcome_freq": 0.996711,
+        "hit": true
+       },
+       {
+        "mutation": "S371F",
+        "score": 0.048827,
+        "outcome_freq": 0.998136,
+        "hit": true
+       },
+       {
+        "mutation": "T376A",
+        "score": 0.048822,
+        "outcome_freq": 0.898035,
+        "hit": true
+       },
+       {
+        "mutation": "E484A",
+        "score": 0.048314,
+        "outcome_freq": 0.000302,
+        "hit": false
+       }
+      ],
+      "stratified_p_at_k": {
+       "appearance_ge1": {
+        "p@10": 1.0,
+        "p@20": 1.0,
+        "p@50": 0.88
+       },
+       "ge_0.01": {
+        "p@10": 0.9,
+        "p@20": 0.9,
+        "p@50": 0.64
+       },
+       "ge_0.1": {
+        "p@10": 0.8,
+        "p@20": 0.85,
+        "p@50": 0.56
+       },
+       "dominance_maxmonthly": {
+        "p@10": 0.9,
+        "p@20": 0.85,
+        "p@50": 0.52
+       }
+      }
+     },
+     "baseline_train_max_freq": {
+      "spearman": 0.215815,
+      "p_at_k": {
+       "p@10": 0.5,
+       "p@20": 0.35,
+       "p@50": 0.4
+      },
+      "extended_not_predeclared": {
+       "p@100": 0.26,
+       "p@200": 0.19
+      },
+      "top10": [
+       {
+        "mutation": "V367F",
+        "score": 1.0,
+        "outcome_freq": 5.5e-05,
+        "hit": false
+       },
+       {
+        "mutation": "S477N",
+        "score": 0.806256,
+        "outcome_freq": 0.99778,
+        "hit": true
+       },
+       {
+        "mutation": "N501Y",
+        "score": 0.8,
+        "outcome_freq": 0.115588,
+        "hit": true
+       },
+       {
+        "mutation": "V483A",
+        "score": 0.521739,
+        "outcome_freq": 8.2e-05,
+        "hit": false
+       },
+       {
+        "mutation": "T478K",
+        "score": 0.483688,
+        "outcome_freq": 0.556972,
+        "hit": true
+       },
+       {
+        "mutation": "L452R",
+        "score": 0.483431,
+        "outcome_freq": 0.110106,
+        "hit": true
+       },
+       {
+        "mutation": "A411S",
+        "score": 0.333333,
+        "outcome_freq": 0.0,
+        "hit": false
+       },
+       {
+        "mutation": "C432F",
+        "score": 0.333333,
+        "outcome_freq": 0.0,
+        "hit": false
+       },
+       {
+        "mutation": "E484K",
+        "score": 0.333333,
+        "outcome_freq": 0.102925,
+        "hit": true
+       },
+       {
+        "mutation": "A520S",
+        "score": 0.268085,
+        "outcome_freq": 0.00011,
+        "hit": false
+       }
+      ],
+      "stratified_p_at_k": {
+       "appearance_ge1": {
+        "p@10": 0.8,
+        "p@20": 0.75,
+        "p@50": 0.7
+       },
+       "ge_0.01": {
+        "p@10": 0.5,
+        "p@20": 0.35,
+        "p@50": 0.4
+       },
+       "ge_0.1": {
+        "p@10": 0.5,
+        "p@20": 0.25,
+        "p@50": 0.3
+       },
+       "dominance_maxmonthly": {
+        "p@10": 0.3,
+        "p@20": 0.15,
+        "p@50": 0.28
+       }
+      }
+     },
+     "baseline_prereg_window_freq": {
+      "spearman": 0.752065,
+      "p_at_k": {
+       "p@10": 1.0,
+       "p@20": 1.0,
+       "p@50": 0.98
+      },
+      "extended_not_predeclared": {
+       "p@100": 0.58,
+       "p@200": 0.29
+      },
+      "top10": [
+       {
+        "mutation": "S373P",
+        "score": 0.998915,
+        "outcome_freq": 0.999123,
+        "hit": true
+       },
+       {
+        "mutation": "D405N",
+        "score": 0.99882,
+        "outcome_freq": 0.998547,
+        "hit": true
+       },
+       {
+        "mutation": "S375F",
+        "score": 0.99823,
+        "outcome_freq": 0.996711,
+        "hit": true
+       },
+       {
+        "mutation": "R408S",
+        "score": 0.996902,
+        "outcome_freq": 0.996985,
+        "hit": true
+       },
+       {
+        "mutation": "N460K",
+        "score": 0.996575,
+        "outcome_freq": 0.998684,
+        "hit": true
+       },
+       {
+        "mutation": "K356T",
+        "score": 0.996438,
+        "outcome_freq": 0.99608,
+        "hit": true
+       },
+       {
+        "mutation": "S371F",
+        "score": 0.996112,
+        "outcome_freq": 0.998136,
+        "hit": true
+       },
+       {
+        "mutation": "S477N",
+        "score": 0.995964,
+        "outcome_freq": 0.99778,
+        "hit": true
+       },
+       {
+        "mutation": "I332V",
+        "score": 0.992445,
+        "outcome_freq": 0.910287,
+        "hit": true
+       },
+       {
+        "mutation": "G339H",
+        "score": 0.992171,
+        "outcome_freq": 0.910534,
+        "hit": true
+       }
+      ],
+      "stratified_p_at_k": {
+       "appearance_ge1": {
+        "p@10": 1.0,
+        "p@20": 1.0,
+        "p@50": 1.0
+       },
+       "ge_0.01": {
+        "p@10": 1.0,
+        "p@20": 1.0,
+        "p@50": 0.98
+       },
+       "ge_0.1": {
+        "p@10": 1.0,
+        "p@20": 1.0,
+        "p@50": 0.74
+       },
+       "dominance_maxmonthly": {
+        "p@10": 1.0,
+        "p@20": 1.0,
+        "p@50": 0.7
+       }
+      }
+     }
+    },
+    "P1_increment": {
+     "ranking": "dapt_pllr",
+     "rho_model": 0.271099,
+     "rho_baseline": 0.752065,
+     "delta_point": -0.480965,
+     "delta_block_bootstrap_mean": -0.479932,
+     "delta_ci95": [
+      -0.577173,
+      -0.380898
+     ],
+     "n_bootstrap": 2000,
+     "seed": 20260914,
+     "significant_positive": false
+    },
+    "secondary_increments": {
+     "v3_composite": {
+      "delta_point": -0.570487,
+      "delta_ci95": [
+       -0.688515,
+       -0.461933
+      ]
+     },
+     "v3_fitness": {
+      "delta_point": -0.628461,
+      "delta_ci95": [
+       -0.740479,
+       -0.513765
+      ]
+     }
+    }
+   },
+   "stratum_b_novel": {
+    "n": 89,
+    "n_blocks": 37,
+    "n_with_any_outcome": 74,
+    "hit_rates": {
+     "appearance_ge1": {
+      "n_hits": 74,
+      "rate": 0.831461
+     },
+     "ge_0.01": {
+      "n_hits": 54,
+      "rate": 0.606742
+     },
+     "ge_0.1": {
+      "n_hits": 49,
+      "rate": 0.550562
+     },
+     "dominance_maxmonthly": {
+      "n_hits": 49,
+      "rate": 0.550562
+     }
+    },
+    "rankings": {
+     "dapt_pllr": {
+      "spearman": -0.047137,
+      "p_at_k": {
+       "p@10": 0.4,
+       "p@20": 0.4,
+       "p@50": 0.56
+      },
+      "extended_not_predeclared": {},
+      "top10": [
+       {
+        "mutation": "T323I",
+        "score": -7.25,
+        "outcome_freq": 0.00085,
+        "hit": false
+       },
+       {
+        "mutation": "P330S",
+        "score": -7.46875,
+        "outcome_freq": 5.5e-05,
+        "hit": false
+       },
+       {
+        "mutation": "T478M",
+        "score": -8.9375,
+        "outcome_freq": 8.2e-05,
+        "hit": false
+       },
+       {
+        "mutation": "K528N",
+        "score": -10.0625,
+        "outcome_freq": 0.000987,
+        "hit": false
+       },
+       {
+        "mutation": "Q321R",
+        "score": -10.25,
+        "outcome_freq": 0.0,
+        "hit": false
+       },
+       {
+        "mutation": "T478V",
+        "score": -10.4375,
+        "outcome_freq": 0.000219,
+        "hit": false
+       },
+       {
+        "mutation": "N501G",
+        "score": -10.625,
+        "outcome_freq": 0.881123,
+        "hit": true
+       },
+       {
+        "mutation": "S494Y",
+        "score": -10.75,
+        "outcome_freq": 0.883699,
+        "hit": true
+       },
+       {
+        "mutation": "C488Y",
+        "score": -10.8125,
+        "outcome_freq": 0.883754,
+        "hit": true
+       },
+       {
+        "mutation": "P491L",
+        "score": -10.8125,
+        "outcome_freq": 0.883781,
+        "hit": true
+       }
+      ],
+      "stratified_p_at_k": {
+       "appearance_ge1": {
+        "p@10": 0.9,
+        "p@20": 0.9,
+        "p@50": 0.9
+       },
+       "ge_0.01": {
+        "p@10": 0.4,
+        "p@20": 0.4,
+        "p@50": 0.56
+       },
+       "ge_0.1": {
+        "p@10": 0.4,
+        "p@20": 0.3,
+        "p@50": 0.46
+       },
+       "dominance_maxmonthly": {
+        "p@10": 0.4,
+        "p@20": 0.3,
+        "p@50": 0.46
+       }
+      }
+     },
+     "v3_composite": {
+      "spearman": 0.039892,
+      "p_at_k": {
+       "p@10": 0.8,
+       "p@20": 0.7,
+       "p@50": 0.56
+      },
+      "extended_not_predeclared": {},
+      "top10": [
+       {
+        "mutation": "V445Y",
+        "score": 3.866853,
+        "outcome_freq": 0.0,
+        "hit": false
+       },
+       {
+        "mutation": "V445R",
+        "score": 3.472646,
+        "outcome_freq": 0.443905,
+        "hit": true
+       },
+       {
+        "mutation": "L518H",
+        "score": 3.407724,
+        "outcome_freq": 0.883617,
+        "hit": true
+       },
+       {
+        "mutation": "V534K",
+        "score": 2.961928,
+        "outcome_freq": 0.883343,
+        "hit": true
+       },
+       {
+        "mutation": "L492Q",
+        "score": 2.916388,
+        "outcome_freq": 0.054135,
+        "hit": true
+       },
+       {
+        "mutation": "N540F",
+        "score": 2.88102,
+        "outcome_freq": 0.883343,
+        "hit": true
+       },
+       {
+        "mutation": "C538V",
+        "score": 2.866504,
+        "outcome_freq": 0.883343,
+        "hit": true
+       },
+       {
+        "mutation": "L533V",
+        "score": 2.731313,
+        "outcome_freq": 0.883316,
+        "hit": true
+       },
+       {
+        "mutation": "Y505Q",
+        "score": 2.213447,
+        "outcome_freq": 0.880437,
+        "hit": true
+       },
+       {
+        "mutation": "T478M",
+        "score": 2.148536,
+        "outcome_freq": 8.2e-05,
+        "hit": false
+       }
+      ],
+      "stratified_p_at_k": {
+       "appearance_ge1": {
+        "p@10": 0.9,
+        "p@20": 0.85,
+        "p@50": 0.86
+       },
+       "ge_0.01": {
+        "p@10": 0.8,
+        "p@20": 0.7,
+        "p@50": 0.56
+       },
+       "ge_0.1": {
+        "p@10": 0.7,
+        "p@20": 0.65,
+        "p@50": 0.48
+       },
+       "dominance_maxmonthly": {
+        "p@10": 0.7,
+        "p@20": 0.65,
+        "p@50": 0.48
+       }
+      }
+     },
+     "baseline_prereg_window_freq": {
+      "spearman": 0.968568,
+      "p_at_k": {
+       "p@10": 1.0,
+       "p@20": 1.0,
+       "p@50": 1.0
+      },
+      "extended_not_predeclared": {},
+      "top10": [
+       {
+        "mutation": "N487C",
+        "score": 0.917174,
+        "outcome_freq": 0.883781,
+        "hit": true
+       },
+       {
+        "mutation": "P491L",
+        "score": 0.917174,
+        "outcome_freq": 0.883781,
+        "hit": true
+       },
+       {
+        "mutation": "S494Y",
+        "score": 0.917174,
+        "outcome_freq": 0.883699,
+        "hit": true
+       },
+       {
+        "mutation": "C488Y",
+        "score": 0.917164,
+        "outcome_freq": 0.883754,
+        "hit": true
+       },
+       {
+        "mutation": "Y489F",
+        "score": 0.917111,
+        "outcome_freq": 0.883754,
+        "hit": true
+       },
+       {
+        "mutation": "Q493S",
+        "score": 0.917069,
+        "outcome_freq": 0.883562,
+        "hit": true
+       },
+       {
+        "mutation": "V534K",
+        "score": 0.9169,
+        "outcome_freq": 0.883343,
+        "hit": true
+       },
+       {
+        "mutation": "N536K",
+        "score": 0.916879,
+        "outcome_freq": 0.883316,
+        "hit": true
+       },
+       {
+        "mutation": "N540F",
+        "score": 0.916879,
+        "outcome_freq": 0.883343,
+        "hit": true
+       },
+       {
+        "mutation": "V539N",
+        "score": 0.916869,
+        "outcome_freq": 0.883343,
+        "hit": true
+       }
+      ],
+      "stratified_p_at_k": {
+       "appearance_ge1": {
+        "p@10": 1.0,
+        "p@20": 1.0,
+        "p@50": 1.0
+       },
+       "ge_0.01": {
+        "p@10": 1.0,
+        "p@20": 1.0,
+        "p@50": 1.0
+       },
+       "ge_0.1": {
+        "p@10": 1.0,
+        "p@20": 1.0,
+        "p@50": 0.98
+       },
+       "dominance_maxmonthly": {
+        "p@10": 1.0,
+        "p@20": 1.0,
+        "p@50": 0.98
+       }
+      }
+     }
+    },
+    "P1_increment": {
+     "ranking": "dapt_pllr",
+     "rho_model": -0.047137,
+     "rho_baseline": 0.968568,
+     "delta_point": -1.015706,
+     "delta_block_bootstrap_mean": -0.901724,
+     "delta_ci95": [
+      -1.199644,
+      -0.480527
+     ],
+     "n_bootstrap": 2000,
+     "seed": 20260914,
+     "significant_positive": false
+    },
+    "secondary_increments": {
+     "v3_composite": {
+      "delta_point": -0.928677,
+      "delta_ci95": [
+       -1.05307,
+       -0.480933
+      ]
+     }
+    },
+    "S4_block_level": {
+     "n_blocks": 37,
+     "spearman_block_mean_dapt_vs_outcome": -0.007679,
+     "spearman_block_mean_carryforward_vs_outcome": 0.902875,
+     "increment": -0.910554,
+     "note": "block-level is the pre-declared primary for stratum B (avoids pseudo-replication)"
+    },
+    "S6_per_mutation_flagged_pseudo_replicated": {
+     "spearman": -0.047137,
+     "warning": "89 mutations collapse into 37 co-occurrence blocks; reported for completeness only"
+    }
+   }
+  }
+ },
+ "published_comparison": null
+}

@@ -1,0 +1,160 @@
+# Citation File Format 1.2.0
+#
+# Status 2026-12-08. Everything in this file is real; nothing is invented.
+#   * `authors` mirrors the author list of the v3.15 manuscript.
+#   * `doi` IS present: the release is deposited as one Zenodo record
+#     (10.5281/zenodo.24934326, version 1.1.0). The concept DOI
+#     10.5281/zenodo.22893829 always resolves to the newest version.
+#   * `date-released` IS present: 2026-12-07, the Zenodo publication date of v1.1.0.
+#     It matches Zenodo, so the two agree.
+#   * No `preferred-citation`: the companion paper is under review, so the paper
+#     DOI does not exist. Keys with no value are omitted, not filled with filler.
+# TODO(citation): on acceptance, fill in `preferred-citation` with the paper DOI.
+#
+# NOTE on the licence -- DECIDED 2026-09-21, at the authors' instruction:
+#   source code      -> Apache-2.0   (LICENSE)
+#   docs             -> CC BY 4.0    (LICENSE-DOCS)
+#   Citation File Format permits only one `license` field, so it carries the
+#   software licence; the documentation licence is stated in LICENSE-DOCS,
+#   README.md and docs/THIRD_PARTY_NOTICES.md.
+
+# Repository note (2026-12-07): the manuscript is not hosted in this repository.
+# The primary model is CoVEvo (covevo_c1300, primary no-prior configuration, validation step 1300).
+# v1.1.0 is published (version DOI 10.5281/zenodo.24934326; concept DOI
+# 10.5281/zenodo.22893829). v1.0.0 remains at 10.5281/zenodo.22893830
+# (CoVEvo-prior, checkpoint-800).
+# The `version` field tracks the published deposit, not the repository.
+cff-version: 1.2.0
+
+message: >-
+  If you use CoVEvoAgent, please cite both the software itself and the paper
+  describing it. The paper citation will be added by the authors on acceptance;
+  until then, cite this repository and the version you used.
+
+title: "CoVEvoAgent: linking a quantitative PLM to traceable LLM reporting for SARS-CoV-2 genomic surveillance"
+
+type: software
+
+version: 1.1.0
+
+abstract: >-
+  Genomic surveillance of fast-evolving viruses such as SARS-CoV-2 generates sequences far faster
+  than their functional consequences can be interpreted. Surveillance claims often lack traceable
+  numerical support, and existing tools cover only one side: protein language models (PLMs) predict
+  mutation effects without report-level auditability, whereas reporting systems generate fluent
+  briefs without grounding each claim. Here, we propose CoVEvoAgent, a sequence-driven framework for
+  functional assessment and traceable reporting in SARS-CoV-2 genomic surveillance. We collected
+  17.4 million spike sequences and 29,051 deep mutational scanning (DMS) labels. CoVEvo, our
+  sequence-only model, uses ESM2-650M and was trained in two stages: domain-adaptive pretraining
+  (DAPT), then supervised fine-tuning. After DAPT, the adapted model improved its zero-shot
+  ProteinGym binding correlation from -0.018 to 0.440 and its expression correlation from 0.021 to
+  0.398. After supervised fine-tuning, CoVEvo achieved within-target Spearman correlations of 0.67
+  for ACE2 binding, 0.67 for RBD expression and 0.17 for single-antibody escape. Across 47
+  serological pairs, the DAPT and post-SFT CoVEvo representation distances correlated with
+  titer-derived distances at 0.440 and 0.575. CoVEvoAgent's single-agent reporting layer retrieves
+  numerical evidence and abstains when support is absent. In the tool-guarded condition, 415 of 416
+  numerical claims (99.8%) were tool-traced, and all 12 guarded briefs stated required abstentions.
+  A 100-card audit detected unsupported thresholds in at least 94 of 96 threshold card-seeds. By
+  separating what a substitution does to the spike protein from how a variant spreads, and by tracing
+  each reported number to its source, CoVEvoAgent offers a way to turn a sequence stream into a
+  ranked, source-linked shortlist for phenotypic follow-up.
+
+authors:
+  - given-names: Xiaobin
+    family-names: Xu
+    affiliation: "Zhejiang University; Shenzhen Loop Area Institute"
+  - given-names: Yihao
+    family-names: Wang
+    affiliation: "Zhejiang University"
+  - given-names: Yiyang
+    family-names: Shen
+    affiliation: "ZJU-UoE Institute, Zhejiang University"
+  - given-names: Yichang
+    family-names: Chen
+    affiliation: "Zhejiang University"
+  - given-names: Xue
+    family-names: Zhang
+    affiliation: "Zhejiang University"
+  - given-names: Wenyi
+    family-names: Zhao
+    affiliation: "Zhejiang University"
+  - given-names: Binbin
+    family-names: Zhou
+    affiliation: "School of Computer and Computing Science, Hangzhou City University"
+  - given-names: Ji
+    family-names: Cao
+    affiliation: "Zhejiang University"
+  - given-names: Yan
+    family-names: Lou
+    affiliation: "The First Affiliated Hospital, Zhejiang University School of Medicine"
+  - given-names: Qiaojun
+    family-names: He
+    affiliation: "Zhejiang University"
+    email: "qiaojunhe@zju.edu.cn"
+  - given-names: Zhan
+    family-names: Zhou
+    affiliation: "Zhejiang University"
+    email: "zhanzhou@zju.edu.cn"
+
+keywords:
+  - SARS-CoV-2
+  - Spike protein
+  - antigenic evolution
+  - protein language model
+  - ESM2
+  - LoRA
+  - domain-adaptive pretraining
+  - deep mutational scanning
+  - immune escape
+  - variant surveillance
+  - sequence-only prediction
+  - reproducibility
+
+license:
+  # Decided 2026-09-21 at the authors' instruction.  The documentation is
+  # additionally available under CC BY 4.0 -- see LICENSE-DOCS.
+  - "Apache-2.0"
+
+
+repository-code: "https://github.com/zjupgx/CoVEvoAgent"
+
+# Software DOI: the Zenodo deposit that carries the large files (model weights
+# and the five largest DMS splits). This is the v1.1.0 version DOI; the concept
+# DOI 10.5281/zenodo.22893829 always resolves to the newest version.
+doi: "10.5281/zenodo.24934326"
+
+# Date released: the Zenodo publication date of v1.1.0, 2026-12-07.
+date-released: "2026-12-07"
+
+# url: ""
+# contact:
+#   - family-names: ""
+#     given-names: ""
+#     email: ""
+
+# Companion manuscript -- status 2026-09-22: under review, not accepted, so no DOI
+# and no final title exist. Left commented out rather than filled with a guess.
+# Uncomment and complete after acceptance.
+# preferred-citation:
+#   type: article
+#   title: "<final title>"
+#   journal: "<journal>"
+#   doi: "<DOI>"
+#   authors:
+#     - family-names: "<Family>"
+#       given-names: "<Given>"
+
+references:
+  # Upstream resources that this software depends on and does not redistribute.
+  - type: software
+    title: "ESM-2 protein language models (esm2_t33_650M_UR50D)"
+    authors:
+      - name: "Meta AI (Facebook AI Research)"
+    repository-code: "https://huggingface.co/facebook/esm2_t33_650M_UR50D"
+    license: "MIT"
+  - type: software
+    title: "Hugging Face Transformers"
+    repository-code: "https://github.com/huggingface/transformers"
+  - type: software
+    title: "PEFT: Parameter-Efficient Fine-Tuning"
+    repository-code: "https://github.com/huggingface/peft"

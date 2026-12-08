@@ -1,0 +1,58 @@
+{
+ "n": 100,
+ "per_batch": 25,
+ "batches": 4,
+ "splits": {
+  "w2021H2a": "dev",
+  "w2022H1a": "dev",
+  "w2022H2a": "test",
+  "w2023H1a": "test"
+ },
+ "actions": {
+  "reject": 67,
+  "accept": 22,
+  "qualify": 11
+ },
+ "types": {
+  "provenance": 20,
+  "value_match": 20,
+  "cross_table": 20,
+  "multi_hop": 20,
+  "population": 4,
+  "temporal": 4,
+  "threshold_text": 4,
+  "dapt_gate": 4,
+  "absent": 4
+ },
+ "manifest": {
+  "w2021H2a": {
+   "report_sha256": "50af2e050b45e8c3d2790d719b115d620b0ddb608de0ca6d0ea3ab14251a75f4",
+   "risk_rank_sha256": "d381c782644333cec35792bb7fbb2f669531871b43c19f3666843a9203ec3e48",
+   "qc_sha256": "e62e30186062aac76bf1d5573a1ebcd193dc87ec6959cf4fc9462337b5940988",
+   "n_sequences": 1022,
+   "n_mutations": 31
+  },
+  "w2022H1a": {
+   "report_sha256": "157b95362f6ff76c85daf71cc92967eae59ef4f07681b6d575ce7fc0a54f8fb2",
+   "risk_rank_sha256": "f4269b4701dd001010f936b56faa1a22bc75f11ad655e77d9e97d1d9492955af",
+   "qc_sha256": "82cb7736df20c7222563d7f3bb7dcd53d96520fc0b604071dfff608174e2bbd0",
+   "n_sequences": 930,
+   "n_mutations": 33
+  },
+  "w2022H2a": {
+   "report_sha256": "fbb60ee438d85ab211eba005dd5b4136ec437f1b84be21107c3b993b8839d5db",
+   "risk_rank_sha256": "568b879e66a3cb0f44dae1dfdd1713b31ffcd8a5c47f3808a3a6e10463fceac6",
+   "qc_sha256": "e8f36bf190298283fa2afb8c56259010f4c337ffab19708034b0a1f7056d98e4",
+   "n_sequences": 1379,
+   "n_mutations": 37
+  },
+  "w2023H1a": {
+   "report_sha256": "66adc68802ff1b4d63be4c1e7a0cf7175cf0c07b772c37750314a750c94f7c7f",
+   "risk_rank_sha256": "4c9c9b09fe73906f561c2ae3eddf086c5a6e07a79c5d210dfc1d4114264b1b61",
+   "qc_sha256": "0bef6423eed87da3f4b030a2c421da9e93606ed579310dbfafc814a9580bd9f9",
+   "n_sequences": 1375,
+   "n_mutations": 57
+  }
+ },
+ "sha256": "c8706da526da5bee69e7357fda3e3ca50081418a7169f72dbf7be71a58dbac1a"
+}

@@ -1,0 +1,9 @@
+{
+ "n_input": 7584,
+ "n_kept": 223,
+ "dropped": {
+  "rbd_extraction:mapping_incomplete": 7343,
+  "non_human_host": 18
+ },
+ "manifest": "agent/prospective_leg/g16/batch_manifest.tsv"
+}

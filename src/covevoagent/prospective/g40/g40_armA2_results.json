@@ -1,0 +1,118 @@
+{
+ "prereg_version": "g40-armA2-v1",
+ "design": {
+  "origin": "2025-07",
+  "background_rule": "modal RBD haplotype over the three months ending at the origin, from the same contemporaneous table G39 built; ties by lexicographic order",
+  "background_months": [
+   "2025-05",
+   "2025-06",
+   "2025-07"
+  ],
+  "background_counts": 4979,
+  "background_mutations_vs_wuhan": [
+   "I332V",
+   "G339H",
+   "R346T",
+   "K356T",
+   "S371F",
+   "S373P",
+   "S375F",
+   "T376A",
+   "R403K",
+   "D405N",
+   "R408S",
+   "K417N",
+   "N440K",
+   "K444R",
+   "V445R",
+   "G446S",
+   "N450D",
+   "L452W",
+   "L455S",
+   "F456L",
+   "N460K",
+   "S477N",
+   "T478K",
+   "N481K",
+   "V483-",
+   "E484K",
+   "F486P",
+   "N487D",
+   "Q493E",
+   "Q498R",
+   "N501Y",
+   "Y505H"
+  ],
+  "channel": "dapt_pllr (masked-marginal PLLR through the DAPT adapter)",
+  "aggregation": "mean over the candidate's covered mutations (the G39 A1 shape, one channel)",
+  "arms": [
+   "ancestral (Wuhan RBD)",
+   "background (2025 modal RBD)"
+  ],
+  "identical_inputs": "same candidates, same mutation sets, same channel, same pairing - the arms differ in the background only",
+  "metric": "Spearman(score, fate) with a paired bootstrap over candidate haplotypes",
+  "endpoints": {
+   "primary": "delta_rho = rho(background) - rho(ancestral) with a paired 95% CI",
+   "secondary": [
+    "rho per arm and its CI",
+    "recall@10 per arm vs the prevalence baseline",
+    "the re-anchored stratum (candidates carrying >=1 re-anchored substitution)"
+   ]
+  },
+  "baselines": [
+   "peak frequency so far",
+   "recent growth",
+   "mutation count"
+  ]
+ },
+ "n_candidates": 296,
+ "n_both_arms": 122,
+ "n_reanchored_pairs": 66,
+ "n_skipped_mutant_on_background": 31,
+ "score_level": {
+  "ancestral_mean_pllr": -9.47,
+  "background_mean_pllr": -6.762,
+  "reading": "the background arm is systematically less disruptive (the substitution is scored against the residues that actually circulate) - a mechanism check, not an increment"
+ },
+ "arms": {
+  "ancestral": {
+   "spearman": 0.1132,
+   "recall@10": 0.4
+  },
+  "background": {
+   "spearman": 0.0705,
+   "recall@10": 0.6
+  }
+ },
+ "paired_delta_rho": -0.0427,
+ "paired_ci95": [
+  -0.2867,
+  0.1951
+ ],
+ "n_boot": 4000,
+ "baselines": {
+  "peak_past": {
+   "spearman": 0.7429,
+   "recall@10": 0.4
+  },
+  "recent_growth": {
+   "spearman": 0.7429,
+   "recall@10": 0.4
+  },
+  "n_mut": {
+   "spearman": -0.1527,
+   "recall@10": 0.0
+  }
+ },
+ "reanchored_stratum": {
+  "n": 122,
+  "ancestral": 0.1132,
+  "background": 0.0705
+ },
+ "stop_loss": {
+  "R1_fires": true,
+  "R2_fires": true,
+  "best_baseline_spearman": 0.7429,
+  "verdict": "R1 fires: the paired CI of delta-rho includes 0, so the background-aware score is not shipped and the negative is published"
+ }
+}

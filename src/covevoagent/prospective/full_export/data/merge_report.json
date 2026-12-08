@@ -1,0 +1,33 @@
+{
+ "chunks": 45,
+ "records_seen": 416178,
+ "records_kept": 149748,
+ "duplicates_dropped": 1280,
+ "before_min_date": 265080,
+ "bad_headers": 70,
+ "bad_header_examples": [
+  "<REDACTED: 5 malformed GISAID headers; accessions removed for distribution>"
+ ],
+ "min_date_filter": "2025-07-10",
+ "fasta": "agent/prospective_leg/full_export/data/window_ge20250710.fasta",
+ "bases_kept": 4448376079,
+ "metadata": "agent/prospective_leg/full_export/data/metadata_from_headers.tsv",
+ "monthly_kept": {
+  "2025-07": 14176,
+  "2025-08": 26294,
+  "2025-09": 27948,
+  "2025-10": 17713,
+  "2025-11": 10840,
+  "2025-12": 11231,
+  "2026-01": 11346,
+  "2026-02": 9372,
+  "2026-03": 7266,
+  "2026-04": 3848,
+  "2026-05": 2525,
+  "2026-06": 2737,
+  "2026-07": 2672,
+  "2026-08": 1773,
+  "2026-09": 7
+ },
+ "_redaction_note": "GISAID accessions and isolate names in the malformed-header examples were removed for distribution. Every count in this report is unchanged."
+}

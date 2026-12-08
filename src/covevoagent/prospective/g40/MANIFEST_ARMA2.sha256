@@ -1,0 +1,13 @@
+# Regenerated for the public release.
+#   original manifest sha256: 6838ae1d882bfccca11d7e643b0d3624a572a5faa678ea61509c42f9d5a86d17
+#   entries re-pointed at their location in this release and re-hashed.
+#   Files that are not distributed here are kept as explicit NOT_SHIPPED
+#   lines with the reason, so no entry is silently dropped.
+#   Scientific payloads (frozen prediction JSONs, result JSONs) are
+#   byte-identical to the originals; only file locators changed.
+
+NOT_SHIPPED  agent/prospective_leg/g39_sequence_risk/contemporaneous_haplotype_month_counts.pkl  (large intermediate (pickle) not shipped; regenerable from the pipeline)
+fe37af7506cbef2bf54cf70c0baf7cfa8c352e2f62be4b4690e7642ba50a9bc2  ../../../../src/covevoagent/prospective/g39_sequence_risk/g39_frozen.json
+NOT_SHIPPED  data/reference_spike.fasta  (sequence data (GISAID / reference) not redistributable)
+NOT_SHIPPED  agent/prospective_leg/g40/armA2_candidates.tsv  (GISAID-derived per-sequence table not redistributable; sha256 2f9fb9dd…f261927fd02)
+8c3514552a59fbacc69f2b08264d7102a9eb0ccffce40ded7eac0493246802b7  armA2_pairs.tsv

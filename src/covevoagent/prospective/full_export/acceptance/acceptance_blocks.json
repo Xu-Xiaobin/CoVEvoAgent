@@ -1,0 +1,176 @@
+{
+ "n_sequences": 131381,
+ "n_candidates": 552,
+ "n_hits": 59,
+ "n_blocks": 497,
+ "largest_block": 8,
+ "effective_n_kish": 374.3292383292383,
+ "mean_block_size": 1.1106639839034205,
+ "rho": {
+  "pred_fitness_plus_escape": 0.10349262123920631,
+  "pred_fitness": 0.05982119979325518,
+  "dapt_pllr": 0.26992100031854016,
+  "last_train_freq": 0.12187560450448925,
+  "train_max_freq": 0.2184677293120005
+ },
+ "rho_ci": {
+  "pred_fitness_plus_escape": [
+   0.014672416152489404,
+   0.19373332023312542
+  ],
+  "pred_fitness": [
+   -0.026316451695343374,
+   0.14618105561886569
+  ],
+  "dapt_pllr": [
+   0.18738622125432194,
+   0.353133968662504
+  ]
+ },
+ "delta_dapt_minus_prevalence": {
+  "point": 0.1480453958140509,
+  "ci": [
+   0.018237483993962748,
+   0.27506445982645783
+  ]
+ },
+ "delta_v3_minus_prevalence": {
+  "point": -0.01838298326528294,
+  "ci": [
+   -0.14145519770854892,
+   0.11164272355864624
+  ]
+ },
+ "bootstrap": {
+  "B": 2000,
+  "seed": 20260914,
+  "unit": "phi>=0.9 co-occurrence blocks (this batch)"
+ },
+ "top10_identical_to_first_pass": {
+  "pred_fitness_plus_escape": false,
+  "dapt_pllr": false,
+  "baseline_last_train_freq": false
+ },
+ "top10_same_mutation_order": {
+  "pred_fitness_plus_escape": true,
+  "dapt_pllr": true,
+  "baseline_last_train_freq": true
+ },
+ "score_coverage": {
+  "manifest_mutations": 1057,
+  "scored": 1057,
+  "missing": 0,
+  "extra": 0
+ },
+ "thin_vs_full": {
+  "window_sequences": [
+   3145,
+   131381
+  ],
+  "batch_sequences": [
+   8949,
+   131381
+  ],
+  "mutations_observed": [
+   192,
+   1057
+  ],
+  "novel_mutations": [
+   89,
+   716
+  ],
+  "hits": [
+   58,
+   59
+  ],
+  "base_rate": [
+   0.10507246376811594,
+   0.1068840579710145
+  ],
+  "novel_pair_share": [
+   0.5944830231777543,
+   0.5941577383292551
+  ],
+  "pred_fitness_plus_escape_p@10": [
+   0.3,
+   0.3
+  ],
+  "pred_fitness_plus_escape_p@20": [
+   0.3,
+   0.3
+  ],
+  "pred_fitness_plus_escape_p@50": [
+   0.2,
+   0.2
+  ],
+  "pred_fitness_plus_escape_spearman": [
+   0.12100068303615545,
+   0.10349262123920631
+  ],
+  "pred_fitness_p@10": [
+   0.3,
+   0.3
+  ],
+  "pred_fitness_p@20": [
+   0.3,
+   0.3
+  ],
+  "pred_fitness_p@50": [
+   0.22,
+   0.22
+  ],
+  "pred_fitness_spearman": [
+   0.08405807839361222,
+   0.05982119979325518
+  ],
+  "dapt_pllr_p@10": [
+   0.6,
+   0.6
+  ],
+  "dapt_pllr_p@20": [
+   0.35,
+   0.35
+  ],
+  "dapt_pllr_p@50": [
+   0.22,
+   0.22
+  ],
+  "dapt_pllr_spearman": [
+   0.20857366216358442,
+   0.26992100031854016
+  ],
+  "baseline_last_train_freq_p@10": [
+   0.9,
+   0.9
+  ],
+  "baseline_last_train_freq_p@20": [
+   0.9,
+   0.9
+  ],
+  "baseline_last_train_freq_p@50": [
+   0.64,
+   0.64
+  ],
+  "baseline_last_train_freq_spearman": [
+   0.20164960270963522,
+   0.12187560450448925
+  ],
+  "baseline_train_max_freq_p@10": [
+   0.5,
+   0.5
+  ],
+  "baseline_train_max_freq_p@20": [
+   0.35,
+   0.35
+  ],
+  "baseline_train_max_freq_p@50": [
+   0.4,
+   0.4
+  ],
+  "baseline_train_max_freq_spearman": [
+   0.21000896961471935,
+   0.2184677293120005
+  ]
+ },
+ "first_pass_dir": "agent/prospective_leg/prospective_metrics.json"
+}

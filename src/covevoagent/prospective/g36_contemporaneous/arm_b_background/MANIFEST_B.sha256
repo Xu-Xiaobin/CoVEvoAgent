@@ -1,0 +1,12 @@
+# Regenerated for the public release.
+#   original manifest sha256: 868075b4c4efafea1bd8341af436049cd7a49f292b3f6835ef5b41785032d663
+#   entries re-pointed at their location in this release and re-hashed.
+#   Files that are not distributed here are kept as explicit NOT_SHIPPED
+#   lines with the reason, so no entry is silently dropped.
+#   Scientific payloads (frozen prediction JSONs, result JSONs) are
+#   byte-identical to the originals; only file locators changed.
+
+NOT_SHIPPED  agent/prospective_leg/full_export/g16/batch_manifest.tsv  (GISAID-derived per-sequence table not redistributable)
+798c60132eb536ce9cf4273a8825c76d82eec4e5efcf33abab21f7aa9a5d3824  ../../../../src/covevoagent/prospective/g36_contemporaneous/g36_universe.json
+acff8a785eee102d3e93097e4b4ab5a494f464750c16a246f10b6c9a1ee1abbd  PROTOCOL_B.md
+b123c2b65c172dc09369eb5f528d2df89bfe31616dcda7edcb9c5c1013f0ee9a  build_background_b.py  (re-hashed: path refactor)

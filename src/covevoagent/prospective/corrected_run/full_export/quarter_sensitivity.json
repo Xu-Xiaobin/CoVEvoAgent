@@ -1,0 +1,286 @@
+{
+ "candidates": 552,
+ "quarters": {
+  "2025Q3": {
+   "n_sequences": 60403,
+   "n_mutations_observed": 362,
+   "hit_rate_ge_1pct": 0.0688,
+   "n_hits": 38,
+   "carry_forward_from_previous_quarter": null,
+   "rankings": {
+    "dapt_pllr": {
+     "spearman": 0.2708,
+     "p@10": 0.5,
+     "p@20": 0.3,
+     "p@50": 0.16
+    },
+    "v3_composite": {
+     "spearman": 0.155,
+     "p@10": 0.2,
+     "p@20": 0.25,
+     "p@50": 0.14
+    },
+    "v3_fitness": {
+     "spearman": 0.1106,
+     "p@10": 0.3,
+     "p@20": 0.2,
+     "p@50": 0.18
+    },
+    "baseline_last_train_freq": {
+     "spearman": 0.1137,
+     "p@10": 0.9,
+     "p@20": 0.85,
+     "p@50": 0.6
+    },
+    "baseline_train_max_freq": {
+     "spearman": 0.2669,
+     "p@10": 0.4,
+     "p@20": 0.25,
+     "p@50": 0.34
+    }
+   }
+  },
+  "2025Q4": {
+   "n_sequences": 34495,
+   "n_mutations_observed": 380,
+   "hit_rate_ge_1pct": 0.0906,
+   "n_hits": 50,
+   "carry_forward_from_previous_quarter": {
+    "predictor": "2025Q3",
+    "spearman": 0.7568,
+    "p@10": 1.0,
+    "p@20": 1.0,
+    "p@50": 0.86
+   },
+   "rankings": {
+    "dapt_pllr": {
+     "spearman": 0.267,
+     "p@10": 0.6,
+     "p@20": 0.35,
+     "p@50": 0.2
+    },
+    "v3_composite": {
+     "spearman": 0.15,
+     "p@10": 0.3,
+     "p@20": 0.3,
+     "p@50": 0.2
+    },
+    "v3_fitness": {
+     "spearman": 0.1024,
+     "p@10": 0.3,
+     "p@20": 0.3,
+     "p@50": 0.22
+    },
+    "baseline_last_train_freq": {
+     "spearman": 0.1559,
+     "p@10": 0.9,
+     "p@20": 0.9,
+     "p@50": 0.64
+    },
+    "baseline_train_max_freq": {
+     "spearman": 0.2514,
+     "p@10": 0.5,
+     "p@20": 0.3,
+     "p@50": 0.38
+    }
+   }
+  },
+  "2026Q1": {
+   "n_sequences": 24584,
+   "n_mutations_observed": 246,
+   "hit_rate_ge_1pct": 0.0942,
+   "n_hits": 52,
+   "carry_forward_from_previous_quarter": {
+    "predictor": "2025Q4",
+    "spearman": 0.7464,
+    "p@10": 1.0,
+    "p@20": 1.0,
+    "p@50": 1.0
+   },
+   "rankings": {
+    "dapt_pllr": {
+     "spearman": 0.2901,
+     "p@10": 0.6,
+     "p@20": 0.35,
+     "p@50": 0.22
+    },
+    "v3_composite": {
+     "spearman": 0.2177,
+     "p@10": 0.3,
+     "p@20": 0.3,
+     "p@50": 0.2
+    },
+    "v3_fitness": {
+     "spearman": 0.1668,
+     "p@10": 0.3,
+     "p@20": 0.3,
+     "p@50": 0.22
+    },
+    "baseline_last_train_freq": {
+     "spearman": 0.1765,
+     "p@10": 0.9,
+     "p@20": 0.9,
+     "p@50": 0.64
+    },
+    "baseline_train_max_freq": {
+     "spearman": 0.2516,
+     "p@10": 0.5,
+     "p@20": 0.35,
+     "p@50": 0.4
+    }
+   }
+  },
+  "2026Q2": {
+   "n_sequences": 7793,
+   "n_mutations_observed": 163,
+   "hit_rate_ge_1pct": 0.0924,
+   "n_hits": 51,
+   "carry_forward_from_previous_quarter": {
+    "predictor": "2026Q1",
+    "spearman": 0.7335,
+    "p@10": 1.0,
+    "p@20": 1.0,
+    "p@50": 0.96
+   },
+   "rankings": {
+    "dapt_pllr": {
+     "spearman": 0.279,
+     "p@10": 0.6,
+     "p@20": 0.35,
+     "p@50": 0.22
+    },
+    "v3_composite": {
+     "spearman": 0.1975,
+     "p@10": 0.3,
+     "p@20": 0.3,
+     "p@50": 0.2
+    },
+    "v3_fitness": {
+     "spearman": 0.1217,
+     "p@10": 0.3,
+     "p@20": 0.3,
+     "p@50": 0.22
+    },
+    "baseline_last_train_freq": {
+     "spearman": 0.1909,
+     "p@10": 0.9,
+     "p@20": 0.9,
+     "p@50": 0.64
+    },
+    "baseline_train_max_freq": {
+     "spearman": 0.2419,
+     "p@10": 0.5,
+     "p@20": 0.35,
+     "p@50": 0.4
+    }
+   }
+  },
+  "2026Q3": {
+   "n_sequences": 4106,
+   "n_mutations_observed": 109,
+   "hit_rate_ge_1pct": 0.0924,
+   "n_hits": 51,
+   "carry_forward_from_previous_quarter": {
+    "predictor": "2026Q2",
+    "spearman": 0.7162,
+    "p@10": 1.0,
+    "p@20": 1.0,
+    "p@50": 0.98
+   },
+   "rankings": {
+    "dapt_pllr": {
+     "spearman": 0.1844,
+     "p@10": 0.6,
+     "p@20": 0.35,
+     "p@50": 0.2
+    },
+    "v3_composite": {
+     "spearman": 0.2271,
+     "p@10": 0.3,
+     "p@20": 0.3,
+     "p@50": 0.2
+    },
+    "v3_fitness": {
+     "spearman": 0.1496,
+     "p@10": 0.3,
+     "p@20": 0.3,
+     "p@50": 0.22
+    },
+    "baseline_last_train_freq": {
+     "spearman": 0.2754,
+     "p@10": 0.9,
+     "p@20": 0.9,
+     "p@50": 0.64
+    },
+    "baseline_train_max_freq": {
+     "spearman": 0.1884,
+     "p@10": 0.5,
+     "p@20": 0.3,
+     "p@50": 0.38
+    }
+   }
+  }
+ },
+ "spearman_across_quarters": {
+  "dapt_pllr": {
+   "values": [
+    0.2708,
+    0.267,
+    0.2901,
+    0.279,
+    0.1844
+   ],
+   "min": 0.1844,
+   "max": 0.2901,
+   "sign_stable": true
+  },
+  "v3_composite": {
+   "values": [
+    0.155,
+    0.15,
+    0.2177,
+    0.1975,
+    0.2271
+   ],
+   "min": 0.15,
+   "max": 0.2271,
+   "sign_stable": true
+  },
+  "v3_fitness": {
+   "values": [
+    0.1106,
+    0.1024,
+    0.1668,
+    0.1217,
+    0.1496
+   ],
+   "min": 0.1024,
+   "max": 0.1668,
+   "sign_stable": true
+  },
+  "baseline_last_train_freq": {
+   "values": [
+    0.1137,
+    0.1559,
+    0.1765,
+    0.1909,
+    0.2754
+   ],
+   "min": 0.1137,
+   "max": 0.2754,
+   "sign_stable": true
+  },
+  "baseline_train_max_freq": {
+   "values": [
+    0.2669,
+    0.2514,
+    0.2516,
+    0.2419,
+    0.1884
+   ],
+   "min": 0.1884,
+   "max": 0.2669,
+   "sign_stable": true
+  }
+ }
+}

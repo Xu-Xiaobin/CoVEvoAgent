@@ -1,0 +1,55 @@
+{
+ "prereg_version": "g40-serology-v1",
+ "n_variants": 11,
+ "variants": [
+  "B.1.1.7",
+  "B.1.351",
+  "B.1.617.2",
+  "B.1.621",
+  "BA.1",
+  "BA.1.1",
+  "BA.2",
+  "BA.2.12.1",
+  "BA.4/BA.5",
+  "C.37",
+  "P.1"
+ ],
+ "panels": {
+  "grewar_antigenic_dist_human": {
+   "note": "D614G not in the covered variant set"
+  },
+  "grewar_antigenic_dist_merged": {
+   "note": "D614G not in the covered variant set"
+  },
+  "wilks2023": {
+   "n_pairs": 47,
+   "label": "Wilks ID50 titer distance",
+   "pairs_dropped_variant_uncovered": 11,
+   "embedding": {
+    "spearman": 0.44
+   },
+   "hamming": {
+    "spearman": 0.269
+   },
+   "blosum": {
+    "spearman": 0.2833
+   },
+   "zero_model": {
+    "mean": 0.0174,
+    "pct95": 0.33
+   },
+   "delta_embedding_minus_blosum": 0.151,
+   "delta_ci95": [
+    -0.1396,
+    0.4583
+   ],
+   "S1_fires": true
+  }
+ },
+ "stop_loss": {
+  "S1_fires_in": [
+   "wilks2023"
+  ],
+  "verdict": "S1 fires on every panel with enough pairs: the embedding adds nothing over sequence identity, so the output is downgraded to a documented orientation hint"
+ }
+}

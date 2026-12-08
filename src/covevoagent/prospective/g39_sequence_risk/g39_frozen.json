@@ -1,0 +1,265 @@
+{
+ "prereg_version": "g39-leg1-v1",
+ "goal": "G39 leg 1 - sequence-level risk: the aggregation family, frozen and evaluated once",
+ "created_utc": "2026-09-16T14:17:52Z",
+ "repo_head_at_build": "b239a7c9f488096c29ca7b3cf1eb5f0599556d83",
+ "builder": "agent/prospective_leg/g39_sequence_risk/freeze_g39.py",
+ "evidence_rung": "retrospective, held-out origin + contemporaneous universe (report 17.4 rung 3)",
+ "claim_boundary": "This file fixes the design before any sequence-level outcome is read. It asserts nothing about performance. Immutable: any change requires a new version and a written reason, and the evaluation of this version must still be reported.",
+ "question": "Does aggregating per-mutation functional scores into a per-sequence score identify the new sequences that subsequently spread - and does it add anything over 'how common has it already been'?",
+ "why_again": {
+  "g26_reported": "mean_z, four origins, recall@10 = 0.0 at all four (report 15)",
+  "g26_gaps": [
+   "no held-out origin: a rule that looked good at one origin could not be checked anywhere",
+   "candidates drawn from a 2022-and-earlier universe where the model's information about late mutations is structurally near-zero",
+   "one aggregation rule; max_z was secondary only"
+  ],
+  "new_test_bed": "the contemporaneous 2024-09..2026-09 export, which G26 could not touch because a pre-window is required before any origin"
+ },
+ "comparability_check": {
+  "what": "before freezing, the G39 scoring path was run against the G26 universe and compared with G26's published per-origin numbers (report 15) - a reproduction of already-published results, not an outcome of this evaluation",
+  "rule": "A1 (mean risk_z) on the G26 table, same candidate rule and endpoints",
+  "result": {
+   "2021-06": {
+    "rho": 0.0791,
+    "g26_published": 0.0791,
+    "n": 541
+   },
+   "2021-12": {
+    "rho": -0.1819,
+    "g26_published": -0.1819,
+    "n": 383
+   },
+   "2022-06": {
+    "rho": 0.1817,
+    "g26_published": 0.1817,
+    "n": 267
+   },
+   "2022-12": {
+    "rho": 0.2005,
+    "g26_published": 0.2005,
+    "n": 159
+   }
+  },
+  "verdict": "exact to four decimals at all four origins, with recall@10 = 0.00 reproduced; the two implementations agree, so any difference later in this evaluation comes from the new rules or the new universe, not from a different scoring path"
+ },
+ "z_references": {
+  "source": "Wuhan_Hu_1 DMS predictions, train+valid+test (the deployment's pool)",
+  "rule": "mean and population sd over the whole pool, no filtering",
+  "stats": {
+   "ACE2_binding": {
+    "mu": 0.4586573748265083,
+    "sd": 0.33547096336790333,
+    "n": 3768
+   },
+   "RBD_expression": {
+    "mu": 0.6980128193718984,
+    "sd": 0.301735068468028,
+    "n": 3772
+   },
+   "LY_CoV1404_escape": {
+    "mu": 0.015557957784147935,
+    "sd": 0.06401281860468085,
+    "n": 2389
+   }
+  },
+  "n_pool_mutations": 3778
+ },
+ "reference_frame": {
+  "declared": "pool",
+  "why": "A pooled mutation keeps the POOL's own per-mutation record and is never topped up from another source. That is the frame G26 used, so the A1/incumbent arm reproduces its published numbers exactly - which is what makes a difference in the new rules attributable to the rules rather than to a changed frame. Mutations outside the pool (the contemporaneous export's own) enter with all three assays, which is their only available definition.",
+  "measured_consequence": "974 mutations are present in both sources and 290 of them have no escape label in the pool, so under the pool frame their risk_z is a two-assay mean. A frame that topped them up from the contemporaneous export would raise A1 at 2021-06 from 0.0791 to 0.1054 and change the candidate set from 541 to 565 - i.e. the frame alone moves the incumbent across its published value.",
+  "alternative_rejected": "'deployed' (every mutation carries all three assays) is what the loop's own `rank` computes, but it is NOT frozen here because it cannot reproduce the published incumbent; it is reported as a sensitivity instead.",
+  "defect_history": [
+   "attempt 1 merged export-first with `update(pool)`: the pool's bare 'ACE2_binding' and the export's 'v3_ACE2_binding' coexisted and both entered the z-mean (290 mutations contaminated).",
+   "attempt 2 added a key map but stayed export-first: same coexistence for the remaining keys.",
+   "attempt 3 went pool-first but called `setdefault(m, {}).update(v)` on the pool's own dicts, mutating them in place; the symptom surfaced 290 mutations later as a corrupted frame with no visible cause.",
+   "the merge now copies pool records and never writes to them, and the evaluator asserts that no pool record gained an assay (raising SystemExit if it did)."
+  ]
+ },
+ "families": [
+  {
+   "id": "A1",
+   "name": "mean_risk_z",
+   "channel": "risk_z",
+   "stat": "mean",
+   "what": "the deployed composite: mean of the per-mutation z-scores over the three assays",
+   "role": "incumbent (G26's primary)"
+  },
+  {
+   "id": "A2",
+   "name": "max_risk_z",
+   "channel": "risk_z",
+   "stat": "max",
+   "what": "'one dangerous change is enough'",
+   "role": "the aggregation proposed for a first try; G26 kept it secondary because a max over many draws inflates with mutation count, so the count is reported as a control"
+  },
+  {
+   "id": "A3",
+   "name": "trimmed_mean_risk_z",
+   "channel": "risk_z",
+   "stat": "trimmed_mean",
+   "trim_fraction": 0.1,
+   "what": "risk_z mean after dropping the top and bottom decile",
+   "role": "robustness against single-mutation and length artefacts"
+  },
+  {
+   "id": "A4",
+   "name": "mean_dapt_pllr",
+   "channel": "dapt_pllr",
+   "stat": "mean",
+   "what": "mean DAPT PLLR over the haplotype's mutations (no assay z)",
+   "role": "the single best-performing channel in every prospective leg so far (p@10 0.60 vs composite 0.30)"
+  },
+  {
+   "id": "A5",
+   "name": "mean_risk_z_novel_only",
+   "channel": "risk_z",
+   "stat": "mean",
+   "novel_only": true,
+   "what": "risk_z mean restricted to mutations NOT in the reference pool (i.e. never seen in the training-era DMS label set)",
+   "role": "tests whether novelty is where the signal is (G28's decisive stratum)",
+   "fallback": "if a haplotype has no novel covered mutation the rule returns null"
+  }
+ ],
+ "selection": {
+  "fits_on": [
+   "2021-06",
+   "2021-12",
+   "2022-06"
+  ],
+  "criterion": "median Spearman(score, fate) across the fit origins",
+  "tie_break": [
+   "fewer components (parsimony)",
+   "rule id ascending"
+  ],
+  "primary_rule": "selected from the fit origins only; the held-out origin is never used to choose",
+  "family_reported": "every rule is reported on every bed with a block-bootstrap CI"
+ },
+ "origins": {
+  "fit": [
+   "2021-06",
+   "2021-12",
+   "2022-06"
+  ],
+  "held_out": "2022-12",
+  "contemporaneous": {
+   "origin": "2025-07",
+   "universe": "2024-09..2026-09 export",
+   "note": "G26 could not evaluate this era at sequence level"
+  },
+  "discovery_months": 3,
+  "fate_months": 12
+ },
+ "candidates": {
+  "rule": "already present but rare: >= 2 observations and < 1% frequency within the three months ending at the origin, and >= 2 covered mutations",
+  "rationale": "the sequence-level analogue of the G11 rare cohort; defining candidates as 'first appearing after the origin' silently removes every eventual winner",
+  "baselines_available_at_origin_only": true
+ },
+ "endpoints": {
+  "primary": "haplotype peak monthly frequency over the 12 months after the origin",
+  "recall": "share of the realized top-5 fates inside the model's top-10 shortlist",
+  "set_endpoint": "top-10 shortlist vs the haplotypes reaching >= 10% in the fate window (Jaccard + recall)"
+ },
+ "baselines": [
+  {
+   "id": "B1",
+   "name": "peak_frequency_so_far",
+   "what": "how common it has already been"
+  },
+  {
+   "id": "B2",
+   "name": "recent_growth",
+   "what": "change in frequency over the last 3 months"
+  },
+  {
+   "id": "B3",
+   "name": "n_mutations",
+   "what": "mutation count (the max/trim confound control)"
+  },
+  {
+   "id": "B4",
+   "name": "tie_break_control",
+   "what": "random tie-breaking on the score (500 draws) - the report 29 lesson that a pooled rho difference must be shown not to come from tie handling"
+  }
+ ],
+ "statistics": {
+  "per_origin": "Spearman with a permutation p-value over the candidate set",
+  "bootstrap": "resample candidate haplotypes with replacement, 2000 draws, 95% percentile CI",
+  "block_note": "the G26 table has no phi>=0.9 block structure (that is a mutation-level construct computed in G27/G30/G36); haplotype-level resampling is therefore the unit here and the limitation is stated rather than implied",
+  "multiplicity": "the whole family is reported with CIs; no p-value is selected after the fact"
+ },
+ "stop_loss": [
+  {
+   "id": "L1",
+   "rule": "if no rule beats carry-forward (B1) with a CI excluding 0 on the HELD-OUT origin, the sequence-level score is not shipped"
+  },
+  {
+   "id": "L2",
+   "rule": "and if the same holds in the contemporaneous universe, the same conclusion stands there"
+  },
+  {
+   "id": "L3",
+   "rule": "on L1+L2 firing: publish the negative (including the recall@10 = 0.0 replication), keep only the documented triage label, and do not add rules or re-tune thresholds after seeing the held-out numbers"
+  },
+  {
+   "id": "L4",
+   "rule": "the reference frame (pool statistics) is fixed above; deriving them from the evaluated universe would make the score self-referential"
+  }
+ ],
+ "inputs": [
+  {
+   "path": "Agent/output/seq_risk/haplotype_month_counts.pkl",
+   "role": "G26 haplotype x month table (2021-2025 era)",
+   "sha256": "62000549ae078b258db1988e55b23e739a5e6ef39d065c66c72b33010bd2fcf0",
+   "size_bytes": 13470150
+  },
+  {
+   "path": "Agent/output/seq_risk/seq_risk_report.json",
+   "role": "G26 published per-origin results (for the comparability check)",
+   "sha256": "05d216facca1058e4b0e72013abff64177ec5c607568a6c9a1f4e0b00ae02a55",
+   "size_bytes": 5368
+  },
+  {
+   "path": "agent/prospective_leg/g39_sequence_risk/contemporaneous_haplotype_month_counts.pkl",
+   "role": "G39 contemporaneous haplotype x month table",
+   "sha256": "499cbb8e6387ae15d946ad7459e19a681595d8032abea8860337ef36d441b8b2",
+   "size_bytes": 1585317
+  },
+  {
+   "path": "agent/prospective_leg/g39_sequence_risk/contemporaneous_table_summary.json",
+   "role": "G39 contemporaneous table build summary",
+   "sha256": "b0f34900c8467877af0acf1a7bc9ff058348128699099d70c37b5e8a32459345",
+   "size_bytes": 785
+  },
+  {
+   "path": "agent/prospective_leg/full_export/g16/scores.tsv",
+   "role": "per-mutation scores for the contemporaneous era (deployed path)",
+   "sha256": "553735513532023580a2cf364647b2d8309decec9d0024f7aed85b6c55e4e350",
+   "size_bytes": 66102
+  },
+  {
+   "path": "esm_ft/esm_rbd_dapt/output/dms_sft/dms_sft_v3_muteffect_20260624_1529/eval_v3_independent/dms_sft_v3_predictions_train.tsv",
+   "role": "pool: v3 predictions (train)",
+   "sha256": "d8a01768f552665f67009ced6826af49bfaea74cd70cc8bd3aea4a064fb346d9",
+   "size_bytes": 3468910
+  },
+  {
+   "path": "esm_ft/esm_rbd_dapt/output/dms_sft/dms_sft_v3_muteffect_20260624_1529/eval_v3_independent/dms_sft_v3_predictions_valid.tsv",
+   "role": "pool: v3 predictions (valid)",
+   "sha256": "97bba4ccacd51575021d20485a937837e2a8f3178b75a67557050ec960bbc15f",
+   "size_bytes": 450793
+  },
+  {
+   "path": "esm_ft/esm_rbd_dapt/output/dms_sft/dms_sft_v3_muteffect_20260624_1529/eval_v3_independent/dms_sft_v3_predictions_test.tsv",
+   "role": "pool: v3 predictions (test)",
+   "sha256": "4598c84e8b6fdfe9bf8a1e0368e92b43ff10da13e35dc56fcbc23c960f76cbf1",
+   "size_bytes": 415473
+  }
+ ],
+ "evaluation_protocol": {
+  "evaluator": "agent/prospective_leg/g39_sequence_risk/evaluate_g39.py",
+  "tamper_check": "the evaluator recomputes every input hash in MANIFEST_G39.sha256 and refuses to run if one moved",
+  "single_shot": "the held-out origin and the contemporaneous universe are evaluated once"
+ }
+}

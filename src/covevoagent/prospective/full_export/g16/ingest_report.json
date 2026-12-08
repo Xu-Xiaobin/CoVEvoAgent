@@ -1,0 +1,31 @@
+{
+ "kept": 131381,
+ "dropped": {
+  "rbd_high_x": 18366,
+  "nonstandard_substitution": 3
+ },
+ "manifest": "g16/batch_manifest.tsv",
+ "qc_status": {
+  "good": 114440,
+  "mediocre": 18344,
+  "bad": 16963
+ },
+ "top_lineages": {
+  "XFG": 67646,
+  "PQ": 18425,
+  "QF": 6043,
+  "NB": 5271,
+  "RE": 2140,
+  "RC": 2006,
+  "NY": 1729,
+  "SV": 1578,
+  "RF": 1379,
+  "PE": 1342
+ },
+ "nonstandard_substitutions_skipped": {
+  "L387*": 1,
+  "P527*": 1,
+  "Q414*": 1
+ },
+ "note": "dropped['nonstandard_substitution'] counts SEQUENCES carrying a residue outside the 20 standard amino acids (stop-gain); those substitutions are excluded from the mutations column and from n_substitutions."
+}

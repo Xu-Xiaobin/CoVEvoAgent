@@ -1,0 +1,47 @@
+Documentation — CC BY 4.0
+=========================
+
+Copyright 2026 the CoVEvoAgent authors.
+
+The documentation and data dictionaries in this repository are
+licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0).  You are free to share and adapt this material for any purpose,
+including commercially, provided you give appropriate credit, link to the
+licence, and indicate if changes were made.
+
+To view a copy of this licence, visit:
+
+    https://creativecommons.org/licenses/by/4.0/legalcode
+
+The human-readable summary is at:
+
+    https://creativecommons.org/licenses/by/4.0/
+
+Scope
+-----
+Covered by CC BY 4.0:
+
+  * docs/                     (this document set)
+  * README.md, CITATION.cff
+
+Not covered by CC BY 4.0:
+
+  * src/ and the shell scripts in this repository -- Apache License 2.0, see
+    LICENSE;
+  * data/prepared/ -- derived from the public Starr / Bloom-lab deep mutational
+    scanning releases; redistributed with citation and subject to the upstream
+    terms.  Credit the upstream studies if you reuse it;
+  * data/antibody/ -- public RCSB PDB entries; credit the PDB entries;
+  * the GISAID-derived material described in docs/THIRD_PARTY_NOTICES.md,
+    none of which is distributed here.
+
+Attribution
+-----------
+A suitable attribution for reuse of the documentation or data dictionaries is:
+
+    CoVEvoAgent authors (2026). CoVEvoAgent: <paper title>.
+    <repository URL>.  Licensed CC BY 4.0.
+
+The final paper citation will be added to CITATION.cff and README.md by the
+authors before publication; until then those fields are marked as placeholders
+rather than filled in with a guess.

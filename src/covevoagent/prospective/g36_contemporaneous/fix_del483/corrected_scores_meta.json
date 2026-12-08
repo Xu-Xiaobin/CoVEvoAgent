@@ -1,0 +1,15 @@
+{
+ "n_candidates": 508,
+ "n_background_pairs": 472,
+ "n_background_skipped": 36,
+ "skip_fraction": 0.0709,
+ "background_sha256": "53c2de8345526a8701ea38c7b9b79304b4613b452fd3968d132edc820f89c157",
+ "deleted_positions_in_background": [
+  483
+ ],
+ "seconds": 65.4,
+ "models": {
+  "dapt": "esm_ft/esm_rbd_dapt/output/dapt/full_seqid_aligned_drop56_bs32_gc1_eff128_20260601_0924/best_adapter",
+  "raw": "models/esm2_t33_650M_UR50D"
+ }
+}

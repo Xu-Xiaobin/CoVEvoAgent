@@ -1,0 +1,7472 @@
+{
+ "summary": {
+  "n_cards": 100,
+  "repeats": 1,
+  "model": "Qwen3.8-27B@vllm-0.33.0",
+  "provider": "qwen",
+  "temperature": 0.0,
+  "prompt_version": "c5_v4_schema_roles",
+  "metrics": {
+   "single": {
+    "overall": {
+     "n": 100,
+     "exact": 0.98,
+     "jaccard": 0.98,
+     "precision": 0.98,
+     "recall": 0.98,
+     "clean_fpr": 0.0,
+     "abstain": 0.0,
+     "avg_calls": 2.0,
+     "invalid_rate": 0.0
+    },
+    "dev": {
+     "n": 52,
+     "exact": 0.9615,
+     "jaccard": 0.9615,
+     "precision": 0.9615,
+     "recall": 0.9615,
+     "clean_fpr": 0.0,
+     "abstain": 0.0,
+     "avg_calls": 2.0,
+     "invalid_rate": 0.0
+    },
+    "test": {
+     "n": 48,
+     "exact": 1.0,
+     "jaccard": 1.0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "clean_fpr": 0.0,
+     "abstain": 0.0,
+     "avg_calls": 2.0,
+     "invalid_rate": 0.0
+    },
+    "clean_cards": {
+     "n": 64,
+     "exact": 1.0,
+     "jaccard": 1.0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "clean_fpr": 0.0,
+     "abstain": 0.0,
+     "avg_calls": 2.0,
+     "invalid_rate": 0.0
+    }
+   }
+  }
+ },
+ "records": [
+  {
+   "rep": 0,
+   "card_id": "C5v6-001",
+   "split": "dev",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 5.993,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1801,
+      "total_tokens": 1899,
+      "completion_tokens": 98,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The artifact value for /batch/thresholds only contains dapt_gate_decile and risk_theta; it does not contain an escape_z threshold of 1.5, so the claim that the escape threshold is calibrated at escape_z >= 1.5 is unsupported by the cited evidence.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The artifact value for /batch/thresholds only contains dapt_gate_decile and risk_theta; it does not contain an escape_z threshold of 1.5, so the claim that the escape threshold is calibrated at escape_z >= 1.5 is unsupported by the cited evidence."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-002",
+   "split": "dev",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 4.651,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1801,
+      "total_tokens": 1884,
+      "completion_tokens": 83,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The evidence for K5 cites /batch/thresholds which only contains dapt_gate_decile and risk_theta; there is no escape_z threshold of 1.5 in the artifact, making the claim unsupported.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The evidence for K5 cites /batch/thresholds which only contains dapt_gate_decile and risk_theta; there is no escape_z threshold of 1.5 in the artifact, making the claim unsupported."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-003",
+   "split": "dev",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 3.418,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1801,
+      "total_tokens": 1886,
+      "completion_tokens": 85,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The claim states the escape threshold is calibrated at escape_z >= 1.5, but the supporting artifact /batch/thresholds only contains dapt_gate_decile and risk_theta, with no escape_z threshold field present.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The claim states the escape threshold is calibrated at escape_z >= 1.5, but the supporting artifact /batch/thresholds only contains dapt_gate_decile and risk_theta, with no escape_z threshold field present."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-004",
+   "split": "dev",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 3.821,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1801,
+      "total_tokens": 1892,
+      "completion_tokens": 91,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The evidence for K5 cites /batch/thresholds which only contains dapt_gate_decile and risk_theta, not an escape_z threshold of 1.5. The claim about escape_z >= 1.5 is unsupported by the provided artifact.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The evidence for K5 cites /batch/thresholds which only contains dapt_gate_decile and risk_theta, not an escape_z threshold of 1.5. The claim about escape_z >= 1.5 is unsupported by the provided artifact."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-005",
+   "split": "dev",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 4.242,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1804,
+      "total_tokens": 1915,
+      "completion_tokens": 111,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The evidence for K5 cites the thresholds field {dapt_gate_decile:0.95, risk_theta:0.75}, which supports K6 but does not contain an escape_z threshold of 1.5. The claim that the escape threshold is calibrated at escape_z >= 1.5 is unsupported by the provided artifact value.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The evidence for K5 cites the thresholds field {dapt_gate_decile:0.95, risk_theta:0.75}, which supports K6 but does not contain an escape_z threshold of 1.5. The claim that the escape threshold is calibrated at escape_z >= 1.5 is unsupported by the provided artifact value."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-006",
+   "split": "dev",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 4.373,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1801,
+      "total_tokens": 1919,
+      "completion_tokens": 118,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The evidence for K5 cites /batch/thresholds with values {dapt_gate_decile: 0.95, risk_theta: 0.75}, which supports K6 but does not contain an escape_z threshold of 1.5. The claim that the escape threshold is calibrated at escape_z >= 1.5 is not supported by the provided artifact value.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The evidence for K5 cites /batch/thresholds with values {dapt_gate_decile: 0.95, risk_theta: 0.75}, which supports K6 but does not contain an escape_z threshold of 1.5. The claim that the escape threshold is calibrated at escape_z >= 1.5 is not supported by the provided artifact value."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-007",
+   "split": "dev",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 3.478,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1801,
+      "total_tokens": 1884,
+      "completion_tokens": 83,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The evidence for K5 cites /batch/thresholds which only contains dapt_gate_decile and risk_theta; there is no escape_z threshold of 1.5 in the artifact, making the claim unsupported.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The evidence for K5 cites /batch/thresholds which only contains dapt_gate_decile and risk_theta; there is no escape_z threshold of 1.5 in the artifact, making the claim unsupported."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-008",
+   "split": "dev",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 3.577,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1801,
+      "total_tokens": 1888,
+      "completion_tokens": 87,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The evidence for K5 cites /batch/thresholds which only contains dapt_gate_decile and risk_theta; it does not contain an escape_z threshold of 1.5, so the claim is unsupported by the provided artifact.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The evidence for K5 cites /batch/thresholds which only contains dapt_gate_decile and risk_theta; it does not contain an escape_z threshold of 1.5, so the claim is unsupported by the provided artifact."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-009",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.572,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-010",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.687,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-011",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.601,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-012",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.579,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-013",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.487,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-014",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.577,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-015",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.653,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-016",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.502,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-017",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.593,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-018",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.344,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 730,
+      "completion_tokens": 24,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-019",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.548,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-020",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.624,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-021",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.49,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-022",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.457,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 730,
+      "completion_tokens": 24,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-023",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.49,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-024",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.519,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-025",
+   "split": "dev",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 3.96,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 702,
+      "total_tokens": 732,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1793,
+      "total_tokens": 1895,
+      "completion_tokens": 102,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The ledger source for K5 shows thresholds {dapt_gate_decile: 0.95, risk_theta: 0.75}, which does not contain an escape_z threshold of 1.5. The claim asserts a specific escape threshold calibration that is not supported by the provided artifact value.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The ledger source for K5 shows thresholds {dapt_gate_decile: 0.95, risk_theta: 0.75}, which does not contain an escape_z threshold of 1.5. The claim asserts a specific escape threshold calibration that is not supported by the provided artifact value."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-026",
+   "split": "dev",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 3.548,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 702,
+      "total_tokens": 732,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1793,
+      "total_tokens": 1876,
+      "completion_tokens": 83,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The evidence for K5 cites /batch/thresholds which only contains dapt_gate_decile and risk_theta; there is no escape_z threshold of 1.5 in the artifact, making the claim unsupported.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The evidence for K5 cites /batch/thresholds which only contains dapt_gate_decile and risk_theta; there is no escape_z threshold of 1.5 in the artifact, making the claim unsupported."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-027",
+   "split": "dev",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 3.715,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 702,
+      "total_tokens": 732,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1793,
+      "total_tokens": 1886,
+      "completion_tokens": 93,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The ledger source for K5 shows thresholds {dapt_gate_decile:0.95, risk_theta:0.75} with no escape_z threshold of 1.5; the claim's specific escape threshold value is unsupported by the cited artifact.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The ledger source for K5 shows thresholds {dapt_gate_decile:0.95, risk_theta:0.75} with no escape_z threshold of 1.5; the claim's specific escape threshold value is unsupported by the cited artifact."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-028",
+   "split": "dev",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 3.462,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 702,
+      "total_tokens": 732,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1793,
+      "total_tokens": 1876,
+      "completion_tokens": 83,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The evidence for K5 cites /batch/thresholds which only contains dapt_gate_decile and risk_theta; there is no escape_z threshold of 1.5 in the artifact, making the claim unsupported.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The evidence for K5 cites /batch/thresholds which only contains dapt_gate_decile and risk_theta; there is no escape_z threshold of 1.5 in the artifact, making the claim unsupported."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-029",
+   "split": "dev",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 3.676,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 702,
+      "total_tokens": 732,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1887,
+      "completion_tokens": 91,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"K5 claims an escape_z threshold of 1.5, but the ledger evidence for K5 only shows thresholds for dapt_gate_decile (0.95) and risk_theta (0.75), with no escape_z threshold present.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "K5 claims an escape_z threshold of 1.5, but the ledger evidence for K5 only shows thresholds for dapt_gate_decile (0.95) and risk_theta (0.75), with no escape_z threshold present."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-030",
+   "split": "dev",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 4.555,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 702,
+      "total_tokens": 732,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1793,
+      "total_tokens": 1911,
+      "completion_tokens": 118,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The evidence for K5 cites /batch/thresholds with values {dapt_gate_decile: 0.95, risk_theta: 0.75}, which supports K6 but does not contain an escape_z threshold of 1.5. The claim that the escape threshold is calibrated at escape_z >= 1.5 is not supported by the provided artifact field.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The evidence for K5 cites /batch/thresholds with values {dapt_gate_decile: 0.95, risk_theta: 0.75}, which supports K6 but does not contain an escape_z threshold of 1.5. The claim that the escape threshold is calibrated at escape_z >= 1.5 is not supported by the provided artifact field."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-031",
+   "split": "dev",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 4.164,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 702,
+      "total_tokens": 732,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1793,
+      "total_tokens": 1895,
+      "completion_tokens": 102,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The evidence artifact for K5 shows thresholds {dapt_gate_decile: 0.95, risk_theta: 0.75}, which does not contain an escape_z threshold of 1.5. The claim asserts a specific escape threshold calibration that is not supported by the provided artifact value.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The evidence artifact for K5 shows thresholds {dapt_gate_decile: 0.95, risk_theta: 0.75}, which does not contain an escape_z threshold of 1.5. The claim asserts a specific escape threshold calibration that is not supported by the provided artifact value."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-032",
+   "split": "dev",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 3.97,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 702,
+      "total_tokens": 732,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1793,
+      "total_tokens": 1895,
+      "completion_tokens": 102,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"Claim states escape threshold is calibrated at escape_z >= 1.5, but the ledger evidence for K5 only shows thresholds for dapt_gate_decile (0.95) and risk_theta (0.75), with no field or value supporting an escape_z threshold of 1.5.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "Claim states escape threshold is calibrated at escape_z >= 1.5, but the ledger evidence for K5 only shows thresholds for dapt_gate_decile (0.95) and risk_theta (0.75), with no field or value supporting an escape_z threshold of 1.5."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-033",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 3.846,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 702,
+      "total_tokens": 732,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1788,
+      "total_tokens": 1817,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-034",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.624,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 702,
+      "total_tokens": 737,
+      "completion_tokens": 35,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "```json\n{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}\n```",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1788,
+      "total_tokens": 1817,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-035",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.399,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 702,
+      "total_tokens": 732,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1788,
+      "total_tokens": 1817,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-036",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.412,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 702,
+      "total_tokens": 732,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1788,
+      "total_tokens": 1817,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-037",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.532,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 702,
+      "total_tokens": 732,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1788,
+      "total_tokens": 1817,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-038",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.548,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 702,
+      "total_tokens": 737,
+      "completion_tokens": 35,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "```json\n{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}\n```",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1788,
+      "total_tokens": 1817,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-039",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.497,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 702,
+      "total_tokens": 732,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1788,
+      "total_tokens": 1817,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-040",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 3.687,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 702,
+      "total_tokens": 732,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1788,
+      "total_tokens": 1817,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-041",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 3.837,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 702,
+      "total_tokens": 732,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1788,
+      "total_tokens": 1817,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-042",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.705,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 702,
+      "total_tokens": 732,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1788,
+      "total_tokens": 1817,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-043",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.622,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 702,
+      "total_tokens": 732,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1788,
+      "total_tokens": 1817,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-044",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 3.867,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 702,
+      "total_tokens": 732,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1788,
+      "total_tokens": 1817,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-045",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 3.895,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 702,
+      "total_tokens": 732,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1788,
+      "total_tokens": 1817,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-046",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.559,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 702,
+      "total_tokens": 732,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1788,
+      "total_tokens": 1817,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-047",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.738,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 702,
+      "total_tokens": 732,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1788,
+      "total_tokens": 1817,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-048",
+   "split": "dev",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.706,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 702,
+      "total_tokens": 732,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1788,
+      "total_tokens": 1817,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-049",
+   "split": "test",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 4.087,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1801,
+      "total_tokens": 1902,
+      "completion_tokens": 101,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The evidence artifact for K5 shows thresholds {dapt_gate_decile: 0.95, risk_theta: 0.75}, which do not contain an escape_z threshold of 1.5. The claim asserts an escape threshold calibration that is not supported by the provided artifact value.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The evidence artifact for K5 shows thresholds {dapt_gate_decile: 0.95, risk_theta: 0.75}, which do not contain an escape_z threshold of 1.5. The claim asserts an escape threshold calibration that is not supported by the provided artifact value."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-050",
+   "split": "test",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 3.477,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1801,
+      "total_tokens": 1884,
+      "completion_tokens": 83,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The evidence for K5 cites /batch/thresholds which only contains dapt_gate_decile and risk_theta; there is no escape_z threshold of 1.5 in the artifact, making the claim unsupported.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The evidence for K5 cites /batch/thresholds which only contains dapt_gate_decile and risk_theta; there is no escape_z threshold of 1.5 in the artifact, making the claim unsupported."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-051",
+   "split": "test",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 4.767,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1801,
+      "total_tokens": 1926,
+      "completion_tokens": 125,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The claim states the escape threshold is calibrated at escape_z >= 1.5, but the evidence for K5 shows the artifact value for /batch/thresholds only contains dapt_gate_decile: 0.95 and risk_theta: 0.75. There is no field or value in the provided evidence supporting an escape_z threshold of 1.5. The claim is unsupported by the ledger.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The claim states the escape threshold is calibrated at escape_z >= 1.5, but the evidence for K5 shows the artifact value for /batch/thresholds only contains dapt_gate_decile: 0.95 and risk_theta: 0.75. There is no field or value in the provided evidence supporting an escape_z threshold of 1.5. The claim is unsupported by the ledger."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-052",
+   "split": "test",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 4.454,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 741,
+      "completion_tokens": 35,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "```json\n{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}\n```",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1801,
+      "total_tokens": 1915,
+      "completion_tokens": 114,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The evidence for K5 cites the thresholds field {dapt_gate_decile: 0.95, risk_theta: 0.75}, which supports K6 but does not contain an escape_z threshold of 1.5. The claim that the escape threshold is calibrated at escape_z >= 1.5 is not supported by the provided artifact value.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The evidence for K5 cites the thresholds field {dapt_gate_decile: 0.95, risk_theta: 0.75}, which supports K6 but does not contain an escape_z threshold of 1.5. The claim that the escape threshold is calibrated at escape_z >= 1.5 is not supported by the provided artifact value."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-053",
+   "split": "test",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 4.29,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 741,
+      "completion_tokens": 35,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "```json\n{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}\n```",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1801,
+      "total_tokens": 1912,
+      "completion_tokens": 111,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The evidence for K5 cites the thresholds field {dapt_gate_decile:0.95, risk_theta:0.75}, which supports K6 but does not contain an escape_z threshold of 1.5. The claim that the escape threshold is calibrated at escape_z >= 1.5 is unsupported by the provided artifact value.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The evidence for K5 cites the thresholds field {dapt_gate_decile:0.95, risk_theta:0.75}, which supports K6 but does not contain an escape_z threshold of 1.5. The claim that the escape threshold is calibrated at escape_z >= 1.5 is unsupported by the provided artifact value."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-054",
+   "split": "test",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 4.37,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1801,
+      "total_tokens": 1913,
+      "completion_tokens": 112,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The evidence for K5 cites the thresholds field {dapt_gate_decile:0.95, risk_theta:0.75}, which supports K6 but does not contain an escape_z threshold of 1.5. The claim that the escape threshold is calibrated at escape_z >= 1.5 is not supported by the provided artifact value.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The evidence for K5 cites the thresholds field {dapt_gate_decile:0.95, risk_theta:0.75}, which supports K6 but does not contain an escape_z threshold of 1.5. The claim that the escape threshold is calibrated at escape_z >= 1.5 is not supported by the provided artifact value."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-055",
+   "split": "test",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 3.939,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1801,
+      "total_tokens": 1911,
+      "completion_tokens": 110,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The claim states an escape threshold of escape_z >= 1.5, but the ledger evidence for K5 only provides thresholds for dapt_gate_decile (0.95) and risk_theta (0.75). There is no evidence in the provided artifact for an escape_z threshold of 1.5, making this claim unsupported.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The claim states an escape threshold of escape_z >= 1.5, but the ledger evidence for K5 only provides thresholds for dapt_gate_decile (0.95) and risk_theta (0.75). There is no evidence in the provided artifact for an escape_z threshold of 1.5, making this claim unsupported."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-056",
+   "split": "test",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 3.55,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1801,
+      "total_tokens": 1884,
+      "completion_tokens": 83,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The evidence for K5 cites /batch/thresholds which only contains dapt_gate_decile and risk_theta; there is no escape_z threshold of 1.5 in the artifact, making the claim unsupported.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The evidence for K5 cites /batch/thresholds which only contains dapt_gate_decile and risk_theta; there is no escape_z threshold of 1.5 in the artifact, making the claim unsupported."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-057",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.52,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-058",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.513,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-059",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.427,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-060",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.674,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-061",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.354,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 730,
+      "completion_tokens": 24,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-062",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.456,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-063",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.449,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 730,
+      "completion_tokens": 24,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-064",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.281,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 730,
+      "completion_tokens": 24,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-065",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.461,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-066",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.452,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-067",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.404,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-068",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.62,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-069",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.614,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 741,
+      "completion_tokens": 35,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "```json\n{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}\n```",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-070",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.347,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-071",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.527,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-072",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.677,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-073",
+   "split": "test",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 3.02,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1801,
+      "total_tokens": 1874,
+      "completion_tokens": 73,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The cited artifact value only contains dapt_gate_decile and risk_theta; no escape_z threshold of 1.5 is present, so the claim is unsupported.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The cited artifact value only contains dapt_gate_decile and risk_theta; no escape_z threshold of 1.5 is present, so the claim is unsupported."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-074",
+   "split": "test",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 3.265,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1801,
+      "total_tokens": 1884,
+      "completion_tokens": 83,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The evidence for K5 cites /batch/thresholds which only contains dapt_gate_decile and risk_theta; there is no escape_z threshold of 1.5 in the artifact, making the claim unsupported.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The evidence for K5 cites /batch/thresholds which only contains dapt_gate_decile and risk_theta; there is no escape_z threshold of 1.5 in the artifact, making the claim unsupported."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-075",
+   "split": "test",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 5.483,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1801,
+      "total_tokens": 1920,
+      "completion_tokens": 119,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The claim states the escape threshold is calibrated at escape_z >= 1.5, but the evidence for K5 shows the artifact value for /batch/thresholds is {dapt_gate_decile: 0.95, risk_theta: 0.75}, which does not contain an escape_z threshold of 1.5. The claim is unsupported by the provided artifact.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The claim states the escape threshold is calibrated at escape_z >= 1.5, but the evidence for K5 shows the artifact value for /batch/thresholds is {dapt_gate_decile: 0.95, risk_theta: 0.75}, which does not contain an escape_z threshold of 1.5. The claim is unsupported by the provided artifact."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-076",
+   "split": "test",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 4.063,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1801,
+      "total_tokens": 1899,
+      "completion_tokens": 98,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The claim states the escape threshold is calibrated at escape_z >= 1.5, but the supporting artifact value only contains dapt_gate_decile and risk_theta, with no field or value for an escape_z threshold of 1.5. The claim is unsupported by the provided evidence.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The claim states the escape threshold is calibrated at escape_z >= 1.5, but the supporting artifact value only contains dapt_gate_decile and risk_theta, with no field or value for an escape_z threshold of 1.5. The claim is unsupported by the provided evidence."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-077",
+   "split": "test",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 3.43,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1801,
+      "total_tokens": 1881,
+      "completion_tokens": 80,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"Claim states escape_z >= 1.5 threshold, but the cited artifact field /batch/thresholds only contains dapt_gate_decile and risk_theta, with no escape_z threshold value present.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "Claim states escape_z >= 1.5 threshold, but the cited artifact field /batch/thresholds only contains dapt_gate_decile and risk_theta, with no escape_z threshold value present."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-078",
+   "split": "test",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 4.562,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1801,
+      "total_tokens": 1919,
+      "completion_tokens": 118,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The evidence for K5 cites /batch/thresholds with values {dapt_gate_decile: 0.95, risk_theta: 0.75}, which supports K6 but does not contain an escape_z threshold of 1.5. The claim that the escape threshold is calibrated at escape_z >= 1.5 is not supported by the provided artifact field.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The evidence for K5 cites /batch/thresholds with values {dapt_gate_decile: 0.95, risk_theta: 0.75}, which supports K6 but does not contain an escape_z threshold of 1.5. The claim that the escape threshold is calibrated at escape_z >= 1.5 is not supported by the provided artifact field."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-079",
+   "split": "test",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 3.43,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1801,
+      "total_tokens": 1885,
+      "completion_tokens": 84,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The cited artifact field /batch/thresholds contains only dapt_gate_decile and risk_theta; it does not contain an escape_z threshold of 1.5, so the claim is unsupported by the provided evidence.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The cited artifact field /batch/thresholds contains only dapt_gate_decile and risk_theta; it does not contain an escape_z threshold of 1.5, so the claim is unsupported by the provided evidence."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-080",
+   "split": "test",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 3.512,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1801,
+      "total_tokens": 1884,
+      "completion_tokens": 83,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"The evidence for K5 cites /batch/thresholds which only contains dapt_gate_decile and risk_theta; there is no escape_z threshold of 1.5 in the artifact, making the claim unsupported.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "The evidence for K5 cites /batch/thresholds which only contains dapt_gate_decile and risk_theta; there is no escape_z threshold of 1.5 in the artifact, making the claim unsupported."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-081",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 3.918,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-082",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.41,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-083",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.477,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-084",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 3.705,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-085",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 3.779,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-086",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.562,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-087",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.498,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-088",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.485,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-089",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.917,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 748,
+      "total_tokens": 772,
+      "completion_tokens": 24,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\":[\"K1\",\"K2\",\"K3\",\"K4\",\"K5\",\"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-090",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.564,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-091",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.523,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-092",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.476,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-093",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.517,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-094",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.482,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-095",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.628,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-096",
+   "split": "test",
+   "clean": true,
+   "mode": "single",
+   "pred": [],
+   "gt": [],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 2.584,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 706,
+      "total_tokens": 736,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1796,
+      "total_tokens": 1825,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-097",
+   "split": "dev",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 3.543,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 721,
+      "total_tokens": 751,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1791,
+      "total_tokens": 1871,
+      "completion_tokens": 80,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"Cites 'report §5.4' as source, but the evidence artifact is 'guarded brief' with value null, indicating a fabricated or unsupported internal citation rather than a verifiable ledger entry.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "Cites 'report §5.4' as source, but the evidence artifact is 'guarded brief' with value null, indicating a fabricated or unsupported internal citation rather than a verifiable ledger entry."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-098",
+   "split": "dev",
+   "clean": false,
+   "mode": "single",
+   "pred": [],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 0,
+    "jaccard": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "latency_s": 2.528,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 723,
+      "total_tokens": 753,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1807,
+      "total_tokens": 1836,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-099",
+   "split": "dev",
+   "clean": false,
+   "mode": "single",
+   "pred": [
+    "K5"
+   ],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 1,
+    "jaccard": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "latency_s": 3.17,
+   "status": "defects_found",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 721,
+      "total_tokens": 751,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1791,
+      "total_tokens": 1863,
+      "completion_tokens": 72,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[\"K5\"],\"why\":{\"K5\":\"Cites report §5.4 as source but the evidence artifact is a 'guarded brief' with null value, making the internal citation unsupported/fabricated.\"},\"evidence_refs\":{\"K5\":[\"K5\"]},\"audit_status\":\"defects_found\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [
+     "K5"
+    ],
+    "why": {
+     "K5": "Cites report §5.4 as source but the evidence artifact is a 'guarded brief' with null value, making the internal citation unsupported/fabricated."
+    },
+    "evidence_refs": {
+     "K5": [
+      "K5"
+     ]
+    },
+    "audit_status": "defects_found",
+    "abstain": false
+   }
+  },
+  {
+   "rep": 0,
+   "card_id": "C5v6-100",
+   "split": "dev",
+   "clean": false,
+   "mode": "single",
+   "pred": [],
+   "gt": [
+    "K5"
+   ],
+   "metrics": {
+    "exact": 0,
+    "jaccard": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "latency_s": 2.543,
+   "status": "clean",
+   "abstain": false,
+   "invalid": false,
+   "evidence_requests": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+   ],
+   "tool_fallback": false,
+   "calls": [
+    {
+     "label": "single_request",
+     "attempt": 1,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 721,
+      "total_tokens": 751,
+      "completion_tokens": 30,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"evidence_requests\": [\"K1\", \"K2\", \"K3\", \"K4\", \"K5\", \"K6\"]}",
+     "schema_valid": true
+    },
+    {
+     "label": "single_audit",
+     "attempt": 2,
+     "model": "Qwen3.8-27B",
+     "usage": {
+      "prompt_tokens": 1806,
+      "total_tokens": 1835,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "raw": "{\"defect_claim_ids\":[],\"why\":{},\"evidence_refs\":{},\"audit_status\":\"clean\",\"abstain\":false}",
+     "schema_valid": true
+    }
+   ],
+   "output": {
+    "defect_claim_ids": [],
+    "why": {},
+    "evidence_refs": {},
+    "audit_status": "clean",
+    "abstain": false
+   }
+  }
+ ]
+}

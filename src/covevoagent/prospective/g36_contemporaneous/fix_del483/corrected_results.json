@@ -1,0 +1,174 @@
+{
+ "universe": {
+  "n": 508,
+  "n_rare": 468,
+  "n_rare_paired": 463,
+  "base_rate_ge1pct_rare": 0.0321,
+  "blocks": 416,
+  "effective_W1_n": 75347.6
+ },
+ "ancestral_frame_corrected": {
+  "dapt": {
+   "n": 468,
+   "point": -0.2954,
+   "ci95": [
+    -0.3534,
+    -0.1739
+   ],
+   "model_rho": 0.3296,
+   "carry_rho": 0.625,
+   "significant_positive": false
+  },
+  "raw": {
+   "n": 468,
+   "point": -0.5484,
+   "ci95": [
+    -0.62,
+    -0.4325
+   ],
+   "model_rho": 0.0766,
+   "carry_rho": 0.625,
+   "significant_positive": false
+  },
+  "carry_only": {
+   "n": 468,
+   "point": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "model_rho": 0.625,
+   "carry_rho": 0.625,
+   "significant_positive": false
+  }
+ },
+ "arm_b_background_frame": {
+  "convB_from_background_residue": {
+   "dapt": {
+    "n": 463,
+    "point": -0.2676,
+    "ci95": [
+     -0.3706,
+     -0.1958
+    ],
+    "model_rho": 0.3456,
+    "carry_rho": 0.6132,
+    "significant_positive": false
+   },
+   "raw": {
+    "n": 463,
+    "point": -0.5282,
+    "ci95": [
+     -0.6217,
+     -0.4469
+    ],
+    "model_rho": 0.085,
+    "carry_rho": 0.6132,
+    "significant_positive": false
+   }
+  },
+  "convA_named_ancestral_wt_G34_reanchored_subset": {
+   "dapt": {
+    "n": 109,
+    "point": -0.53,
+    "ci95": [
+     -0.6494,
+     0.0835
+    ],
+    "model_rho": 0.2438,
+    "carry_rho": 0.7738,
+    "significant_positive": false
+   },
+   "note": "identical to convention B where the background residue equals the named wt, so it is reported on the re-anchored subset where the two conventions differ"
+  },
+  "ancestral_on_same_paired_subset": {
+   "dapt": {
+    "n": 463,
+    "point": -0.2687,
+    "ci95": [
+     -0.3473,
+     -0.1692
+    ],
+    "model_rho": 0.3445,
+    "carry_rho": 0.6132,
+    "significant_positive": false
+   }
+  }
+ },
+ "paired_contrast_rho_bg_minus_anc": {
+  "spearman_bg": 0.3456,
+  "spearman_anc": 0.3445
+ },
+ "p_at_k_rare": {
+  "anc_dapt": {
+   "10": 0.1,
+   "20": 0.15,
+   "50": 0.06
+  },
+  "bg_dapt": {
+   "10": 0.2,
+   "20": 0.1,
+   "50": 0.04
+  },
+  "freq_w1": {
+   "10": 0.9,
+   "20": 0.7,
+   "50": 0.3
+  },
+  "growth": {
+   "10": 0.0,
+   "20": 0.0,
+   "50": 0.0
+  },
+  "max_weekly_w1": {
+   "10": 1.0,
+   "20": 0.65,
+   "50": 0.3
+  }
+ },
+ "reanchored_subset": {
+  "n": 109,
+  "ancestral": {
+   "n": 109,
+   "point": -0.3759,
+   "ci95": [
+    -0.6679,
+    -0.0577
+   ],
+   "model_rho": 0.398,
+   "carry_rho": 0.7738,
+   "significant_positive": false
+  },
+  "background": {
+   "n": 109,
+   "point": -0.6896,
+   "ci95": [
+    -0.8358,
+    0.0783
+   ],
+   "model_rho": 0.0843,
+   "carry_rho": 0.7738,
+   "significant_positive": false
+  },
+  "note": "the subset G34 identified as where the reference frame actually matters"
+ },
+ "impact_of_the_defect": {
+  "superseded_universe": 952,
+  "superseded_rare_cohort": 856,
+  "superseded_P1_point": -0.3685,
+  "superseded_P1_ci": [
+   -0.49762970419743485,
+   -0.12234094946987151
+  ],
+  "superseded_model_rho": 0.2063,
+  "superseded_carry_rho": 0.5748,
+  "corrected_universe": 508,
+  "corrected_rare_cohort": 468
+ },
+ "verdict": {
+  "corrected_ancestral_L1_fires": true,
+  "armB_LB1_fires": true,
+  "armB_changes_the_verdict": false,
+  "reading": "the corrected ancestral frame still loses to carry-forward, and moving the reference frame to the era's dominant background does not change that"
+ }
+}

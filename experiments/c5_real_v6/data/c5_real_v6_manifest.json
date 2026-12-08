@@ -1,0 +1,17 @@
+{
+ "n": 100,
+ "clean": 64,
+ "defect": 36,
+ "splits": {
+  "dev": 52,
+  "test": 48
+ },
+ "error_types": {
+  "real_error": 36,
+  "unsupported_threshold": 32,
+  "real_clean": 64,
+  "fabricated_internal_citation": 4
+ },
+ "sha256_cards": "ebb63bc6cd2e2c44dc916064125dba14815b372451925ce4c3b83b351dc7b3ac",
+ "sha256_evidence": "ce0d06a19f85ca242e0f5d2795573307ffd9fc109c4305d5d30d229e96cfdd68"
+}

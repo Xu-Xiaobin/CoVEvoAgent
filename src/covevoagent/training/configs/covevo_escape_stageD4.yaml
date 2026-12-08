@@ -1,0 +1,73 @@
+experiment:
+  name: covevo_escape_stageD4
+  seed: 42
+  output_dir: ${OUT}/covevo_escape/stageD4
+  report_to: tensorboard
+model:
+  model_name_or_path: "${ESM2}"
+  bf16: true
+  gradient_checkpointing: true
+data:
+  rbd_start_1based: 319
+dms:
+  train_file: ${DATA}/prepared/multi_antibody/multi_ab_train.tsv
+  valid_file: ${DATA}/prepared/multi_antibody/multi_ab_valid.tsv
+  test_file: ${DATA}/prepared/multi_antibody/multi_ab_test.tsv
+  wt_sequence_column: augmented_wt_sequence
+  mutant_sequence_column: sequence
+  score_column: score
+  assay_name_column: assay_name
+  score_column: score_raw
+  mutation_column: mutation
+  position_column: position
+  wt_aa_column: wt_aa
+  mut_aa_column: mut_aa
+  wt_sequence_column: wt_sequence
+  mutant_sequence_column: sequence
+  target_column: target
+  position_column: position
+  normalize_labels_by_assay: true
+  ab_fasta: ${DATA}/antibody/multi/ny_mabs_fv.fasta
+  max_length: 225
+lora:
+  enabled: true
+  init_adapter_path: ${MODELS}/checkpoints/dapt_rbd_2022
+covevo:
+  local_window: 8
+  assay_embedding_dim: 16
+  target_embedding_dim: 16
+  fusion_hidden_dim: 512
+  head_dropout: 0.1
+  feature_columns: [dapt_pllr, raw_esm_pllr, delta_pllr_dapt_minus_raw, delta_charge, delta_hydrophobicity, delta_volume, delta_polarity, is_to_proline, is_to_glycine, is_to_cysteine, is_rbm, is_key_escape_site, site_total_escape, site_max_escape, epitope_distance, dist_C002, dist_C105, dist_C110, dist_C121, dist_C135, dist_C144, dist_LY-CoV016, panel_min_epitope_dist, panel_cover_5A, panel_cover_7A]
+  regression_weight: 0.5
+  focal_weight: 0.2
+  focal_gamma: 2.0
+  top_quantile: 0.10
+  ranking_weight: 1.0
+  rank_on_reg: true
+  attn_reg_weight: 0.0
+  # REMOVED 2026-09-21: the v4 model no longer has the B4 epitope-distance auxiliary head, so
+  # this key is no longer read. It is left here only as a record that stage D4 was the one run
+  # that used it. Re-enabling it requires restoring the head in `dms_sft_v4.py` AND retraining.
+  # epitope_aux_weight: 1.0
+  attn_bias_weight: 0.0
+  attn_tau: 6.0
+  ranking_margin: 0.1
+training:
+  num_train_epochs: 10
+  learning_rate: 1.0e-4
+  per_device_train_batch_size: 8
+  per_device_eval_batch_size: 16
+  gradient_accumulation_steps: 4
+  logging_steps: 10
+  eval_steps: 100
+  save_steps: 100
+  save_total_limit: 3
+  dataloader_num_workers: 8
+validation:
+  early_stopping_metric: spearman
+  early_stopping_patience: 5
+  greater_is_better: true
+distributed:
+  use_deepspeed: false
+  ddp_find_unused_parameters: true

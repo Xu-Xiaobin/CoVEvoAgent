@@ -1,0 +1,16 @@
+# Regenerated for the public release.
+#   original manifest sha256: 93966371a0e2581c1400cea7d521f9e935e5427a132a6097120d36ac8590a386
+#   entries re-pointed at their location in this release and re-hashed.
+#   Files that are not distributed here are kept as explicit NOT_SHIPPED
+#   lines with the reason, so no entry is silently dropped.
+#   Scientific payloads (frozen prediction JSONs, result JSONs) are
+#   byte-identical to the originals; only file locators changed.
+
+NOT_SHIPPED  esm_ft/esm_rbd_dapt/output/antigenic_cartography/haplotype_embeddings_meanpool.npy  (not present in the public release)
+NOT_SHIPPED  esm_ft/esm_rbd_dapt/output/antigenic_cartography/haplotype_ids.txt  (not present in the public release)
+NOT_SHIPPED  esm_ft/data_processing/output/step8_phylogeny/step8_haplotype_summary.tsv  (GISAID-derived per-sequence table not redistributable)
+NOT_SHIPPED  esm_ft/data_processing/output/step8_phylogeny/step8_spike_haplotypes_aligned.fasta  (sequence data (GISAID / reference) not redistributable)
+NOT_SHIPPED  data/reference_spike.fasta  (sequence data (GISAID / reference) not redistributable)
+NOT_SHIPPED  esm_ft/data/G12_19/wilks2023_acorg/raw_data/titerdata.csv  (third-party source table, obtain from the original source)
+NOT_SHIPPED  esm_ft/esm_rbd_dapt/output/antigenic_cartography_v2/g23_p2_titers.json  (not present in the public release)
+NOT_SHIPPED  esm_ft/esm_rbd_dapt/scripts/build_antigenic_map.py  (not present in the public release)

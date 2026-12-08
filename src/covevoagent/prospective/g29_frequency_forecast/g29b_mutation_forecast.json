@@ -1,0 +1,336 @@
+{
+ "design": {
+  "origins": 5,
+  "horizon_days": 90,
+  "window_days": 90,
+  "min_freq": 0.01,
+  "max_universe": 40,
+  "availability_rule": "submitted strictly before the analysis date",
+  "note": "90-day horizon because this batch's submission lag is median 27 d / p90 120 d"
+ },
+ "summary": {
+  "carry": {
+   "mae": {
+    "mean": 0.022,
+    "ci95": [
+     0.0135,
+     0.0364
+    ],
+    "n_origins": 5
+   },
+   "rho": {
+    "mean": 0.8787,
+    "ci95": [
+     0.8524,
+     0.8983
+    ],
+    "n_origins": 5
+   },
+   "top5_jaccard": {
+    "mean": 0.4405,
+    "ci95": [
+     0.3214,
+     0.5714
+    ],
+    "n_origins": 5
+   },
+   "top1_hit": {
+    "mean": 0.4,
+    "ci95": [
+     0.0,
+     0.8
+    ],
+    "n_origins": 5
+   }
+  },
+  "growth": {
+   "mae": {
+    "mean": 0.0451,
+    "ci95": [
+     0.0287,
+     0.0671
+    ],
+    "n_origins": 5
+   },
+   "rho": {
+    "mean": 0.7038,
+    "ci95": [
+     0.5799,
+     0.8157
+    ],
+    "n_origins": 5
+   },
+   "top5_jaccard": {
+    "mean": 0.3135,
+    "ci95": [
+     0.1389,
+     0.5079
+    ],
+    "n_origins": 5
+   },
+   "top1_hit": {
+    "mean": 0.4,
+    "ci95": [
+     0.0,
+     0.8
+    ],
+    "n_origins": 5
+   }
+  },
+  "dapt_pllr": {
+   "rho": {
+    "mean": 0.5669,
+    "ci95": [
+     0.5105,
+     0.6061
+    ],
+    "n_origins": 5
+   },
+   "top5_jaccard": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_origins": 5
+   },
+   "top1_hit": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_origins": 5
+   }
+  },
+  "v3_composite": {
+   "rho": {
+    "mean": 0.1174,
+    "ci95": [
+     0.0268,
+     0.2329
+    ],
+    "n_origins": 5
+   },
+   "top5_jaccard": {
+    "mean": 0.0444,
+    "ci95": [
+     0.0,
+     0.0889
+    ],
+    "n_origins": 5
+   },
+   "top1_hit": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_origins": 5
+   }
+  },
+  "hybrid_growth_plus_model": {
+   "rho": {
+    "mean": 0.7381,
+    "ci95": [
+     0.6873,
+     0.7846
+    ],
+    "n_origins": 5
+   },
+   "top5_jaccard": {
+    "mean": 0.1802,
+    "ci95": [
+     0.0667,
+     0.3294
+    ],
+    "n_origins": 5
+   },
+   "top1_hit": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_origins": 5
+   }
+  }
+ },
+ "per_origin": [
+  {
+   "origin": "2024-12-01",
+   "n_universe": 40,
+   "n_current_available": 1672,
+   "n_current_eventual": 2544,
+   "share_available": 0.6572,
+   "n_future": 1694,
+   "carry": {
+    "mae": 0.013501600074566595,
+    "rho": 0.8914755874880317,
+    "top5_jaccard": 0.6666666666666666,
+    "top1_hit": 1
+   },
+   "growth": {
+    "mae": 0.029634916545189592,
+    "rho": 0.8914755874880317,
+    "top5_jaccard": 0.6666666666666666,
+    "top1_hit": 1
+   },
+   "dapt_pllr": {
+    "rho": 0.5839400676366917,
+    "top5_jaccard": 0.0,
+    "top1_hit": 0
+   },
+   "v3_composite": {
+    "rho": 0.14009658630316257,
+    "top5_jaccard": 0.1111111111111111,
+    "top1_hit": 0
+   },
+   "hybrid_growth_plus_model": {
+    "rho": 0.7980814844473021,
+    "top5_jaccard": 0.25,
+    "top1_hit": 0
+   }
+  },
+  {
+   "origin": "2025-03-01",
+   "n_universe": 40,
+   "n_current_available": 1060,
+   "n_current_eventual": 1699,
+   "share_available": 0.6239,
+   "n_future": 954,
+   "carry": {
+    "mae": 0.012224842767295569,
+    "rho": 0.8950678164371182,
+    "top5_jaccard": 0.42857142857142855,
+    "top1_hit": 0
+   },
+   "growth": {
+    "mae": 0.022774983065489605,
+    "rho": 0.712678842092925,
+    "top5_jaccard": 0.1111111111111111,
+    "top1_hit": 0
+   },
+   "dapt_pllr": {
+    "rho": 0.46010153163573025,
+    "top5_jaccard": 0.0,
+    "top1_hit": 0
+   },
+   "v3_composite": {
+    "rho": 0.05976092071032063,
+    "top5_jaccard": 0.0,
+    "top1_hit": 0
+   },
+   "hybrid_growth_plus_model": {
+    "rho": 0.7109968254793816,
+    "top5_jaccard": 0.1111111111111111,
+    "top1_hit": 0
+   }
+  },
+  {
+   "origin": "2025-06-01",
+   "n_universe": 40,
+   "n_current_available": 518,
+   "n_current_eventual": 953,
+   "share_available": 0.5435,
+   "n_future": 1328,
+   "carry": {
+    "mae": 0.017216646508815166,
+    "rho": 0.8691792489115301,
+    "top5_jaccard": 0.42857142857142855,
+    "top1_hit": 0
+   },
+   "growth": {
+    "mae": 0.045369274660104916,
+    "rho": 0.4818500423619738,
+    "top5_jaccard": 0.1111111111111111,
+    "top1_hit": 0
+   },
+   "dapt_pllr": {
+    "rho": 0.5883583508633274,
+    "top5_jaccard": 0.0,
+    "top1_hit": 0
+   },
+   "v3_composite": {
+    "rho": -0.022529199189660037,
+    "top5_jaccard": 0.0,
+    "top1_hit": 0
+   },
+   "hybrid_growth_plus_model": {
+    "rho": 0.6450694291773029,
+    "top5_jaccard": 0.0,
+    "top1_hit": 0
+   }
+  },
+  {
+   "origin": "2025-09-01",
+   "n_universe": 40,
+   "n_current_available": 635,
+   "n_current_eventual": 1319,
+   "share_available": 0.4814,
+   "n_future": 1143,
+   "carry": {
+    "mae": 0.01618547681539807,
+    "rho": 0.8326616189660994,
+    "top5_jaccard": 0.42857142857142855,
+    "top1_hit": 0
+   },
+   "growth": {
+    "mae": 0.08681214264605137,
+    "rho": 0.6912445365651777,
+    "top5_jaccard": 0.25,
+    "top1_hit": 0
+   },
+   "dapt_pllr": {
+    "rho": 0.580055408575992,
+    "top5_jaccard": 0.0,
+    "top1_hit": 0
+   },
+   "v3_composite": {
+    "rho": 0.34527538386977275,
+    "top5_jaccard": 0.1111111111111111,
+    "top1_hit": 0
+   },
+   "hybrid_growth_plus_model": {
+    "rho": 0.7458406113278423,
+    "top5_jaccard": 0.1111111111111111,
+    "top1_hit": 0
+   }
+  },
+  {
+   "origin": "2025-12-01",
+   "n_universe": 40,
+   "n_current_available": 734,
+   "n_current_eventual": 1143,
+   "share_available": 0.6422,
+   "n_future": 667,
+   "carry": {
+    "mae": 0.05074615280915399,
+    "rho": 0.905052429905407,
+    "top5_jaccard": 0.25,
+    "top1_hit": 1
+   },
+   "growth": {
+    "mae": 0.04110949801929209,
+    "rho": 0.7415044243171939,
+    "top5_jaccard": 0.42857142857142855,
+    "top1_hit": 1
+   },
+   "dapt_pllr": {
+    "rho": 0.6222003878356385,
+    "top5_jaccard": 0.0,
+    "top1_hit": 0
+   },
+   "v3_composite": {
+    "rho": 0.06427755206939435,
+    "top5_jaccard": 0.0,
+    "top1_hit": 0
+   },
+   "hybrid_growth_plus_model": {
+    "rho": 0.7905402438306797,
+    "top5_jaccard": 0.42857142857142855,
+    "top1_hit": 0
+   }
+  }
+ ]
+}

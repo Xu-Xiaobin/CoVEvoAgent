@@ -1,0 +1,18 @@
+{
+  "source": "PDB 7MMO (LY-CoV1404 Fab + Spike S1, 2.43 \u00c5)",
+  "heavy_seq_len": 211,
+  "light_seq_len": 214,
+  "rbd_seq_len": 194,
+  "alignment_offset": 3,
+  "n_rbd_positions_mapped": 194,
+  "epitope_residues_lt6A": [
+    440,
+    441,
+    446,
+    500,
+    501,
+    502
+  ],
+  "n_epitope_residues": 6,
+  "rbm_overlap": 6
+}

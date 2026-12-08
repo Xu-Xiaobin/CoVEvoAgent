@@ -1,0 +1,514 @@
+{
+ "design": {
+  "window": [
+   "2025-07-10",
+   "2026-09-01"
+  ],
+  "sub_windows": {
+   "W1": [
+    "2025-07-10",
+    "2025-12-31"
+   ],
+   "W2": [
+    "2026-01-01",
+    "2026-09-01"
+   ]
+  },
+  "levels": [
+   "L0_appearance",
+   "L1_ge_1pct",
+   "L2_ge_10pct",
+   "L3_monthly_dominance_ge_50pct"
+  ],
+  "dominance": 0.5,
+  "topk": [
+   10,
+   20,
+   50
+  ],
+  "claim_boundary": "retrospective scoring audit on an observed window; Q2/Q3 answers only, no prospective claim (that is G27)"
+ },
+ "windows": {
+  "full": {
+   "n_sequences": 2647,
+   "n_mutations": 121
+  },
+  "W1": {
+   "n_sequences": 1905,
+   "n_mutations": 104
+  },
+  "W2": {
+   "n_sequences": 742,
+   "n_mutations": 82
+  }
+ },
+ "strata": {
+  "stratum_a_cohort": {
+   "n": 552,
+   "n_blocks": 529,
+   "Q2_stratified_hit_rates": {
+    "L0_appearance": {
+     "n_hits": 94,
+     "rate": 0.1703
+    },
+    "L1_ge_1pct": {
+     "n_hits": 52,
+     "rate": 0.0942
+    },
+    "L2_ge_10pct": {
+     "n_hits": 34,
+     "rate": 0.0616
+    },
+    "L3_monthly_dominance_ge_50pct": {
+     "n_hits": 32,
+     "rate": 0.058
+    }
+   },
+   "Q2_stratified_p_at_k": {
+    "L0_appearance": {
+     "dapt_pllr": {
+      "p@10": 0.7,
+      "p@20": 0.4,
+      "p@50": 0.3
+     },
+     "v3_composite": {
+      "p@10": 0.4,
+      "p@20": 0.35,
+      "p@50": 0.3
+     },
+     "v3_fitness": {
+      "p@10": 0.3,
+      "p@20": 0.4,
+      "p@50": 0.32
+     },
+     "baseline_last_train_freq": {
+      "p@10": 0.9,
+      "p@20": 0.9,
+      "p@50": 0.7
+     },
+     "baseline_train_max_freq": {
+      "p@10": 0.5,
+      "p@20": 0.45,
+      "p@50": 0.44
+     }
+    },
+    "L1_ge_1pct": {
+     "dapt_pllr": {
+      "p@10": 0.6,
+      "p@20": 0.35,
+      "p@50": 0.22
+     },
+     "v3_composite": {
+      "p@10": 0.3,
+      "p@20": 0.3,
+      "p@50": 0.2
+     },
+     "v3_fitness": {
+      "p@10": 0.3,
+      "p@20": 0.3,
+      "p@50": 0.22
+     },
+     "baseline_last_train_freq": {
+      "p@10": 0.9,
+      "p@20": 0.9,
+      "p@50": 0.64
+     },
+     "baseline_train_max_freq": {
+      "p@10": 0.5,
+      "p@20": 0.35,
+      "p@50": 0.4
+     }
+    },
+    "L2_ge_10pct": {
+     "dapt_pllr": {
+      "p@10": 0.5,
+      "p@20": 0.3,
+      "p@50": 0.14
+     },
+     "v3_composite": {
+      "p@10": 0.2,
+      "p@20": 0.25,
+      "p@50": 0.14
+     },
+     "v3_fitness": {
+      "p@10": 0.3,
+      "p@20": 0.2,
+      "p@50": 0.18
+     },
+     "baseline_last_train_freq": {
+      "p@10": 0.9,
+      "p@20": 0.85,
+      "p@50": 0.58
+     },
+     "baseline_train_max_freq": {
+      "p@10": 0.4,
+      "p@20": 0.25,
+      "p@50": 0.32
+     }
+    },
+    "L3_monthly_dominance_ge_50pct": {
+     "dapt_pllr": {
+      "p@10": 0.5,
+      "p@20": 0.3,
+      "p@50": 0.12
+     },
+     "v3_composite": {
+      "p@10": 0.1,
+      "p@20": 0.2,
+      "p@50": 0.1
+     },
+     "v3_fitness": {
+      "p@10": 0.3,
+      "p@20": 0.2,
+      "p@50": 0.18
+     },
+     "baseline_last_train_freq": {
+      "p@10": 0.9,
+      "p@20": 0.85,
+      "p@50": 0.54
+     },
+     "baseline_train_max_freq": {
+      "p@10": 0.4,
+      "p@20": 0.2,
+      "p@50": 0.3
+     }
+    }
+   },
+   "Q3_subwindows": {
+    "appearance_W1": 85,
+    "appearance_W2": 69,
+    "ge1pct_W1": 41,
+    "ge1pct_W2": 52,
+    "ge1pct_in_both": 40,
+    "ge1pct_W1_only": 1,
+    "ge1pct_W2_only": 12,
+    "jaccard_ge1pct_W1_W2": 0.7547,
+    "spearman_freq_W1_vs_W2": 0.7958,
+    "spearman_appearance_W1_vs_W2": 0.7493,
+    "repeat_hit_share": 0.7547
+   },
+   "Q3_per_subwindow_spearman": {
+    "dapt_pllr": {
+     "vs_W1_freq": 0.1861,
+     "vs_W2_freq": 0.1706,
+     "vs_full_freq": 0.2036
+    },
+    "v3_composite": {
+     "vs_W1_freq": 0.1283,
+     "vs_W2_freq": 0.1364,
+     "vs_full_freq": 0.1349
+    },
+    "v3_fitness": {
+     "vs_W1_freq": 0.0899,
+     "vs_W2_freq": 0.0883,
+     "vs_full_freq": 0.0915
+    },
+    "baseline_last_train_freq": {
+     "vs_W1_freq": 0.2296,
+     "vs_W2_freq": 0.2619,
+     "vs_full_freq": 0.205
+    },
+    "baseline_train_max_freq": {
+     "vs_W1_freq": 0.2197,
+     "vs_W2_freq": 0.1862,
+     "vs_full_freq": 0.2079
+    }
+   },
+   "Q3b_ordered_W1_to_W2": {
+    "predictor_W1_freq": {
+     "p@10": 1.0,
+     "p@20": 1.0,
+     "p@50": 0.98
+    },
+    "models": {
+     "dapt_pllr": {
+      "p@10": 0.6,
+      "p@20": 0.35,
+      "p@50": 0.22
+     },
+     "v3_composite": {
+      "p@10": 0.3,
+      "p@20": 0.3,
+      "p@50": 0.2
+     },
+     "v3_fitness": {
+      "p@10": 0.3,
+      "p@20": 0.3,
+      "p@50": 0.22
+     },
+     "baseline_last_train_freq": {
+      "p@10": 0.9,
+      "p@20": 0.9,
+      "p@50": 0.64
+     },
+     "baseline_train_max_freq": {
+      "p@10": 0.5,
+      "p@20": 0.35,
+      "p@50": 0.4
+     }
+    },
+    "outcome": "W2 (2026-01-01..2026-09-01) frequency >= 1%",
+    "note": "the only non-circular set comparison in this stratum for the observed window"
+   },
+   "effective_n": {
+    "nominal_n": 552,
+    "n_blocks": 529,
+    "mean_block_size": 1.043,
+    "mean_within_block_phi": 0.9058,
+    "kish_design_effect": 1.039,
+    "n_effective_kish": 531.1,
+    "n_effective_lower_bound_n_blocks": 529,
+    "n_blocks_with_size_ge_2": 8,
+    "interpretation": "nominal n over-counts independent evidence; the block structure is the unit used for every interval in G27/G28/G29"
+   },
+   "set_endpoints": {
+    "n_dominant_L3": 32,
+    "n_ge_10pct": 52,
+    "dapt_pllr_top10": {
+     "jaccard_vs_L2_ge10pct": 0.1071,
+     "jaccard_vs_L3_dominant": 0.1351,
+     "recall_of_L3": 0.1562
+    },
+    "dapt_pllr_top20": {
+     "jaccard_vs_L2_ge10pct": 0.1077,
+     "jaccard_vs_L3_dominant": 0.1304,
+     "recall_of_L3": 0.1875
+    },
+    "v3_composite_top10": {
+     "jaccard_vs_L2_ge10pct": 0.0508,
+     "jaccard_vs_L3_dominant": 0.0244,
+     "recall_of_L3": 0.0312
+    },
+    "v3_composite_top20": {
+     "jaccard_vs_L2_ge10pct": 0.0909,
+     "jaccard_vs_L3_dominant": 0.0833,
+     "recall_of_L3": 0.125
+    },
+    "v3_fitness_top10": {
+     "jaccard_vs_L2_ge10pct": 0.0508,
+     "jaccard_vs_L3_dominant": 0.0769,
+     "recall_of_L3": 0.0938
+    },
+    "v3_fitness_top20": {
+     "jaccard_vs_L2_ge10pct": 0.0909,
+     "jaccard_vs_L3_dominant": 0.0833,
+     "recall_of_L3": 0.125
+    },
+    "baseline_last_train_freq_top10": {
+     "jaccard_vs_L2_ge10pct": 0.1698,
+     "jaccard_vs_L3_dominant": 0.2727,
+     "recall_of_L3": 0.2812
+    },
+    "baseline_last_train_freq_top20": {
+     "jaccard_vs_L2_ge10pct": 0.3333,
+     "jaccard_vs_L3_dominant": 0.4857,
+     "recall_of_L3": 0.5312
+    },
+    "baseline_train_max_freq_top10": {
+     "jaccard_vs_L2_ge10pct": 0.0877,
+     "jaccard_vs_L3_dominant": 0.1053,
+     "recall_of_L3": 0.125
+    },
+    "baseline_train_max_freq_top20": {
+     "jaccard_vs_L2_ge10pct": 0.1077,
+     "jaccard_vs_L3_dominant": 0.0833,
+     "recall_of_L3": 0.125
+    }
+   }
+  },
+  "stratum_b_novel": {
+   "n": 89,
+   "n_blocks": 37,
+   "L0_note": "appearance is 1.00 by construction for stratum B: these mutations were selected by being observed in the window, so L0 carries no information here and only L1-L3 are meaningful for this stratum",
+   "Q2_stratified_hit_rates": {
+    "L0_appearance": {
+     "n_hits": 20,
+     "rate": 0.2247
+    },
+    "L1_ge_1pct": {
+     "n_hits": 2,
+     "rate": 0.0225
+    },
+    "L2_ge_10pct": {
+     "n_hits": 1,
+     "rate": 0.0112
+    },
+    "L3_monthly_dominance_ge_50pct": {
+     "n_hits": 1,
+     "rate": 0.0112
+    }
+   },
+   "Q2_stratified_p_at_k": {
+    "L0_appearance": {
+     "dapt_pllr": {
+      "p@10": 0.5,
+      "p@20": 0.35,
+      "p@50": 0.28
+     },
+     "v3_composite": {
+      "p@10": 0.3,
+      "p@20": 0.25,
+      "p@50": 0.28
+     },
+     "raw_pllr": {
+      "p@10": 0.2,
+      "p@20": 0.1,
+      "p@50": 0.24
+     }
+    },
+    "L1_ge_1pct": {
+     "dapt_pllr": {
+      "p@10": 0.0,
+      "p@20": 0.0,
+      "p@50": 0.02
+     },
+     "v3_composite": {
+      "p@10": 0.1,
+      "p@20": 0.05,
+      "p@50": 0.04
+     },
+     "raw_pllr": {
+      "p@10": 0.0,
+      "p@20": 0.0,
+      "p@50": 0.02
+     }
+    },
+    "L2_ge_10pct": {
+     "dapt_pllr": {
+      "p@10": 0.0,
+      "p@20": 0.0,
+      "p@50": 0.0
+     },
+     "v3_composite": {
+      "p@10": 0.1,
+      "p@20": 0.05,
+      "p@50": 0.02
+     },
+     "raw_pllr": {
+      "p@10": 0.0,
+      "p@20": 0.0,
+      "p@50": 0.0
+     }
+    },
+    "L3_monthly_dominance_ge_50pct": {
+     "dapt_pllr": {
+      "p@10": 0.0,
+      "p@20": 0.0,
+      "p@50": 0.0
+     },
+     "v3_composite": {
+      "p@10": 0.1,
+      "p@20": 0.05,
+      "p@50": 0.02
+     },
+     "raw_pllr": {
+      "p@10": 0.0,
+      "p@20": 0.0,
+      "p@50": 0.0
+     }
+    }
+   },
+   "Q3_subwindows": {
+    "appearance_W1": 16,
+    "appearance_W2": 7,
+    "ge1pct_W1": 1,
+    "ge1pct_W2": 2,
+    "ge1pct_in_both": 1,
+    "ge1pct_W1_only": 0,
+    "ge1pct_W2_only": 1,
+    "jaccard_ge1pct_W1_W2": 0.5,
+    "spearman_freq_W1_vs_W2": 0.2272,
+    "spearman_appearance_W1_vs_W2": 0.1893,
+    "repeat_hit_share": 0.5
+   },
+   "Q3_per_subwindow_spearman": {
+    "dapt_pllr": {
+     "vs_W1_freq": 0.1097,
+     "vs_W2_freq": 0.1748,
+     "vs_full_freq": 0.1835
+    },
+    "v3_composite": {
+     "vs_W1_freq": 0.1214,
+     "vs_W2_freq": 0.1426,
+     "vs_full_freq": 0.1252
+    },
+    "raw_pllr": {
+     "vs_W1_freq": -0.1203,
+     "vs_W2_freq": -0.1022,
+     "vs_full_freq": -0.1166
+    }
+   },
+   "Q3b_ordered_W1_to_W2": {
+    "predictor_W1_freq": {
+     "p@10": 0.2,
+     "p@20": 0.1,
+     "p@50": 0.04
+    },
+    "models": {
+     "dapt_pllr": {
+      "p@10": 0.0,
+      "p@20": 0.0,
+      "p@50": 0.02
+     },
+     "v3_composite": {
+      "p@10": 0.1,
+      "p@20": 0.05,
+      "p@50": 0.04
+     },
+     "raw_pllr": {
+      "p@10": 0.0,
+      "p@20": 0.0,
+      "p@50": 0.02
+     }
+    },
+    "outcome": "W2 (2026-01-01..2026-09-01) frequency >= 1%",
+    "note": "the only non-circular set comparison in this stratum for the observed window"
+   },
+   "effective_n": {
+    "nominal_n": 89,
+    "n_blocks": 37,
+    "mean_block_size": 2.405,
+    "mean_within_block_phi": 1.0,
+    "kish_design_effect": 2.405,
+    "n_effective_kish": 37.0,
+    "n_effective_lower_bound_n_blocks": 37,
+    "n_blocks_with_size_ge_2": 4,
+    "interpretation": "nominal n over-counts independent evidence; the block structure is the unit used for every interval in G27/G28/G29"
+   },
+   "set_endpoints": {
+    "n_dominant_L3": 1,
+    "n_ge_10pct": 2,
+    "dapt_pllr_top10": {
+     "jaccard_vs_L2_ge10pct": 0.0,
+     "jaccard_vs_L3_dominant": 0.0,
+     "recall_of_L3": 0.0
+    },
+    "dapt_pllr_top20": {
+     "jaccard_vs_L2_ge10pct": 0.0,
+     "jaccard_vs_L3_dominant": 0.0,
+     "recall_of_L3": 0.0
+    },
+    "v3_composite_top10": {
+     "jaccard_vs_L2_ge10pct": 0.0909,
+     "jaccard_vs_L3_dominant": 0.1,
+     "recall_of_L3": 1.0
+    },
+    "v3_composite_top20": {
+     "jaccard_vs_L2_ge10pct": 0.0476,
+     "jaccard_vs_L3_dominant": 0.05,
+     "recall_of_L3": 1.0
+    },
+    "raw_pllr_top10": {
+     "jaccard_vs_L2_ge10pct": 0.0,
+     "jaccard_vs_L3_dominant": 0.0,
+     "recall_of_L3": 0.0
+    },
+    "raw_pllr_top20": {
+     "jaccard_vs_L2_ge10pct": 0.0,
+     "jaccard_vs_L3_dominant": 0.0,
+     "recall_of_L3": 0.0
+    }
+   }
+  }
+ }
+}

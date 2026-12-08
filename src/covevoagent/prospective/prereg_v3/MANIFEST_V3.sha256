@@ -1,0 +1,22 @@
+# Regenerated for the public release.
+#   original manifest sha256: 57a0544c678868e4538c3623af0904c641e38d288d0320a009247fbdfe40c9c5
+#   re-signed 2026-12-08: author-host paths replaced by release-relative logical locators;
+#   prediction fields and scores are unchanged. NOT_SHIPPED entries keep provenance hashes.
+
+22b637849b34114edf80f6aa4cf179b06a1f83ffa9cc44766f8d7692f813e7e6  ../planning_power_probe.json
+1175ba1db5b7b466123ccac8eec84e27efa5746671b4005b93030c220b21f3db  scores_corrected_full/scores.tsv
+9b529e443c47b407ab84d4b1db715761362b69649016e5f146f8624b9e471c00  scores_corrected_firstpass/scores.tsv
+9a1181a6d56399182d161265049c4934712e987aa12563320f019cbf5e93349b  build_prereg_v3.py
+NOT_SHIPPED  models/esm2_t33_650M_UR50D/model.safetensors  (not distributed; sha256 a08adabb949fa67ad3c14b509d04fd60368b35007b0095e3358f81200c4f4db0)
+NOT_SHIPPED  models/esm2_t33_650M_UR50D/config.json  (not distributed; sha256 539095c22efc52a09d6147074ba4ca119f76a890df5901213b2b55f7d2f96b2b)
+NOT_SHIPPED  models/checkpoints/dapt_rbd_2022/adapter_model.safetensors  (not distributed; sha256 4f9f67e6c3211efcb154847903c7d4602cac3f497545c02eabbc783e6db479f0)
+NOT_SHIPPED  models/checkpoints/dapt_rbd_2022/adapter_config.json  (not distributed; sha256 28641c50c93c1978c4c262b284dc9dff08f83f2e9f881419528577d8a4c96bd8)
+NOT_SHIPPED  models/checkpoints/dapt_rbd_2022/dms_sft_v3_head.pt  (not distributed; sha256 56efcebd1ae33989df759d87e2e98f4f0b498789657185af86740ba6c6a32eda)
+NOT_SHIPPED  src/covevoagent/training/configs/covevo_muteffect.yaml  (not distributed; sha256 21ca4be2ca94945f76925882b96630ce2b04fbc7cb2c93db62dc59a575f1fef5)
+NOT_SHIPPED  data/dms/Starr_LYCoV1404_escape_format_data_v2.csv  (not distributed; sha256 06cfef85c5bc11dadbeccefa3a7d0cfa4fc3e8c3fd4a28d1e814a3f44a15bbd1)
+NOT_SHIPPED  data/prepared/dms_v3/dms_v3_train.tsv  (GISAID-derived; sha256 58822852b1306252bc1bd1598f7310d21e5b6f3bcfd32f06c3aca2783a503214)
+NOT_SHIPPED  data/prepared/full_seqid_aligned/rbd_train.drop56.tsv  (GISAID-derived; sha256 60d9e3227d08848aacd7bac7a0c0a44bd1987a81e6123d5c87d2cf6201276adb)
+NOT_SHIPPED  data/batches/prereg_v3/batch_manifest_corrected_full.tsv  (GISAID-derived; not distributed)
+NOT_SHIPPED  data/batches/prereg_v3/batch_manifest_corrected.tsv  (GISAID-derived; sha256 78dfb0b3…ecaf050c8cb3c)
+NOT_SHIPPED  data/derived/fitness_forecast_merged.tsv  (GISAID-derived; sha256 8574f5e791c5424a3879fdad5428648cbc425cd995a4810dd83d4b0881e5ae34)
+c92599805a93d4a72d531f2db5541d0ba11550b7cb22b8a352da2aca64253fe5  frozen_predictions_v3.json  (payload_sha256; created_utc excluded from the hash)

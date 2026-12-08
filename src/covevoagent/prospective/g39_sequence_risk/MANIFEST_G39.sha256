@@ -1,0 +1,16 @@
+# Regenerated for the public release.
+#   original manifest sha256: d1dd73982bd7e955c78edc6cf6410679d942732b3febebcf4e336d54661f3ba8
+#   entries re-pointed at their location in this release and re-hashed.
+#   Files that are not distributed here are kept as explicit NOT_SHIPPED
+#   lines with the reason, so no entry is silently dropped.
+#   Scientific payloads (frozen prediction JSONs, result JSONs) are
+#   byte-identical to the originals; only file locators changed.
+
+NOT_SHIPPED  Agent/output/seq_risk/haplotype_month_counts.pkl  (large intermediate (pickle) not shipped; regenerable from the pipeline)
+NOT_SHIPPED  Agent/output/seq_risk/seq_risk_report.json  (not present in the public release)
+NOT_SHIPPED  agent/prospective_leg/g39_sequence_risk/contemporaneous_haplotype_month_counts.pkl  (large intermediate (pickle) not shipped; regenerable from the pipeline)
+b0f34900c8467877af0acf1a7bc9ff058348128699099d70c37b5e8a32459345  contemporaneous_table_summary.json
+553735513532023580a2cf364647b2d8309decec9d0024f7aed85b6c55e4e350  ../../../../src/covevoagent/prospective/full_export/g16/scores.tsv
+NOT_SHIPPED  esm_ft/esm_rbd_dapt/output/dms_sft/dms_sft_v3_muteffect_20260624_1529/eval_v3_independent/dms_sft_v3_predictions_train.tsv  (GISAID-derived per-sequence table not redistributable)
+NOT_SHIPPED  esm_ft/esm_rbd_dapt/output/dms_sft/dms_sft_v3_muteffect_20260624_1529/eval_v3_independent/dms_sft_v3_predictions_valid.tsv  (GISAID-derived per-sequence table not redistributable)
+NOT_SHIPPED  esm_ft/esm_rbd_dapt/output/dms_sft/dms_sft_v3_muteffect_20260624_1529/eval_v3_independent/dms_sft_v3_predictions_test.tsv  (GISAID-derived per-sequence table not redistributable)

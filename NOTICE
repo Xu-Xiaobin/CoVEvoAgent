@@ -1,0 +1,13 @@
+CoVEvoAgent
+Copyright 2026 the CoVEvoAgent authors.
+
+Source code is licensed under the Apache License, Version 2.0 (see LICENSE).
+Documentation is licensed under CC BY 4.0 (see LICENSE-DOCS).
+Apache-2.0 was chosen for the code because it is OSI-approved, carries an explicit
+patent grant, and imposes no copyleft; CC BY 4.0 covers the documentation in docs/
+and the repository-level README and CITATION files.
+
+Third-party software, model components and data carry their own terms. They are
+listed in docs/THIRD_PARTY_NOTICES.md and are not relicensed by the licences above.
+
+The manuscript and its final figures are not distributed in this repository.
