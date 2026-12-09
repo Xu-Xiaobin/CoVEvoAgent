@@ -75,6 +75,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--provider", default="mock", choices=["deepseek", "mock"])
     ap.add_argument("--seeds", type=int, default=1)
+    ap.add_argument("--temperature", type=float, default=0.0)
     ap.add_argument("--batch-dir", action="append", default=None)
     ap.add_argument("--out", default="toolset_ab")
     ap.add_argument("--exclude", action="append", default=None,
@@ -102,7 +103,7 @@ def main():
         allowed = artifact_values(store)
         for toolset in ("legacy", "full"):
             for seed in range(args.seeds):
-                res = run_guarded(provider, store, bdir.name, temperature=0.0 if args.seeds == 1 else 0.7,
+                res = run_guarded(provider, store, bdir.name, temperature=args.temperature,
                                   toolset=toolset)
                 brief = res.get("brief", "")
                 m = score_brief(brief, allowed, must_abstain=store.abstention_targets(),

@@ -32,6 +32,12 @@ umap-learn>=0.5             # verified: 0.5.12
 seaborn>=0.13               # optional; phylogeny figure only
 Pillow>=10                  # optional; only the v2→v3 comparison figure builder
 
+# --- training telemetry ---
+tensorboard>=2.16          # verified: 2.22.0; required by report_to: tensorboard
+
+# --- test/dev ---
+pytest>=7                  # verified: 9.2.0
+
 # --- utilities ---
 tqdm>=4.66                  # verified: 4.67.3
 requests>=2.31              # verified: 2.34.2

@@ -80,11 +80,11 @@ could never run, and no launcher or recorded run ever referenced it.
 
 ---
 
-## 3. `covevo_c1300` — the primary CoVEvo model
+## 3. `covevo_c1300` — the CoVEvo model
 
 The paired wild-type/mutant encoder with multi-scale fusion and Huber / focal / ranking heads.
-**This is the primary model of the current manuscript: the primary no-prior r1c run, validation-selected at
-step 1300.** The prior-assisted checkpoint-800 model is **CoVEvo-prior**; it is not in this
+**This is the primary model of the current manuscript: the CoVEvo r1c run, trained with the three label-derived site features set to zero,
+validation-selected at step 1300.** The prior-assisted checkpoint-800 model is **CoVEvo-prior**; it is not in this
 repository, and its adapter and head are available only in the v1.0.0 deposit (there under the
 historical name `sft_v3_muteffect_c800/`; adapter `db3da822…`, head `a3283d45…`).
 

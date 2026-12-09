@@ -1,8 +1,8 @@
 # CoVEvo adapter — `covevo_c1300` (primary model, current manuscript)
 
 LoRA adapter for the **CoVEvo** model: ESM2-650M with domain-adaptive pretraining
-(DAPT), then supervised fine-tuning on the primary no-prior (r1c) configuration, using the
-validation-selected **step 1300**.
+(DAPT), then supervised fine-tuning on the CoVEvo (r1c) configuration, which sets the three
+label-derived site features to zero, using the validation-selected **step 1300**.
 
 | Property | Value |
 |---|---|

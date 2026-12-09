@@ -3,8 +3,8 @@
 
 This is deliberately *not* the historical GISAID ingest loop.  It takes a
 manifest whose ``mutations`` column is already in Spike 1-based coordinates and
-a user-supplied reference RBD, scores the substitutions with the primary
-(no-prior) CoVEvo bundle, and writes the four artifacts consumed by
+a user-supplied reference RBD, scores the substitutions with the CoVEvo
+bundle, and writes the four artifacts consumed by
 ``covevoagent.reporting``:
 
     scores.tsv
@@ -321,7 +321,7 @@ def cmd_score(args):
         "mode": "covevo",
         "source": "v3 primary head",
         "column": "v3_LY_CoV1404_escape",
-        "note": "Primary no-prior escape head (LY-CoV1404, Wuhan-Hu-1 background).",
+        "note": "CoVEvo escape head (LY-CoV1404, Wuhan-Hu-1 background).",
     }, indent=1) + "\n")
     print(f"wrote -> {outdir / 'scores.tsv'}", flush=True)
 
@@ -405,7 +405,7 @@ def rank_scores(scores: list[dict], manifest: str | Path) -> dict:
             "escape_channel_declaration": {
                 "mode": "covevo",
                 "source": "v3 primary head",
-                "note": "primary no-prior head; no Stage C channel",
+                "note": "CoVEvo head; no Stage C channel",
             },
             "frequency_cutoff": None,
             "thresholds": {"risk_theta": 1.0, "dapt_gate_decile": 0.9},

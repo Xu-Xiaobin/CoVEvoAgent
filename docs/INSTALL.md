@@ -14,21 +14,19 @@ installation is sound.
 
 ### Package versions
 
-The verified set is pinned in the install command below and in `requirements.txt`: torch 2.6.0,
-transformers 5.9.0, peft 0.19.1, plus the scientific stack listed there.
-
-Install with:
+The exact clean-room set is in [`../constraints.txt`](../constraints.txt) (torch 2.6.0,
+transformers 5.9.0, peft 0.19.1, plus the scientific stack). Install with:
 
 ```bash
 conda create -n covevoagent python=3.10 -y
 conda activate covevoagent
-pip install \
-  torch==2.6.0 transformers==5.9.0 peft==0.19.1 \
-  numpy==2.2.6 pandas==2.3.3 scipy==1.15.3 scikit-learn==1.7.2 \
-  biopython==1.87 datasets==4.8.5 accelerate==1.13.0 deepspeed==0.19.0 \
-  fair-esm==2.0.0 matplotlib==3.10.9 pyarrow==24.0.0 PyYAML==6.0.3 \
-  tqdm==4.67.3 safetensors==0.7.0 umap-learn==0.5.12 openpyxl==3.1.5 requests==2.34.2
+pip install -c constraints.txt \
+  torch transformers peft numpy pandas scipy scikit-learn biopython datasets \
+  accelerate fair-esm pyyaml tqdm safetensors matplotlib pyarrow tensorboard pytest
 ```
+
+Optional extras (`deepspeed`, `umap-learn`, `openpyxl`, `requests`) are not part of the
+minimal verified set; install them separately if you use those legs.
 
 > **Packaging metadata.** `pyproject.toml` and `requirements.txt` are included in this repository; the
 > command above pins the exact verified versions. Put `src/` on `PYTHONPATH` as shown in section 4.
@@ -86,6 +84,11 @@ huggingface-cli download facebook/esm2_t33_650M_UR50D \
 - The authors did **not** redistribute these weights.
 
 The public download-and-checksum path for the base weights was **NOT VERIFIED** end-to-end by us.
+
+> **Do not fetch `tokenizer.json` by hand.** The upstream ESM2 repository does not ship that
+> file. A per-file `curl` loop can leave a 15-byte `Entry not found` file that makes
+> `AutoTokenizer` fail with `JSONDecodeError`; use `huggingface-cli download` as above, or remove
+> any such file and let the tokenizer load from `vocab.txt` + `tokenizer_config.json`.
 
 ### Head bundles
 
@@ -243,3 +246,6 @@ author paths in self-test scripts); the rest of the package is unaffected.
 | ESM fails to load, or head shapes mismatch | transformers major version (section 1) |
 | `KeyError` on an assay or target name | The head bundles ship fixed vocabularies of 3 assays and 3 targets — see [`MODELS.md`](MODELS.md) |
 | CUDA OOM during training | Training was run on 1–4 x H100 80 GB with DeepSpeed ZeRO-2; configs for ZeRO-2/ZeRO-3 ship in `src/covevoagent/training/configs/deepspeed_zero2.json` and `deepspeed_zero3.json` |
+| conda create fails with HTTP 403 on the PyTorch channel | The host's configured channel is unavailable; retry with `--override-channels -c defaults` (or your working mirror) |
+| pip fails with `SSL: UNEXPECTED_EOF_WHILE_READING` on an extra index | The pip config carries an unreachable extra index (for example an NVIDIA mirror); run with `PIP_CONFIG_FILE=/dev/null` and one working `--index-url`, or remove the extra index from the pip config |
+| `TensorBoardCallback requires tensorboard` | Install `tensorboard` (now included in `requirements.txt` / the README command); all released configs set `report_to: tensorboard` |

@@ -9,7 +9,7 @@ mutations from sequence alone; the reporting layer ties every number in a survei
 ## Overview
 
 CoVEvo uses ESM2-650M with LoRA domain adaptation (DAPT) and supervised fine-tuning on deep mutational
-scanning labels. The primary model is **CoVEvo** (`covevo_c1300`, primary no-prior configuration, validation step 1300).
+scanning labels. The primary model is **CoVEvo** (`covevo_c1300`; three label-derived site features set to zero; validation step 1300).
 Outputs are per-mutation effect scores, antibody-specific escape scores, a composite risk ranking for a
 sequence batch, and a source-linked report.
 
@@ -22,8 +22,9 @@ git clone https://github.com/zjupgx/CoVEvoAgent.git
 cd CoVEvoAgent
 
 conda create -n covevoagent python=3.10 -y && conda activate covevoagent
-pip install torch==2.6.0 transformers==5.9.0 peft==0.19.1 numpy pandas scipy scikit-learn \
-  biopython datasets accelerate fair-esm pyyaml tqdm safetensors matplotlib pyarrow
+pip install -c constraints.txt torch==2.6.0 transformers==5.9.0 peft==0.19.1 \
+  numpy pandas scipy scikit-learn biopython datasets accelerate fair-esm pyyaml tqdm \
+  safetensors matplotlib pyarrow tensorboard pytest
 
 export PYTHONPATH=$PWD/src
 export COVEVOAGENT_DATA=$PWD/data COVEVOAGENT_MODELS=$PWD/models
@@ -87,7 +88,8 @@ Evaluate CoVEvo on the prepared test split:
 python -m covevoagent.training.eval_covevo \
   --config src/covevoagent/training/configs/covevo_primary.yaml \
   --model_dir models/checkpoints/covevo_c1300 \
-  --output_dir output/verify/covevo_c1300
+  --output_dir output/verify/covevo_c1300 \
+  --splits test
 ```
 
 ## Minimal batch loop
@@ -108,7 +110,7 @@ python -m covevoagent.surveillance.minimal_loop rank \
 ```
 
 The manifest needs a `mutations` column; the reference may be a full Spike FASTA or a 223-aa RBD.
-The score step uses the primary no-prior bundle and writes `scores.tsv`, `qc_report.json` and
+The score step uses the CoVEvo bundle and writes `scores.tsv`, `qc_report.json` and
 `escape_channel.json`; the rank step writes `risk_rank.json` and `surveillance_report.md` for the
 reporting layer. Ranks are batch-relative: there is no frequency, VOC or calibration context.
 

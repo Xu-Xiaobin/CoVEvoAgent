@@ -137,10 +137,14 @@ def trajectory(mutations: list[str], recent_weeks: int = 4, batch_window: tuple[
         "n_flat": sum(1 for r in known if r["direction"] == "flat"),
         "median_last_frequency": (sorted(r["last_frequency"] for r in known)[len(known) // 2] if known else None),
     }
+    has_series = MUT_SERIES.exists() or SUBST_SERIES.exists()
     payload = {
+        "available": bool(has_series),
+        **({"reason": "no weekly frequency series is shipped with the public release"}
+           if not has_series else {}),
         "series_coverage": data["coverage"],
-        "provenance": {"mutation_series": str(MUT_SERIES.relative_to(REPO)),
-                       "substitution_series": str(SUBST_SERIES.relative_to(REPO)),
+        "provenance": {"mutation_series": str(MUT_SERIES),
+                       "substitution_series": str(SUBST_SERIES),
                        "merge_rule": "mutation-level value wins where both sources cover a week",
                        "caliber_warning": ("the two sources are NOT the same quantity: the mutation-level "
                                            "series is the share of that mutation's own denominator used by "

@@ -6,7 +6,7 @@ CoVEvoAgent 将两阶段训练的纯序列模型 CoVEvo 与外部的血清学、
 
 ## 概览
 
-CoVEvo 使用 ESM2-650M，经过 LoRA 领域适配（DAPT），并在深度突变扫描（DMS）标签上进行监督微调。主模型是 **CoVEvo**（`covevo_c1300`，primary no-prior 配置，验证步数 1300）。输出包括：
+CoVEvo 使用 ESM2-650M，经过 LoRA 领域适配（DAPT），并在深度突变扫描（DMS）标签上进行监督微调。主模型是 **CoVEvo**（`covevo_c1300`；三个标签衍生位点特征置零；验证步数 1300）。输出包括：
 
 - 逐突变功能效应分数
 - 抗体特异性逃逸分数
@@ -22,8 +22,9 @@ git clone https://github.com/zjupgx/CoVEvoAgent.git
 cd CoVEvoAgent
 
 conda create -n covevoagent python=3.10 -y && conda activate covevoagent
-pip install torch==2.6.0 transformers==5.9.0 peft==0.19.1 numpy pandas scipy scikit-learn \
-  biopython datasets accelerate fair-esm pyyaml tqdm safetensors matplotlib pyarrow
+pip install -c constraints.txt torch==2.6.0 transformers==5.9.0 peft==0.19.1 \
+  numpy pandas scipy scikit-learn biopython datasets accelerate fair-esm pyyaml tqdm \
+  safetensors matplotlib pyarrow tensorboard pytest
 
 export PYTHONPATH=$PWD/src
 export COVEVOAGENT_DATA=$PWD/data COVEVOAGENT_MODELS=$PWD/models
@@ -83,7 +84,8 @@ print(find_legacy_paths(cfg))   # 预期输出：[]
 python -m covevoagent.training.eval_covevo \
   --config src/covevoagent/training/configs/covevo_primary.yaml \
   --model_dir models/checkpoints/covevo_c1300 \
-  --output_dir output/verify/covevo_c1300
+  --output_dir output/verify/covevo_c1300 \
+  --splits test
 ```
 
 ## 最小批处理 loop
@@ -103,7 +105,7 @@ python -m covevoagent.surveillance.minimal_loop rank \
 ```
 
 manifest 需要 `mutations` 列；reference 可以是全长 Spike FASTA 或 223 aa 的 RBD。
-score 使用 primary no-prior bundle，输出 `scores.tsv`、`qc_report.json`、`escape_channel.json`；rank 输出 `risk_rank.json` 和 `surveillance_report.md`，供 reporting layer 使用。
+score 使用 CoVEvo bundle，输出 `scores.tsv`、`qc_report.json`、`escape_channel.json`；rank 输出 `risk_rank.json` 和 `surveillance_report.md`，供 reporting layer 使用。
 这里的排序是**批内相对排序**，不包含频率、VOC 或校准上下文。
 
 ## 仓库结构

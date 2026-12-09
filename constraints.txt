@@ -1,0 +1,21 @@
+# Exact versions used in the clean-room rerun on 2026-12-09.
+# Usage: pip install -c constraints.txt torch transformers peft ...
+torch==2.6.0
+transformers==5.9.0
+peft==0.19.1
+accelerate==1.15.0
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+scikit-learn==1.7.2
+biopython==1.88
+datasets==5.2.0
+pyarrow==25.0.1
+PyYAML==6.0.4
+matplotlib==3.10.9
+tqdm==4.70.1
+safetensors==0.8.0
+fair-esm==2.0.0
+huggingface-hub==1.33.0
+tensorboard==2.22.0
+pytest==9.2.0

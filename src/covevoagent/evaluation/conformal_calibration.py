@@ -7,17 +7,17 @@ from collections import defaultdict
 from pathlib import Path
 from covevoagent import paths
 
-PROJECT = paths.repo_root() / "src/covevoagent"
+R1C = paths.output_dir() / "dms_sft/dms_sft_v3_r1c_noprior"
 def read_tsv(p):
     with open(p, encoding="utf-8") as f:
         return list(csv.DictReader(f, delimiter="\t"))
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cal_file", default=str(PROJECT/"output/dms_sft/dms_sft_v3_stageA2/eval_v3_independent/dms_sft_v3_predictions_valid.tsv"))
-    ap.add_argument("--test_file", default=str(PROJECT/"output/dms_sft/dms_sft_v3_stageA2/eval_v3_independent/dms_sft_v3_predictions_test.tsv"))
+    ap.add_argument("--cal_file", default=str(R1C / "eval_v3_independent_valid/dms_sft_v3_predictions_valid.tsv"))
+    ap.add_argument("--test_file", default=str(R1C / "eval_v3_independent/dms_sft_v3_predictions_test.tsv"))
     ap.add_argument("--alpha", type=float, default=0.10)
-    ap.add_argument("--out", default=str(PROJECT/"output/reviewer_response/r9b_conformal_calibration.json"))
+    ap.add_argument("--out", default=str(paths.output_dir() / "reviewer_response/r9b_conformal_calibration_r1c.json"))
     args = ap.parse_args()
 
     def load(p):

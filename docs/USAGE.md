@@ -85,11 +85,11 @@ python -m covevoagent.training.train_covevo \
 ```
 
 **The primary model is CoVEvo**, released at `models/checkpoints/covevo_c1300/`
-(the r1c no-prior primary run, validation step 1300). The prior-assisted checkpoint-800 model is
+(the CoVEvo r1c run, validation step 1300). The prior-assisted checkpoint-800 model is
 **CoVEvo-prior**; it is not in this repository, and its weights are in the v1.0.0 deposit only.
 Earlier checkpoints such as checkpoint-300 are not released.
 
-Configs: `covevo_muteffect.yaml`, `covevo_primary.yaml` (used for the no-prior headline numbers),
+Configs: `covevo_muteffect.yaml`, `covevo_primary.yaml` (used for the CoVEvo headline numbers),
 `covevo_classification.yaml`, `covevo_ranksel.yaml`, `covevo_multi_antibody.yaml`,
 `covevo_le2021_06.yaml`, `covevo_stageA2.yaml`.
 
@@ -144,7 +144,7 @@ python -m covevoagent.training.eval_covevo_escape --config <cfg> --model_dir <di
 | `training/eval_mlm_perplexity.py` | Masked-LM perplexity before/after DAPT |
 
 **Report per-target numbers, not pooled ones.** The pooled multi-assay figure is dominated by the
-easiest target; the per-target no-prior numbers (approximately 0.224 / 0.153 / 0.120 for the three RBD
+easiest target; the per-target CoVEvo numbers (approximately 0.224 / 0.153 / 0.120 for the three RBD
 backgrounds on the escape target) are the honest view of the weak target.
 
 ### Minimal batch loop

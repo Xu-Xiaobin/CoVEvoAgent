@@ -9,14 +9,15 @@ from collections import Counter
 from pathlib import Path
 from covevoagent import paths
 
-PROJECT = paths.repo_root() / "src/covevoagent"
+DATA = paths.data_dir()
+OUT_ROOT = paths.output_dir()
 def read_tsv(p):
     with open(p, encoding="utf-8") as f:
         return list(csv.DictReader(f, delimiter="\t"))
 
 def prior_test_positions():
     pos = set()
-    for p in glob.glob(str(PROJECT / "output/dms_sft/**/dms_sft_v3_predictions_test.tsv"), recursive=True):
+    for p in glob.glob(str(OUT_ROOT / "dms_sft/**/dms_sft_v3_predictions_test.tsv"), recursive=True):
         try:
             for r in read_tsv(p):
                 pos.add(int(r["position"]))
@@ -36,13 +37,13 @@ def main():
     rng = random.Random(args.seed)
 
     if args.mode == "single":
-        files = [PROJECT / "prepared/dms_v3/dms_v3_train.tsv",
-                 PROJECT / "prepared/dms_v3/dms_v3_valid.tsv",
-                 PROJECT / "prepared/dms_v3/dms_v3_test.tsv"]
+        files = [DATA / "prepared/dms_v3/dms_v3_train.tsv",
+                 DATA / "prepared/dms_v3/dms_v3_valid.tsv",
+                 DATA / "prepared/dms_v3/dms_v3_test.tsv"]
     else:
-        files = [PROJECT / "prepared/tier2_panel/tier2_train.tsv",
-                 PROJECT / "prepared/tier2_panel/tier2_valid.tsv",
-                 PROJECT / "prepared/tier2_panel/tier2_test.tsv"]
+        files = [DATA / "prepared/tier2_panel/tier2_train.tsv",
+                 DATA / "prepared/tier2_panel/tier2_valid.tsv",
+                 DATA / "prepared/tier2_panel/tier2_test.tsv"]
     rows = [r for f in files for r in read_tsv(f)]
     positions = sorted({int(r["position"]) for r in rows})
     prior = prior_test_positions()

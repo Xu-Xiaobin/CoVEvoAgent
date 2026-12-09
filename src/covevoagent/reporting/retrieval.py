@@ -38,8 +38,12 @@ def _load():
     global _entries, _matrix
     if _entries is None:
         import json
-        _entries = json.loads((IDX / "index_entries.json").read_text())["entries"]
-        _matrix = np.load(IDX / "index_embeddings_norm.npy")
+        index_file = IDX / "index_entries.json"
+        matrix_file = IDX / "index_embeddings_norm.npy"
+        if not index_file.exists() or not matrix_file.exists():
+            return None, None
+        _entries = json.loads(index_file.read_text())["entries"]
+        _matrix = np.load(matrix_file)
     return _entries, _matrix
 
 
@@ -47,6 +51,15 @@ def retrieve(mutations: list[str], k: int = 5) -> dict:
     """Nearest haplotypes to a query mutation set, by embedding (with the caveat) and by overlap."""
     entries, X = _load()
     q = {m.strip().upper() for m in mutations if m and m.strip()}
+    if entries is None:
+        return {
+            "available": False,
+            "reason": "haplotype index is not shipped with the public release",
+            "index_dir": str(IDX),
+            "query_mutations": sorted(q),
+            "retrieval_caveat": ("The G33 retrieval branch was a measured negative even when the index "
+                                 "was present; it is retained as an optional context tool, not a scorer."),
+        }
     if not q:
         return {"available": False, "reason": "empty query"}
     rows = np.array([e["row"] for e in entries], dtype=int)
