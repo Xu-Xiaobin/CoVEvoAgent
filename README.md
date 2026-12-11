@@ -44,7 +44,7 @@ Exact package versions and troubleshooting: [`docs/INSTALL.md`](docs/INSTALL.md)
 ## Data and models
 
 Eleven files — the DAPT adapter, the CoVEvo adapter and its config, the CoVEvo-escape adapter, the two
-head bundles, and five train splits — are not in this repository. They travel in one **Zenodo** deposit; `MANIFEST.tsv` lists
+head bundles, and five train splits — are deposited on **Zenodo**; `MANIFEST.tsv` lists
 every path, size and SHA-256.
 
 **Zenodo concept DOI: [10.5281/zenodo.22893829](https://doi.org/10.5281/zenodo.22893829).**
@@ -112,7 +112,7 @@ python -m covevoagent.surveillance.minimal_loop rank \
 The manifest needs a `mutations` column; the reference may be a full Spike FASTA or a 223-aa RBD.
 The score step uses the CoVEvo bundle and writes `scores.tsv`, `qc_report.json` and
 `escape_channel.json`; the rank step writes `risk_rank.json` and `surveillance_report.md` for the
-reporting layer. Ranks are batch-relative: there is no frequency, VOC or calibration context.
+reporting layer. Ranks are batch-relative; frequency, VOC and calibration context are added by the reporting layer.
 
 ## Repository layout
 
@@ -129,6 +129,8 @@ CoVEvoAgent/
 └── output/                     run outputs; git-ignored, created on first run
 ```
 
+`experiments/` contains the two 100-card audit sets with their prompts, decoding settings, reference labels, runners and an offline scorer.
+
 ## Documentation
 
 | File | Contents |
@@ -141,7 +143,7 @@ CoVEvoAgent/
 
 ## Authors
 
-Xiaobin Xu, Yihao Wang, Yiyang Shen, Yichang Chen, Xue Zhang, Wenyi Zhao, Binbin Zhou,
+Xiaobin Xu, Yihao Wang, Yiyang Shen, Shounan Yang, Yichang Chen, Xue Zhang, Wenyi Zhao, Binbin Zhou,
 Ji Cao, Yan Lou, Qiaojun He, Zhan Zhou.
 
 Corresponding authors: Zhan Zhou (zhanzhou@zju.edu.cn); Qiaojun He (qiaojunhe@zju.edu.cn).
@@ -150,13 +152,13 @@ Corresponding authors: Zhan Zhou (zhanzhou@zju.edu.cn); Qiaojun He (qiaojunhe@zj
 
 If you use this software, please cite the paper:
 
-> *CoVEvoAgent: linking a quantitative PLM to traceable LLM reporting for SARS-CoV-2 genomic
+> *CoVEvoAgent: linking a quantitative protein language model to traceable LLM reporting for SARS-CoV-2 genomic
 > surveillance*, under review.
 
 ## Licence
 
 Source code is Apache-2.0 ([`LICENSE`](LICENSE)); documentation is CC BY 4.0
-([`LICENSE-DOCS`](LICENSE-DOCS)). Attribution notices are in [`NOTICE`](NOTICE); third-party terms,
+([`LICENSE-DOCS`](docs/LICENSE-DOCS)). Attribution notices are in [`NOTICE`](NOTICE); third-party terms,
 including the GISAID acknowledgement, are in
 [`docs/THIRD_PARTY_NOTICES.md`](docs/THIRD_PARTY_NOTICES.md).
 

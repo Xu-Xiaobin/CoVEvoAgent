@@ -1,7 +1,7 @@
 # Third-party notices
 
 CoVEvoAgent's own code is Apache-2.0 ([`LICENSE`](../LICENSE)); its documentation is
-CC BY 4.0 ([`LICENSE-DOCS`](../LICENSE-DOCS)). This file lists the
+CC BY 4.0 ([`LICENSE-DOCS`](LICENSE-DOCS)). This file lists the
 third-party software, model components and data the project uses or redistributes,
 with their own terms. Nothing here is relicensed by the project licences.
 

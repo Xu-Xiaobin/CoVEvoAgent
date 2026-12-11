@@ -18,13 +18,21 @@ surveillance briefs traceable"; Fig. 5c–d).
 - `reports/*.json` — per-condition, per-seed results and summaries.
 - `README.md`, `QUALITY.md`, `P1_MODELS.md`, `PROMPT_TUNING.md` — provenance,
   prompt variants and quality notes.
+- `PROTOCOL.md` — card design, conditions, decoding, scoring rules and the
+  scoring rules the deposit supports.
+- `c3_real_v3/run_cards.py` / `c5_real_v6/run_cards.py` — the runners used for
+  the reported runs; they default to the cards in this deposit and need API keys.
+- `prompts/` — exact prompt templates extracted from those runners.
+- `decoding.json` — models and decoding settings (temperature, tokens, seeds).
+- `labels/` — reference labels exported from the card ground truth.
+- `score_reports.py` — recomputes every published aggregate from the frozen
+  per-card records, with no API access.
 
-Run logs (`*.log`) are **not** included; the JSON reports carry the per-card
-outcomes and aggregate metrics.
+The JSON reports carry the per-card outcomes and aggregate metrics.
 
 ## Rebuilding the cards
 
-The builders read two private artifacts that are not redistributed here:
+The builders read the workspace artifacts below:
 
 - `esm_ft/esm_rbd_dapt/output/agent_batches/` (four real
   batches: `surveillance_report.md`, `risk_rank.json`, `qc_report.json`)
@@ -46,12 +54,26 @@ required to inspect the reported runs.
 
 ## Evaluating the cards
 
-The evaluation harness lives in `src/covevoagent/reporting/` and requires API
-credentials for the four models; those credentials are not included. The
-reported JSON files are the frozen outputs used in the manuscript.
+The reported JSON files are the frozen per-card outputs used in the
+manuscript and contain the predictions, reference labels, per-call raw outputs
+and usage. `score_reports.py` recomputes the aggregates from them offline:
+
+```bash
+python experiments/score_reports.py --strict
+```
+
+Re-running the cards uses the bundled runners and API credentials:
+
+```bash
+python experiments/c3_real_v3/run_cards.py --provider deepseek --repeats 3
+python experiments/c5_real_v6/run_cards.py --provider deepseek --repeats 3
+```
+
+DeepSeek is the default provider; Qwen and OpenAI runs use their own
+provider adapters.
 
 ## Licence
 
 Code: Apache-2.0 (`../LICENSE`). Reports and documentation: CC BY 4.0
-(`../LICENSE-DOCS`). The card text quotes short passages from the authors' own
+(`../docs/LICENSE-DOCS`). The card text quotes short passages from the authors' own
 reports; no GISAID sequence data are included.

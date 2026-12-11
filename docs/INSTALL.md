@@ -28,7 +28,7 @@ pip install -c constraints.txt \
 Optional extras (`deepspeed`, `umap-learn`, `openpyxl`, `requests`) are not part of the
 minimal verified set; install them separately if you use those legs.
 
-> **Packaging metadata.** `pyproject.toml` and `requirements.txt` are included in this repository; the
+> **Packaging metadata.** `pyproject.toml` and `constraints.txt` are included in this repository; the
 > command above pins the exact verified versions. Put `src/` on `PYTHONPATH` as shown in section 4.
 
 ### A note on the transformers major version — read this
@@ -248,4 +248,4 @@ author paths in self-test scripts); the rest of the package is unaffected.
 | CUDA OOM during training | Training was run on 1–4 x H100 80 GB with DeepSpeed ZeRO-2; configs for ZeRO-2/ZeRO-3 ship in `src/covevoagent/training/configs/deepspeed_zero2.json` and `deepspeed_zero3.json` |
 | conda create fails with HTTP 403 on the PyTorch channel | The host's configured channel is unavailable; retry with `--override-channels -c defaults` (or your working mirror) |
 | pip fails with `SSL: UNEXPECTED_EOF_WHILE_READING` on an extra index | The pip config carries an unreachable extra index (for example an NVIDIA mirror); run with `PIP_CONFIG_FILE=/dev/null` and one working `--index-url`, or remove the extra index from the pip config |
-| `TensorBoardCallback requires tensorboard` | Install `tensorboard` (now included in `requirements.txt` / the README command); all released configs set `report_to: tensorboard` |
+| `TensorBoardCallback requires tensorboard` | Install `tensorboard` (now included in the README command); all released configs set `report_to: tensorboard` |

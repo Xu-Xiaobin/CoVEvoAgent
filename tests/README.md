@@ -62,4 +62,4 @@ and share; `batch.fasta`, `batch_manifest.tsv` and `batch_metadata.tsv` are not.
 
 Training, the LLM-backed reporting
 conditions, and the phylogeny steps were **not** executed when this release was
-packaged. `RELEASE_NOTES.md` → "Testing status" states what was run and what was not.
+packaged. `docs/CHANGELOG.md` → "Testing status" states what was run and what was not.

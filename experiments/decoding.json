@@ -1,0 +1,23 @@
+{
+  "temperature": 0.0,
+  "max_tokens": null,
+  "seed": null,
+  "response_format": "JSON only, enforced by the prompt (no response_format parameter)",
+  "tool_choice": "auto (only when tools are supplied; the card audits call chat without tools)",
+  "repeats_per_card": 3,
+  "conditions": [
+    "single",
+    "two_role"
+  ],
+  "models": {
+    "deepseek": "deepseek-chat (alias resolved to deepseek-flash on 2026-09-20)",
+    "qwen": "Qwen3.8-27B",
+    "openai_luna": "ChatGPT-6 Luna",
+    "openai_sol": "ChatGPT-6.1 Sol"
+  },
+  "prompt_sources": {
+    "c3_real_v3": "experiments/c3_real_v3/run_cards.py",
+    "c5_real_v6": "experiments/c5_real_v6/run_cards.py"
+  },
+  "notes": "The APIs expose no sampling seed; three independent repeats per card characterise deployment variability."
+}
