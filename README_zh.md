@@ -135,7 +135,7 @@ CoVEvoAgent/
 
 ## 作者
 
-Xiaobin Xu、Yihao Wang、Yiyang Shen、Yichang Chen、Xue Zhang、Wenyi Zhao、Binbin Zhou、
+Xiaobin Xu、Yihao Wang、Yiyang Shen、Shounan Yang、Yichang Chen、Xue Zhang、Wenyi Zhao、Binbin Zhou、
 Ji Cao、Yan Lou、Qiaojun He、Zhan Zhou。
 
 通讯作者：Zhan Zhou（zhanzhou@zju.edu.cn）；Qiaojun He（qiaojunhe@zju.edu.cn）。
@@ -144,7 +144,7 @@ Ji Cao、Yan Lou、Qiaojun He、Zhan Zhou。
 
 如果使用本软件，请引用论文：
 
-> *CoVEvoAgent: linking a quantitative PLM to traceable LLM reporting for SARS-CoV-2 genomic
+> *CoVEvoAgent: linking a quantitative protein language model to traceable LLM reporting for SARS-CoV-2 genomic
 > surveillance*, under review.
 
 ## 许可证

@@ -141,7 +141,7 @@ CoVEvoAgent/
 
 ## Authors
 
-Xiaobin Xu, Yihao Wang, Yiyang Shen, Yichang Chen, Xue Zhang, Wenyi Zhao, Binbin Zhou,
+Xiaobin Xu, Yihao Wang, Yiyang Shen, Shounan Yang, Yichang Chen, Xue Zhang, Wenyi Zhao, Binbin Zhou,
 Ji Cao, Yan Lou, Qiaojun He, Zhan Zhou.
 
 Corresponding authors: Zhan Zhou (zhanzhou@zju.edu.cn); Qiaojun He (qiaojunhe@zju.edu.cn).
@@ -150,7 +150,7 @@ Corresponding authors: Zhan Zhou (zhanzhou@zju.edu.cn); Qiaojun He (qiaojunhe@zj
 
 If you use this software, please cite the paper:
 
-> *CoVEvoAgent: linking a quantitative PLM to traceable LLM reporting for SARS-CoV-2 genomic
+> *CoVEvoAgent: linking a quantitative protein language model to traceable LLM reporting for SARS-CoV-2 genomic
 > surveillance*, under review.
 
 ## Licence

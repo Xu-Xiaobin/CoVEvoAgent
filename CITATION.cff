@@ -31,7 +31,7 @@ message: >-
   describing it. The paper citation will be added by the authors on acceptance;
   until then, cite this repository and the version you used.
 
-title: "CoVEvoAgent: linking a quantitative PLM to traceable LLM reporting for SARS-CoV-2 genomic surveillance"
+title: "CoVEvoAgent: linking a quantitative protein language model to traceable LLM reporting for SARS-CoV-2 genomic surveillance"
 
 type: software
 
@@ -69,6 +69,9 @@ authors:
   - given-names: Yiyang
     family-names: Shen
     affiliation: "ZJU-UoE Institute, Zhejiang University"
+  - given-names: Shounan
+    family-names: Yang
+    affiliation: "Zhejiang University"
   - given-names: Yichang
     family-names: Chen
     affiliation: "Zhejiang University"
