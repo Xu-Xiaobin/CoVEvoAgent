@@ -1,135 +1,71 @@
+# Companion manuscript: under review.
 cff-version: 1.2.0
-
-message: >-
-  If you use CoVEvoAgent, please cite both the software itself and the paper
-  describing it. The paper citation will be added by the authors on acceptance;
-  until then, cite this repository and the version you used.
-
-title: "CoVEvoAgent: linking a quantitative protein language model to traceable LLM reporting for SARS-CoV-2 genomic surveillance"
-
+message: If you use CoVEvoAgent, please cite both the software itself and the paper describing it. The paper citation will be added by the authors on acceptance; until then, cite this repository and the version you used.
+title: 'CoVEvoAgent: linking a quantitative protein language model to traceable LLM reporting for SARS-CoV-2 genomic surveillance'
 type: software
-
 version: 1.1.0
-
-abstract: >-
-  Genomic surveillance of fast-evolving viruses such as SARS-CoV-2 generates sequences far
-  faster than their functional consequences can be interpreted. Surveillance claims often lack
-  traceable numerical support, and existing tools cover only one side: protein language models
-  (PLMs) predict mutation effects without report-level auditability, whereas reporting systems
-  generate fluent briefs without grounding each claim. We propose CoVEvoAgent, a sequence-
-  driven surveillance system that couples a domain-adapted PLM with independent evaluation and
-  claim-level traceable reporting. Its single-agent reporting layer retrieves numerical
-  evidence and abstains when support is absent; in the tool-guarded condition, 99.8% of
-  numerical claims were tool-traced, and all 12 guarded briefs stated required abstentions. We
-  collected 17.4 million spike sequences and 29,051 deep mutational scanning (DMS) labels.
-  CoVEvo, our sequence-only model, uses the ESM2-650M PLM and was trained in two stages:
-  domain-adaptive pretraining (DAPT), then supervised fine-tuning (SFT). After DAPT, zero-shot
-  ProteinGym binding correlation rose from -0.018 to 0.440. After SFT, CoVEvo achieved within-
-  target Spearman correlations of 0.666 for receptor binding, 0.671 for protein expression and
-  0.165 for antibody escape. Representation distances correlated with titer-derived
-  serological distances at 0.575 after SFT. A 100-card audit detected unsupported thresholds
-  in all 96 threshold tests. By separating what a substitution does to the spike protein from
-  how a variant spreads, and by tracing each reported number to its source, CoVEvoAgent
-  delivers a ranked, source-linked shortlist for phenotypic follow-up.
+abstract: 'Genomic surveillance of fast-evolving viruses generates sequences far faster than their functional consequences can be interpreted. Surveillance claims often lack traceable numerical support, and existing tools cover only one side: protein language models (PLMs) predict mutation effects without report-level auditability, whereas reporting systems generate fluent briefs without grounding each claim. We therefore propose CoVEvoAgent, a surveillance system for SARS-CoV-2 with three components: CoVEvo, a sequence-only PLM; an external evaluation layer; and a traceable reporting layer. Built on ESM2-650M, CoVEvo is trained in two stages: domain-adaptive pretraining (DAPT), then supervised fine-tuning (SFT). We collected 17.4 million spike sequences and 29,051 deep mutational scanning (DMS) labels. After DAPT, zero-shot ProteinGym binding correlation rose from -0.018 to 0.440. After SFT, CoVEvo achieved within-target Spearman correlations of 0.666 for receptor binding, 0.671 for protein expression and 0.165 for antibody escape. At the external evaluation layer, embedding distances correlated with titer-derived serological distances at 0.575 after SFT. At the reporting layer, the single agent retrieves numerical evidence and abstains when support is absent; 99.8% of numerical claims were tool-traced in the tool-guarded condition, and all 12 guarded briefs stated required abstentions. CoVEvoAgent is a trustworthy AI system and evaluation framework grounded in real-world genomic surveillance: it integrates sequence-based prediction, independent external validation and claim-level traceability into one workflow, and delivers a ranked, source-linked shortlist for phenotypic follow-up.'
 authors:
-  - given-names: Xiaobin
-    family-names: Xu
-    affiliation: "Zhejiang University; Shenzhen Loop Area Institute"
-  - given-names: Yihao
-    family-names: Wang
-    affiliation: "Zhejiang University"
-  - given-names: Yiyang
-    family-names: Shen
-    affiliation: "ZJU-UoE Institute, Zhejiang University"
-  - given-names: Shounan
-    family-names: Yang
-    affiliation: "Zhejiang University"
-  - given-names: Yichang
-    family-names: Chen
-    affiliation: "Zhejiang University"
-  - given-names: Xue
-    family-names: Zhang
-    affiliation: "Zhejiang University"
-  - given-names: Wenyi
-    family-names: Zhao
-    affiliation: "Zhejiang University"
-  - given-names: Binbin
-    family-names: Zhou
-    affiliation: "School of Computer and Computing Science, Hangzhou City University"
-  - given-names: Ji
-    family-names: Cao
-    affiliation: "Zhejiang University"
-  - given-names: Yan
-    family-names: Lou
-    affiliation: "The First Affiliated Hospital, Zhejiang University School of Medicine"
-  - given-names: Qiaojun
-    family-names: He
-    affiliation: "Zhejiang University"
-    email: "qiaojunhe@zju.edu.cn"
-  - given-names: Zhan
-    family-names: Zhou
-    affiliation: "Zhejiang University"
-    email: "zhanzhou@zju.edu.cn"
-
+- given-names: Xiaobin
+  family-names: Xu
+  affiliation: Zhejiang University; Shenzhen Loop Area Institute
+- given-names: Yihao
+  family-names: Wang
+  affiliation: Zhejiang University
+- given-names: Yiyang
+  family-names: Shen
+  affiliation: ZJU-UoE Institute, Zhejiang University
+- given-names: Shounan
+  family-names: Yang
+  affiliation: Zhejiang University
+- given-names: Yichang
+  family-names: Chen
+  affiliation: Zhejiang University
+- given-names: Xue
+  family-names: Zhang
+  affiliation: Zhejiang University
+- given-names: Wenyi
+  family-names: Zhao
+  affiliation: Zhejiang University
+- given-names: Binbin
+  family-names: Zhou
+  affiliation: School of Computer and Computing Science, Hangzhou City University
+- given-names: Ji
+  family-names: Cao
+  affiliation: Zhejiang University
+- given-names: Yan
+  family-names: Lou
+  affiliation: The First Affiliated Hospital, Zhejiang University School of Medicine
+- given-names: Qiaojun
+  family-names: He
+  affiliation: Zhejiang University
+  email: qiaojunhe@zju.edu.cn
+- given-names: Zhan
+  family-names: Zhou
+  affiliation: Zhejiang University
+  email: zhanzhou@zju.edu.cn
 keywords:
-  - SARS-CoV-2
-  - Spike protein
-  - antigenic evolution
-  - protein language model
-  - ESM2
-  - LoRA
-  - domain-adaptive pretraining
-  - deep mutational scanning
-  - immune escape
-  - variant surveillance
-  - sequence-only prediction
-  - reproducibility
-
+- genomic surveillance
+- SARS-CoV-2
+- trustworthy AI
+- protein language model
+- large language model
+- traceable reporting
 license:
-  # Decided 2026-09-21 at the authors' instruction.  The documentation is
-  # additionally available under CC BY 4.0 -- see docs/LICENSE-DOCS.
-  - "Apache-2.0"
-
-
-repository-code: "https://github.com/zjupgx/CoVEvoAgent"
-
-# Software DOI: the Zenodo deposit that carries the large files (model weights
-# and the five largest DMS splits). This is the v1.1.0 version DOI; the concept
-# DOI 10.5281/zenodo.22893829 always resolves to the newest version.
-doi: "10.5281/zenodo.24934326"
-
-# Date released: the Zenodo publication date of v1.1.0, 2026-12-07.
-date-released: "2026-12-07"
-
-# url: ""
-# contact:
-#   - family-names: ""
-#     given-names: ""
-#     email: ""
-
-# Companion manuscript -- status 2026-09-22: under review, not accepted, so no DOI
-# and no final title exist. Left commented out rather than filled with a guess.
-# Uncomment and complete after acceptance.
-# preferred-citation:
-#   type: article
-#   title: "<final title>"
-#   journal: "<journal>"
-#   doi: "<DOI>"
-#   authors:
-#     - family-names: "<Family>"
-#       given-names: "<Given>"
-
+- Apache-2.0
+repository-code: https://github.com/zjupgx/CoVEvoAgent
+doi: 10.5281/zenodo.24934326
+date-released: '2026-12-07'
 references:
-  # Upstream resources that this software depends on and does not redistribute.
-  - type: software
-    title: "ESM-2 protein language models (esm2_t33_650M_UR50D)"
-    authors:
-      - name: "Meta AI (Facebook AI Research)"
-    repository-code: "https://huggingface.co/facebook/esm2_t33_650M_UR50D"
-    license: "MIT"
-  - type: software
-    title: "Hugging Face Transformers"
-    repository-code: "https://github.com/huggingface/transformers"
-  - type: software
-    title: "PEFT: Parameter-Efficient Fine-Tuning"
-    repository-code: "https://github.com/huggingface/peft"
+- type: software
+  title: ESM-2 protein language models (esm2_t33_650M_UR50D)
+  authors:
+  - name: Meta AI (Facebook AI Research)
+  repository-code: https://huggingface.co/facebook/esm2_t33_650M_UR50D
+  license: MIT
+- type: software
+  title: Hugging Face Transformers
+  repository-code: https://github.com/huggingface/transformers
+- type: software
+  title: 'PEFT: Parameter-Efficient Fine-Tuning'
+  repository-code: https://github.com/huggingface/peft
